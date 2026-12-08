@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/env python
 
 """ Check every eclipse .project file names its own folder. """
 

@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/env python
 
 """ Fetch/copy the jar dependencies of this project into static/. """
 

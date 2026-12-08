@@ -41,6 +41,8 @@ inputs = ["pom.xml", "scripts/javac_build.py"]
 input_globs = ["src/**/*.java"]
 output_files = ["out/classpath.txt"]
 output_dirs = ["out/classes"]
+# maven downloads its plugin and the libraries into ~/.m2
+sandbox_network = true
 
 # maven resolves the libraries pom.xml declares
 [dependencies]
