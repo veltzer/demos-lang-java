@@ -173,7 +173,10 @@ public class FormattedTextFieldDemo extends JPanel
 	// Compute the monthly payment based on the loan amount,
 	// APR, and length of loan.
 	double computePayment(double loanAmt, double irate, int inumPeriods) {
-		double iI, partial1, denominator, answer;
+		double iI;
+		double partial1;
+		double denominator;
+		double answer;
 
 		inumPeriods *= 12; // get number of months
 		if (irate > 0.01) {

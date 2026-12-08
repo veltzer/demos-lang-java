@@ -11,10 +11,12 @@ public class TableLayoutConstraints {
 	private static final String ERR_STRING1 = "bad data";
 
 	/** Cell in which the upper left corner of the component lays */
-	private int col1, row1;
+	private int col1;
+	private int row1;
 
 	/** Cell in which the lower right corner of the component lays */
-	private int col2, row2;
+	private int col2;
+	private int row2;
 
 	/** Horizontal justification if component occupies just one cell */
 	private int hAlign;

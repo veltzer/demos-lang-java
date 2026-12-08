@@ -35,7 +35,8 @@ public class BoundedSet<T> extends AbstractSet<T> {
 		}
 		boolean wasAdded = false;
 		try {
-			return wasAdded = data.add(element);
+			wasAdded = data.add(element);
+			return wasAdded;
 		} finally {
 			if (!wasAdded) {
 				semaphore.release();

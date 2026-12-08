@@ -58,7 +58,7 @@ public class Inheritance {
         }
     }
 
-    static public void main(String[] args) {
+    public static void main(String[] args) {
         //Factory factory=new Factory();
         //System.out.println("sum of all salaries is "+factory.all_salaries());
         Manager m = new Manager("shay", 100, 20);

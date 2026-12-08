@@ -10,10 +10,10 @@ public class GUIFactory {
 	}
 
 	public Button createButton() {
-		return (Button) button.clone();
+		return button.copy();
 	}
 
 	public ComboBox createComboBox() {
-		return (ComboBox) combo.clone();
+		return combo.copy();
 	}
 }

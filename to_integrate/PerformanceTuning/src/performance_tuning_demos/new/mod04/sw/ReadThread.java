@@ -34,7 +34,8 @@ public class ReadThread extends Thread {
 
 		// simulate execute time
 		long curTime = System.currentTimeMillis();
-		long elapsedTime, laterTime = 0;
+		long elapsedTime;
+		long laterTime = 0;
 		int iteration = 1;
 		do {
 			// simulate blocking/waiting time on

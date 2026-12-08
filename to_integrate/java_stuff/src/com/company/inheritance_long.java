@@ -25,7 +25,7 @@ public class inheritance_long {
             System.out.println("I am C");
         }
     }
-    static public void main(String[] args) {
+    public static void main(String[] args) {
         C c=new C();
         c.doit();
     }

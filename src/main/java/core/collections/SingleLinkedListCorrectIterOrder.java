@@ -35,18 +35,22 @@ public class SingleLinkedListCorrectIterOrder {
 	}
 
 	private int size;
-	private SingleLinkedListElem first, last;
+	private SingleLinkedListElem first;
+	private SingleLinkedListElem last;
 
 	public SingleLinkedListCorrectIterOrder() {
-		first = last = null;
+		first = null;
+		last = null;
 		size = 0;
 	}
 
 	public void add(Object data) {
 		if (last != null) {
-			last = last.next = new SingleLinkedListElem(data, null);
+			last.next = new SingleLinkedListElem(data, null);
+			last = last.next;
 		} else {
-			last = first = new SingleLinkedListElem(data, null);
+			first = new SingleLinkedListElem(data, null);
+			last = first;
 		}
 		size++;
 	}

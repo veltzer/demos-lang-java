@@ -8,7 +8,11 @@ import javax.microedition.midlet.MIDlet;
 public class SlideShow extends MIDlet implements CommandListener {
 
 	private SlideShowCanvas slideShowCanvas; // Used to display images.
-	private Command nextCmd, prevCmd, helpCmd, aboutCmd, exitCmd;
+	private Command nextCmd;
+	private Command prevCmd;
+	private Command helpCmd;
+	private Command aboutCmd;
+	private Command exitCmd;
 	private Displayable pausedDisplayable; // Last Displayble object visible
 											// before Midlet paused
 

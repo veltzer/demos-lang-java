@@ -44,8 +44,9 @@ public class PhonebookWithInheritance {
                 return new ContactWorkRelated(split_strings);
             case "ServiceProvider":
                 return new ContactServiceProvider(split_strings);
+            default:
+                throw new RuntimeException("unknown contact type " + split_strings[0]);
         }
-        throw new RuntimeException("You should be here");
     }
 
     public void write() {

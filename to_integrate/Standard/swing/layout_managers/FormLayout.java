@@ -550,7 +550,7 @@ public final class FormLayout implements LayoutManager2, Serializable {
 					"The component has not been added to the container.");
 		}
 
-		return (CellConstraints) constraints.clone();
+		return constraints.copy();
 	}
 
 	/**
@@ -570,7 +570,7 @@ public final class FormLayout implements LayoutManager2, Serializable {
 		}
 
 		constraints.ensureValidGridBounds(getColumnCount(), getRowCount());
-		constraintMap.put(component, (CellConstraints) constraints.clone());
+		constraintMap.put(component, constraints.copy());
 	}
 
 	/**

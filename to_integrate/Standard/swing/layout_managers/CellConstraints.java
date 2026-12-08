@@ -30,7 +30,7 @@ import java.util.StringTokenizer;
  * offsets.
  */
 @SuppressWarnings("serial")
-public final class CellConstraints implements Cloneable, Serializable {
+public final class CellConstraints implements Serializable {
 
 	// Alignment Constants *************************************************
 
@@ -777,15 +777,9 @@ public final class CellConstraints implements Cloneable, Serializable {
 	 * Creates a copy of this cell constraints object.
 	 * @return a copy of this cell constraints object
 	 */
-	public Object clone() {
-		try {
-			CellConstraints c = (CellConstraints) super.clone();
-			c.insets = (Insets) insets.clone();
-			return c;
-		} catch (CloneNotSupportedException e) {
-			// This shouldn't happen, since we are Cloneable.
-			throw new InternalError();
-		}
+	public CellConstraints copy() {
+		return new CellConstraints(gridX, gridY, gridWidth, gridHeight, hAlign,
+				vAlign, (Insets) insets.clone());
 	}
 
 	/**

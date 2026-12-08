@@ -3,13 +3,18 @@ package swing.layout_managers.htmllayout;
 class TableParser {
 	private Scanner in;
 
-	private int rows = -1, cols = -1;
-	private int hgap, vgap;
-	private int hpad, vpad;
-	private int horz = HtmlLayout.MAX, vert = HtmlLayout.MAX;
+	private int rows = -1;
+	private int cols = -1;
+	private int hgap;
+	private int vgap;
+	private int hpad;
+	private int vpad;
+	private int horz = HtmlLayout.MAX;
+	private int vert = HtmlLayout.MAX;
 	private Cell[][] cells;
 
-	private int curRow, curCol;
+	private int curRow;
+	private int curCol;
 	// private int gridcount;
 	private int cellCount;
 	private boolean[][] taken;

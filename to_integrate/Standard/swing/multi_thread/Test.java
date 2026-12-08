@@ -11,7 +11,10 @@ import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 
 public final class Test {
-	private JButton bStart, bPause, bContinue, bStop;
+	private JButton bStart;
+	private JButton bPause;
+	private JButton bContinue;
+	private JButton bStop;
 
 	/**
 	 * @param args

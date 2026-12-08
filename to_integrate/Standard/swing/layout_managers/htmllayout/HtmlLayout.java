@@ -38,11 +38,17 @@ public class HtmlLayout implements LayoutManager {
 	private boolean labelsAdded;
 
 	// x in xLayoutSize()
-	static final int MIN = 0, PREF = 1;
+	static final int MIN = 0;
+	static final int PREF = 1;
 
 	// alignment
-	static final int LEFT = 0, RIGHT = 1, CENTER = 2, FIT = 3, MAX = 4, TOP = 5,
-			BOTTOM = 6;
+	static final int LEFT = 0;
+	static final int RIGHT = 1;
+	static final int CENTER = 2;
+	static final int FIT = 3;
+	static final int MAX = 4;
+	static final int TOP = 5;
+	static final int BOTTOM = 6;
 
 	static final String[] ALIGNNAMES = {
 			"LEFT", "RIGHT", "CENTER", "FIT", "MAX", "TOP", "BOTTOM"
@@ -53,9 +59,12 @@ public class HtmlLayout implements LayoutManager {
 	private Hashtable<Component, Cell> compToCell;
 
 	/* this belongs only to this layout */
-	private Cell[] cells, cellsColFirst;
-	private int rows, cols;
-	private int horzAlign = MAX, vertAlign = MAX;
+	private Cell[] cells;
+	private Cell[] cellsColFirst;
+	private int rows;
+	private int cols;
+	private int horzAlign = MAX;
+	private int vertAlign = MAX;
 	private Dimension prefDim = new Dimension(-1, -1);
 
 	/**

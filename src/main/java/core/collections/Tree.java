@@ -36,7 +36,7 @@ public class Tree<D> {
 
 	static enum Color {
 		red, green, blue, white,
-	};
+	}
 
 	static class DirOrFile {
 		private String name;
@@ -71,7 +71,7 @@ public class Tree<D> {
 		public void setColor(Color icolor) {
 			color = icolor;
 		}
-	};
+	}
 
 	static class Dir extends DirOrFile {
 		public Dir(String iname, int iid, Color icolor) {

@@ -9,8 +9,14 @@ import javax.microedition.midlet.MIDlet;
 public class ToDo extends MIDlet implements CommandListener {
 	private List list; // List to display all entries
 	private TextBox textBox; // Text box to add and edit entries
-	private Command addEntryCmd, deleteEntryCmd, editEntryCmd, helpCmd,
-			aboutCmd, exitCmd, okCmd, cancelCmd;
+	private Command addEntryCmd;
+	private Command deleteEntryCmd;
+	private Command editEntryCmd;
+	private Command helpCmd;
+	private Command aboutCmd;
+	private Command exitCmd;
+	private Command okCmd;
+	private Command cancelCmd;
 	private Vector entries = new Vector(); // List of all Entry objects
 	private Displayable pausedDisplayable; // Last Displayble object visible
 											// before Midlet paused

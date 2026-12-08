@@ -7,7 +7,7 @@ import org.aspectj.lang.annotation.Aspect;
 @Aspect
 public class OneWayAspect {
 	@Around("execution(* meta.sorter.Sorter.sort(..))")
-	public Object invoke(final ProceedingJoinPoint pjp) throws Throwable {
+	public Object invoke(final ProceedingJoinPoint pjp) {
 
 		Thread oneWay = new Thread(new Runnable() {
 			public void run() {
@@ -16,7 +16,7 @@ public class OneWayAspect {
 				} catch (Throwable e) {
 					throw new RuntimeException(e);
 				}
-			};
+			}
 		});
 		oneWay.start();
 		return null;

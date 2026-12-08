@@ -8,7 +8,8 @@ public class Rectangle implements Shape {
 	}
 
 	private Rectangle() {
-		length = width = 0;
+		length = 0;
+		width = 0;
 	}
 
 	public double area() {

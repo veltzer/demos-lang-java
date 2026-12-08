@@ -50,7 +50,8 @@ public abstract class ProcHtml {
 					}
 
 					out.write("\" ");
-					int q, p = 0;
+					int q;
+					int p = 0;
 					while ((q = s.indexOf("\"", p)) != -1) {
 						out.write(s.substring(p, q));
 						out.write("\\\"");

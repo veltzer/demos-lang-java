@@ -1,7 +1,12 @@
 package swing.layout_managers.htmllayout;
 
 class Scanner {
-	static final int LT = 0, GT = 1, EQ = 3, STR = 4, EOF = -1, ERROR = -2;
+	static final int LT = 0;
+	static final int GT = 1;
+	static final int EQ = 3;
+	static final int STR = 4;
+	static final int EOF = -1;
+	static final int ERROR = -2;
 
 	private String currentString;
 	private int lastTok;
@@ -9,7 +14,8 @@ class Scanner {
 	private boolean inTag;
 
 	private String source;
-	private int pos, end;
+	private int pos;
+	private int end;
 
 	Scanner(String isource) {
 		setSource(isource);

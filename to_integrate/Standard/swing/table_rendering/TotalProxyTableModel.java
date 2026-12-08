@@ -6,7 +6,8 @@ import javax.swing.table.TableModel;
 
 @SuppressWarnings("serial")
 public class TotalProxyTableModel extends ProxyTableModel {
-	private int totalColumn, descriptionColumn;
+	private int totalColumn;
+	private int descriptionColumn;
 	private String totalString;
 
 	public TotalProxyTableModel(TableModel model, int itotalColumn,

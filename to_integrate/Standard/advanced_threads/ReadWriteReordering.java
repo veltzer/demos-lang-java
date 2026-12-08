@@ -14,7 +14,10 @@ import core.threads.ThreadAffinity.Core;
 abstract class ReadWriteReordering {
 	private static CyclicBarrier b = new CyclicBarrier(3);
 	private static final int COUNT = 40000;
-	private static int x, y, r1, r2;
+	private static int x;
+	private static int y;
+	private static int r1;
+	private static int r2;
 	private static final int DELAY_COUNT = 1000;
 
 	private static class FirstThread extends Thread {

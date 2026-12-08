@@ -9,7 +9,8 @@ public class RightTriangle implements Shape {
 	}
 
 	private RightTriangle() {
-		base = height = 0;
+		base = 0;
+		height = 0;
 	}
 
 	public double area() {

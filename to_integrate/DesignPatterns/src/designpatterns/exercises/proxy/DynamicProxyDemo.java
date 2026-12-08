@@ -35,7 +35,8 @@ public abstract class DynamicProxyDemo {
 					Doable.class.getClassLoader(), new Class<?>[] {
 							Doable.class
 			}, new DynamicDoableProxy(reference));
-			long startTime, endTime;
+			long startTime;
+			long endTime;
 			startTime = System.currentTimeMillis();
 			for (int i = 0; i < 1000000; ++i) {
 				proxy.doIt();

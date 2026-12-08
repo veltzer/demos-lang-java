@@ -2,10 +2,10 @@ package programming.labs.lab1001exceptions_sol;
 
 @SuppressWarnings("serial")
 public class OverdraftException extends RuntimeException {
-	private double amount;
-	private double limit;
-	private double balance;
-	private String accountId;
+	private final double amount;
+	private final double limit;
+	private final double balance;
+	private final String accountId;
 
 	/**
 	 * @param amount
@@ -26,31 +26,15 @@ public class OverdraftException extends RuntimeException {
 		return amount;
 	}
 
-	public void setAmount(double iamount) {
-		amount = iamount;
-	}
-
 	public double getLimit() {
 		return limit;
-	}
-
-	public void setLimit(double ilimit) {
-		limit = ilimit;
 	}
 
 	public double getBalance() {
 		return balance;
 	}
 
-	public void setBalance(double ibalance) {
-		balance = ibalance;
-	}
-
 	public String getAccountId() {
 		return accountId;
-	}
-
-	public void setAccountId(String iaccountId) {
-		accountId = iaccountId;
 	}
 }

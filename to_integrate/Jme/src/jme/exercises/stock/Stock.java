@@ -7,7 +7,10 @@ public class Stock extends MIDlet implements CommandListener {
 	private static final String URL = "http://quote.yahoo.com/d/quotes.csv?f=g&s=";
 	private Form form; // Main form
 	private TextField textField; // Used to enter stock symbol
-	private Command submitCmd, helpCmd, aboutCmd, exitCmd;
+	private Command submitCmd;
+	private Command helpCmd;
+	private Command aboutCmd;
+	private Command exitCmd;
 	private Displayable pausedDisplayable; // Last Displayable object visible
 											// before Midlet paused
 

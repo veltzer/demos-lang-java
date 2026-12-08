@@ -14,7 +14,13 @@ public final class OptimizationTest {
 	private void lowLevelTest() {
 		int x = 12345678;
 		@SuppressWarnings("unused")
-		int y, z, y1, z1;
+		int y;
+		@SuppressWarnings("unused")
+		int z;
+		@SuppressWarnings("unused")
+		int y1;
+		@SuppressWarnings("unused")
+		int z1;
 		long startTime = System.currentTimeMillis();
 		for (int i = 0; i < COUNT; ++i) {
 			y = x / 4;

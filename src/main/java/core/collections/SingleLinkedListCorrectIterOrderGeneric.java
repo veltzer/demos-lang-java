@@ -35,7 +35,8 @@ public class SingleLinkedListCorrectIterOrderGeneric<T> {
 	}
 
 	private int size;
-	private SingleLinkedListElem<T> first, last;
+	private SingleLinkedListElem<T> first;
+	private SingleLinkedListElem<T> last;
 
 	public SingleLinkedListCorrectIterOrderGeneric() {
 		first = null;
@@ -45,9 +46,11 @@ public class SingleLinkedListCorrectIterOrderGeneric<T> {
 
 	public void add(T data) {
 		if (last != null) {
-			last = last.next = new SingleLinkedListElem<T>(data, null);
+			last.next = new SingleLinkedListElem<T>(data, null);
+			last = last.next;
 		} else {
-			last = first = new SingleLinkedListElem<T>(data, null);
+			first = new SingleLinkedListElem<T>(data, null);
+			last = first;
 		}
 		size++;
 	}

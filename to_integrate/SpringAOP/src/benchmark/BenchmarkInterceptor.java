@@ -4,6 +4,7 @@ import org.aopalliance.intercept.MethodInterceptor;
 import org.aopalliance.intercept.MethodInvocation;
 
 public class BenchmarkInterceptor implements MethodInterceptor {
+	@Override
 	public Object invoke(MethodInvocation inv) throws Throwable {
 
 		long startTime = System.currentTimeMillis();

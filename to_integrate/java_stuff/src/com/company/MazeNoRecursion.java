@@ -16,7 +16,11 @@ public class MazeNoRecursion {
             {'*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', ' ', '*'},
             {'*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', ' ', '*'}
     };
-    int size_x, size_y, fx, fy, path_pos;
+    int size_x;
+    int size_y;
+    int fx;
+    int fy;
+    int path_pos;
     int[][] path;
     public MazeNoRecursion(int ifx, int ify) {
         size_x=maze[0].length;

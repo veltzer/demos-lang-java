@@ -62,7 +62,8 @@ public class HtmlLayoutTestApplet extends Applet {
 	@SuppressWarnings("deprecation")
 	private String readString(InputStream is) throws IOException {
 		byte[] data = new byte[10000];
-		int c, pos = 0;
+		int c;
+		int pos = 0;
 
 		while (pos < data.length
 				&& (c = is.read(data, pos, data.length - pos)) != -1) {

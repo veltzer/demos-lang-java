@@ -5,7 +5,7 @@ public class StatefulCalculator {
 
 	public enum Operation {
 		ADD, SUB, MUL, DIV
-	};
+	}
 
 	@Resource
 	private WebServiceContext wsContext;

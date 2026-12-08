@@ -123,32 +123,33 @@ public class InternalFrameDemo extends JFrame implements ActionListener {
 			}
 		});
 	}
-}
 
-@SuppressWarnings("serial")
-class MyInternalFrame extends JInternalFrame {
-	private static int openFrameCount = 0;
+	@SuppressWarnings("serial")
+	private static class MyInternalFrame extends JInternalFrame {
+		private static int openFrameCount = 0;
 
-	private static final int XOFFSET = 30, YOFFSET = 30;
+		private static final int XOFFSET = 30;
+		private static final int YOFFSET = 30;
 
-	public MyInternalFrame() {
-		super("Document #" + (++openFrameCount), true, // resizable
-				true, // closable
-				true, // maximizable
-				true); // iconifiable
+		public MyInternalFrame() {
+			super("Document #" + (++openFrameCount), true, // resizable
+					true, // closable
+					true, // maximizable
+					true); // iconifiable
 
-		// ...Create the GUI and put it in the window...
+			// ...Create the GUI and put it in the window...
 
-		// ...Then set the window size or call pack...
-		setSize(300, 300);
+			// ...Then set the window size or call pack...
+			setSize(300, 300);
 
-		// Set the window's location.
-		setLocation(XOFFSET * openFrameCount, YOFFSET * openFrameCount);
+			// Set the window's location.
+			setLocation(XOFFSET * openFrameCount, YOFFSET * openFrameCount);
 
-		RollingPolygon rollingPolygon = new RollingPolygon();
-		rollingPolygon.init();
-		rollingPolygon.setRunning(true);
+			RollingPolygon rollingPolygon = new RollingPolygon();
+			rollingPolygon.init();
+			rollingPolygon.setRunning(true);
 
-		getContentPane().add(rollingPolygon, BorderLayout.CENTER);
+			getContentPane().add(rollingPolygon, BorderLayout.CENTER);
+		}
 	}
 }

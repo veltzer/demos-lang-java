@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Set;
 
 @SuppressWarnings("serial")
-public final class Point implements Serializable, Cloneable, Comparable<Point> {
+public final class Point implements Serializable, Comparable<Point> {
 	private final int x;
 	private final int y;
 
@@ -83,13 +83,9 @@ public final class Point implements Serializable, Cloneable, Comparable<Point> {
 				.append(']').toString();
 	}
 
-	@Override
-	public Point clone() {
-		try {
-			return (Point) super.clone();
-		} catch (CloneNotSupportedException e) {
-			throw new RuntimeException(e); // this will never happen
-		}
+	/** A copy, made without clone() (Effective Java, item 13). */
+	public Point copy() {
+		return new Point(x, y);
 	}
 
 	@Override
@@ -107,7 +103,7 @@ public final class Point implements Serializable, Cloneable, Comparable<Point> {
 																		// HashSet<Point>();
 		Point p = Point.point(1, 2);
 		h.add(p);
-		System.out.println("Contains=" + h.contains(p.clone()));
+		System.out.println("Contains=" + h.contains(p.copy()));
 
 		List<Point> l = Arrays.asList(Point.point(1, 2), Point.point(1, 1),
 				Point.point(3, 2));

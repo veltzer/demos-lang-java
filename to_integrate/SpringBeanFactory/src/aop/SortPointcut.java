@@ -14,7 +14,7 @@ public class SortPointcut implements Pointcut {
 		return new ClassFilter() {
 			public boolean matches(Class<?> arg0) {
 				return true;
-			};
+			}
 		};
 	}
 

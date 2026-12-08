@@ -16,10 +16,14 @@ class Cell {
 	private String labelText;
 
 	private Component comp;
-	private int row, col;
-	private int rowspan = 1, colspan = 1;
-	private int hgap, vgap;
-	private int hpad, vpad;
+	private int row;
+	private int col;
+	private int rowspan = 1;
+	private int colspan = 1;
+	private int hgap;
+	private int vgap;
+	private int hpad;
+	private int vpad;
 
 	Cell(int hg, int vg, int hp, int vp) {
 		setHgap(hg);
@@ -39,7 +43,8 @@ class Cell {
 		}
 	}
 
-	private int reqwidth, reqheight;
+	private int reqwidth;
+	private int reqheight;
 
 	void addLabels(Container parent) {
 		if (getLabelText() != null && getComp() == null) {
