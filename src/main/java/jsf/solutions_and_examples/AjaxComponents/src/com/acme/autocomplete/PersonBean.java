@@ -1,9 +1,16 @@
 package jsf.solutions_and_examples.AjaxComponents.src.com.acme.autocomplete;
 
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Named;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PersonBean {
+@Named("person")
+@SessionScoped
+public class PersonBean implements Serializable {
+	private static final long serialVersionUID = 1L;
+
 	private String name;
 	private String[] availableNames = {
 			"Ran", "Ron", "Ronald", "Randolf", "Rafael", "Romeo"
@@ -23,6 +30,9 @@ public class PersonBean {
 	 */
 	public List<String> completeName(String prefix) {
 		List<String> completions = new ArrayList<>();
+		if (prefix == null || prefix.isEmpty()) {
+			return completions;
+		}
 		for (String availableName : availableNames) {
 			if (availableName.startsWith(prefix)) {
 				completions.add(availableName);

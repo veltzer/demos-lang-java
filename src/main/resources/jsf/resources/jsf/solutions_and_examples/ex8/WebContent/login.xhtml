@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
+<h:head>
+	<title>Birthday Cake Application</title>
+</h:head>
+<h:body>
+	<div style="text-align: center">
+		<h:form id="loginForm">
+			<h:outputText value="User name" />
+			<h:inputText id="userName" required="true" value="#{login.userName}" />
+			<br />
+			<h:outputText value="Password" />
+			<h:inputSecret id="password" value="#{login.password}" />
+			<br />
+			<h:commandButton value="Login" actionListener="#{login.loginHandler}" action="#{login.checkLogin}" />
+			<br />
+			<h:message for="userName" style="color: red;" />
+			<!-- LoginBean.loginHandler queues its message for the form's client id -->
+			<h:messages for="loginForm" style="color: red;" />
+		</h:form>
+	</div>
+</h:body>
+</html>

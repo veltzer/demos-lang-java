@@ -1,20 +1,22 @@
-<!DOCTYPE faces-config PUBLIC
-  "-//Sun Microsystems, Inc.//DTD JavaServer Faces Config 1.1//EN"
-  "http://java.sun.com/dtd/web-facesconfig_1_1.dtd">
-<faces-config>
-	<managed-bean>
-		<managed-bean-name>cake</managed-bean-name>
-		<managed-bean-class>com.acme.birthday.BirthdayCakeBean</managed-bean-class>
-		<managed-bean-scope>session</managed-bean-scope>
-	</managed-bean>
-	
-	<managed-bean>
-		<managed-bean-name>login</managed-bean-name>
-		<managed-bean-class>com.acme.birthday.LoginBean</managed-bean-class>
-		<managed-bean-scope>session</managed-bean-scope>
-	</managed-bean>
-
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config xmlns="https://jakarta.ee/xml/ns/jakartaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_4_1.xsd"
+	version="4.1">
+	<!-- the beans are CDI beans now: @Named and a scope on the class -->
+	<!-- checkLogin's outcomes; login and help are found by name -->
+	<navigation-rule>
+		<from-view-id>*</from-view-id>
+		<navigation-case>
+			<from-outcome>loggedIn</from-outcome>
+			<to-view-id>/index.xhtml</to-view-id>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>notLoggedIn</from-outcome>
+			<to-view-id>/login.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
 	<lifecycle>
-		<phase-listener>com.acme.birthday.BirthdayPhaseListener</phase-listener>
+		<phase-listener>jsf.solutions_and_examples.ex8.src.com.acme.birthday.BirthdayPhaseListener</phase-listener>
 	</lifecycle>
 </faces-config>

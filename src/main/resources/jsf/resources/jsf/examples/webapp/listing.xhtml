@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
+<h:head>
+	<title>CD Listing</title>
+	<style>
+		.oddRow {background-color: gray}
+		.evenRow {background-color: lightblue}
+		.ocean {background-color: cyan}
+		.tableHeader {background-color: white}
+	</style>
+</h:head>
+<h:body styleClass="ocean">
+	<h:form>
+		<h:dataTable id="items" value="#{CDManagerBean.cds}" var="cd" rowClasses="oddRow, evenRow" headerClass="tableHeader">
+			<h:column>
+				<f:facet name="header">
+					<h:outputText value="Title" />
+				</f:facet>
+				<h:commandLink action="#{CDManagerBean.editCD}">
+					<h:outputText value="#{cd.title}" />
+				</h:commandLink>
+			</h:column>
+			<h:column>
+				<f:facet name="header">
+					<h:outputText value="Artist" />
+				</f:facet>
+				<h:outputText value="#{cd.artist}" />
+			</h:column>
+			<h:column>
+				<f:facet name="header">
+					<h:outputText value="Price" />
+				</f:facet>
+				<h:outputText value="#{cd.price}" />
+			</h:column>
+		</h:dataTable>
+		<br />
+		<h:outputLink value="cdForm.xhtml">Add CD</h:outputLink>
+	</h:form>
+</h:body>
+</html>

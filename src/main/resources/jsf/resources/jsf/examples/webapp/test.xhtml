@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:arcmind="http://arcmind.com/jsf/component/tags">
+<h:head>
+	<title>Form Test</title>
+	<link rel="stylesheet" type="text/css" href="#{request.contextPath}/styles.css" />
+</h:head>
+<h:body>
+	<h1>IBM DEVELOPER WORKS</h1>
+	<arcmind:slabel label="Form Test" />
+	<h:form id="test">
+		<!--
+		<arcmind:label for="name" label="Name" errorStyleClass="errorText">
+			<h:inputText id="name" required="true" />
+		</arcmind:label>
+		<h:message for="name" />
+		-->
+		<br />
+		<br />
+		<br />
+		<h:commandButton value="Submit" action="success" />
+	</h:form>
+</h:body>
+</html>

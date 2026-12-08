@@ -1,8 +1,12 @@
 package jsf.jsf_vs_jsp.jsfclass.src.mycompany;
 
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.inject.Named;
 import java.io.Serializable;
 
 @SuppressWarnings("serial")
+@Named("greetingBean")
+@RequestScoped
 public class GreetingBean implements Serializable {
 
 	private String name;

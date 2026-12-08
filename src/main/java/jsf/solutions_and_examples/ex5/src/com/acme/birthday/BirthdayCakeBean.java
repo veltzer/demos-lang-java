@@ -1,5 +1,8 @@
 package jsf.solutions_and_examples.ex5.src.com.acme.birthday;
 
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Named;
+import java.io.Serializable;
 import jakarta.faces.component.UIComponent;
 import jakarta.faces.component.UIPanel;
 import java.util.List;
@@ -8,7 +11,11 @@ import jakarta.faces.component.html.HtmlGraphicImage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.ActionEvent;
 
-public class BirthdayCakeBean {
+@Named("cake")
+@SessionScoped
+public class BirthdayCakeBean implements Serializable {
+	private static final long serialVersionUID = 1L;
+
 	private int userAge;
 
 	public int getUserAge() {

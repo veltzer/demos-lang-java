@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:arcmind="http://arcmind.com/jsf/component/tags">
+<h:head>
+	<title>CD Form</title>
+	<link rel="stylesheet" type="text/css" href="#{request.contextPath}/styles.css" />
+</h:head>
+<h:body style="background-color: white">
+	<h2>CD Form</h2>
+	<h:form id="cdForm">
+		<h:inputHidden id="rowIndex" value="#{CDManagerBean.rowIndex}" />
+		<arcmind:slabel label="this is a label" />
+		<br />
+		<arcmind:field id="title" value="#{CDManagerBean.title}" label="Title:" errorStyleClass="errorText" required="true" />
+		<br />
+		<arcmind:field id="artist" value="#{CDManagerBean.artist}" label="Artist:" errorStyleClass="errorText" required="true" />
+		<br />
+		<arcmind:field id="price" value="#{CDManagerBean.price}" label="CD Price:" errorStyleClass="errorText" required="true">
+			<f:validateDoubleRange maximum="1000.0" minimum="1.0" />
+		</arcmind:field>
+		<br />
+		<h:commandButton id="submitAdd" action="#{CDManagerBean.addCD}" value="Add CD" rendered="#{not CDManagerBean.editMode}" />
+		<h:commandButton id="submitUpdate" action="#{CDManagerBean.updateCD}" value="Update CD" rendered="#{CDManagerBean.editMode}" />
+	</h:form>
+</h:body>
+</html>

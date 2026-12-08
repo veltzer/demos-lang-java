@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
+<h:head>
+	<title>JSF Calculator</title>
+</h:head>
+<h:body>
+	<div style="text-align: center">
+		<h:form id="calc">
+			<!-- Debug output element. See the CalculatorBean source for details.
+			<h:outputText id="debug" value="" />
+			<br />
+			-->
+			<h:inputText id="displayValue" value="#{calc.displayValue}" />
+			<br />
+			<h:commandButton value="+" id="plus" actionListener="#{calc.doPlus}" />
+			<h:commandButton value="-" id="minus" actionListener="#{calc.doMinus}" />
+			<h:commandButton value="/" id="div" actionListener="#{calc.doDiv}" />
+			<h:commandButton value="*" id="times" actionListener="#{calc.doTimes}" />
+			<h:commandButton value="=" id="eq" actionListener="#{calc.doEq}" />
+		</h:form>
+	</div>
+</h:body>
+</html>

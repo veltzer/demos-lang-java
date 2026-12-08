@@ -78,6 +78,11 @@ from 2007, microemu's MIDP 2.0 API and BSF 2.4.
 			<version>3.1.0</version>
 		</dependency>
 		<dependency>
+			<groupId>jakarta.enterprise</groupId>
+			<artifactId>jakarta.enterprise.cdi-api</artifactId>
+			<version>5.0.0</version>
+		</dependency>
+		<dependency>
 			<groupId>jakarta.annotation</groupId>
 			<artifactId>jakarta.annotation-api</artifactId>
 			<version>3.0.0</version>

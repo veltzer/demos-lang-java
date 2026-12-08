@@ -1,24 +1,31 @@
 package jsf.examples.src.com.arcmind.jsfquickstart;
 
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Named;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.faces.model.DataModel;
 import jakarta.faces.model.ListDataModel;
 
-public class CDManagerBean {
+@Named("CDManagerBean")
+@SessionScoped
+public class CDManagerBean implements Serializable {
+	private static final long serialVersionUID = 1L;
+
 	private String title;
 	private Float price;
 	private String artist;
 	private boolean editMode = false;
 	private int rowIndex = -1;
 
-	private List<CD> cds = new ArrayList<CD>();
-	private DataModel<CD> cdModel = new ListDataModel<>();
-
-	{
-		cdModel.setWrappedData(cds);
-	}
+	private ArrayList<CD> cds = new ArrayList<>();
+	/**
+	 * The table's model over cds. A DataModel is not serializable, so a
+	 * session restored from disk builds it again on first use.
+	 */
+	private transient DataModel<CD> cdModel;
 
 	/**
 	 * @return Returns the artist.
@@ -38,6 +45,9 @@ public class CDManagerBean {
 	 * @return Returns the cds.
 	 */
 	public DataModel<CD> getCds() {
+		if (cdModel == null) {
+			cdModel = new ListDataModel<>(cds);
+		}
 		return cdModel;
 	}
 
@@ -45,7 +55,8 @@ public class CDManagerBean {
 	 * @param cds The cds to set.
 	 */
 	public void setCds(List<CD> icds) {
-		cds = icds;
+		cds = new ArrayList<>(icds);
+		cdModel = null;
 	}
 
 	/**
@@ -82,12 +93,12 @@ public class CDManagerBean {
 	}
 
 	public String editCD() {
-		CD cd = cdModel.getRowData();
+		CD cd = getCds().getRowData();
 		title = cd.getTitle();
 		artist = cd.getArtist();
 		price = cd.getPrice();
 		editMode = true;
-		rowIndex = cdModel.getRowIndex();
+		rowIndex = getCds().getRowIndex();
 		return "success";
 	}
 

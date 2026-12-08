@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
+<h:head>
+	<title>JSF Birthday Cake</title>
+</h:head>
+<h:body>
+	<div style="text-align: center">
+		<h:form id="ageForm">
+			<h:outputText value="How old are you? " />
+			<h:inputText id="userAge" size="4" value="#{cake.userAge}" required="true" validator="#{cake.validateAge}" />
+			<h:commandButton value="It's my birthday!" id="birthday" actionListener="#{cake.showCake}" />
+			<br />
+			<h:message for="userAge" style="color: red;" />
+		</h:form>
+		<br />
+		<!-- BirthdayCakeBean.showCake adds the images to this panel -->
+		<h:panelGroup id="cake" rendered="false" />
+	</div>
+</h:body>
+</html>

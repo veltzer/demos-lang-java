@@ -1,5 +1,8 @@
 package jsf.solutions_and_examples.ex7.src.com.acme.birthday;
 
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Named;
+import java.io.Serializable;
 import jakarta.faces.component.UICommand;
 import jakarta.faces.component.UIComponent;
 import jakarta.faces.component.UIPanel;
@@ -12,7 +15,11 @@ import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.ActionEvent;
 import jakarta.faces.validator.ValidatorException;
 
-public class BirthdayCakeBean {
+@Named("cake")
+@SessionScoped
+public class BirthdayCakeBean implements Serializable {
+	private static final long serialVersionUID = 1L;
+
 	private static final int MIN_AGE = 1;
 	private static final int MAX_AGE = 120;
 	private int userAge;

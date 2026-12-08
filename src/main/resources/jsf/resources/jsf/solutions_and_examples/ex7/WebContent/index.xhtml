@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:p="jakarta.faces.passthrough">
+<f:loadBundle basename="birthday" var="str" />
+<h:head>
+	<title>#{str.title}</title>
+</h:head>
+<h:body dir="#{str.dir}">
+	<div style="text-align: center">
+		<h:form id="ageForm">
+			<h:commandLink value="en" actionListener="#{cake.setCurLocale}" immediate="true" />
+			<h:commandLink value="fr" actionListener="#{cake.setCurLocale}" immediate="true" />
+			<h:commandLink value="he" actionListener="#{cake.setCurLocale}" immediate="true" />
+			<br />
+			<h:outputText value="#{str.how_old}" />
+			<h:inputText id="userAge" size="4" value="#{cake.userAge}" required="true" validator="#{cake.validateAge}" />
+			<h:commandButton value="#{str.birthday}" id="birthday" actionListener="#{cake.showCake}" />
+			<br />
+			<h:message for="userAge" style="color: red;" />
+		</h:form>
+		<br />
+		<!-- BirthdayCakeBean.showCake adds the images to this panel -->
+		<h:panelGroup id="cake" rendered="false" p:dir="ltr" />
+	</div>
+</h:body>
+</html>

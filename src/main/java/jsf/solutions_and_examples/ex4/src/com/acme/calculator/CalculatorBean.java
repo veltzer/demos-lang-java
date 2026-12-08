@@ -1,8 +1,15 @@
 package jsf.solutions_and_examples.ex4.src.com.acme.calculator;
 
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Named;
+import java.io.Serializable;
 import jakarta.faces.event.ActionEvent;
 
-public class CalculatorBean {
+@Named("calc")
+@SessionScoped
+public class CalculatorBean implements Serializable {
+	private static final long serialVersionUID = 1L;
+
 	private static final int NOP = 0;
 	private static final int PLUS = 1;
 	private static final int MINUS = 2;

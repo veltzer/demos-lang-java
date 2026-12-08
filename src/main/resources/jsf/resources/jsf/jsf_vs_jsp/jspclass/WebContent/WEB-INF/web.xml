@@ -7,7 +7,7 @@
   
   	<servlet>
 	    <servlet-name>GreetingServlet</servlet-name>
-	    <servlet-class>mycompany.servlets.GreetingServlet</servlet-class>
+	    <servlet-class>jsf.jsf_vs_jsp.jspclass.src.mycompany.servlets.GreetingServlet</servlet-class>
 		<load-on-startup>1</load-on-startup>
 	</servlet>
   

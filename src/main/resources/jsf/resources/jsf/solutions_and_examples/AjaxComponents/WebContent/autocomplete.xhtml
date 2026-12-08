@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets">
+<h:head>
+	<title>Auto complete</title>
+</h:head>
+<h:body>
+	<h:form id="form">
+		<h:outputLabel for="personName" value="Person name:" />
+		<h:inputText id="personName" value="#{person.name}" autocomplete="off">
+			<!-- every key sends the text so far and redraws only the suggestions -->
+			<f:ajax event="keyup" render="suggestions" />
+		</h:inputText>
+		<h:panelGroup id="suggestions" layout="block">
+			<ui:repeat value="#{person.completeName(person.name)}" var="item">
+				<h:commandLink value="#{item}">
+					<f:setPropertyActionListener target="#{person.name}" value="#{item}" />
+					<f:ajax render="@form" />
+				</h:commandLink>
+				<br />
+			</ui:repeat>
+		</h:panelGroup>
+	</h:form>
+</h:body>
+</html>

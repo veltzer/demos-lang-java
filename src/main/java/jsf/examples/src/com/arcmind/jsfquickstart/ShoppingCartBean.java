@@ -1,16 +1,22 @@
 package jsf.examples.src.com.arcmind.jsfquickstart;
 
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Named;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
 import jakarta.faces.context.FacesContext;
 
-public class ShoppingCartBean {
-	private Map<String, CD> itemMap = new TreeMap<>();
-	private List<CD> items = new ArrayList<>();
+@Named("cart")
+@SessionScoped
+public class ShoppingCartBean implements Serializable {
+	private static final long serialVersionUID = 1L;
+
+	private TreeMap<String, CD> itemMap = new TreeMap<>();
+	private ArrayList<CD> items = new ArrayList<>();
 
 	public String add() {
 		/* Grab the request map from the faces context */

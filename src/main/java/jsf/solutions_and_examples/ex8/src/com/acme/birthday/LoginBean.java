@@ -1,10 +1,17 @@
 package jsf.solutions_and_examples.ex8.src.com.acme.birthday;
 
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Named;
+import java.io.Serializable;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.ActionEvent;
 
-public class LoginBean {
+@Named("login")
+@SessionScoped
+public class LoginBean implements Serializable {
+	private static final long serialVersionUID = 1L;
+
 	private boolean loggedIn;
 
 	private String userName;
