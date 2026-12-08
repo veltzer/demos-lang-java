@@ -16,40 +16,40 @@ public class MazeNoRecursion {
             {'*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', ' ', '*'},
             {'*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', ' ', '*'}
     };
-    int size_x;
-    int size_y;
+    int sizeX;
+    int sizeY;
     int fx;
     int fy;
-    int path_pos;
+    int pathPos;
     int[][] path;
     public MazeNoRecursion(int ifx, int ify) {
-        size_x=maze[0].length;
-        size_y=maze.length;
+        sizeX=maze[0].length;
+        sizeY=maze.length;
         fx=ifx;
         fy=ify;
-        path=new int[size_x*size_y][2];
-        path_pos=0;
+        path=new int[sizeX*sizeY][2];
+        pathPos=0;
     }
 
-    void print_path() {
-        for(int i=0;i<path_pos;i++) {
+    void printPath() {
+        for(int i=0;i<pathPos;i++) {
             System.out.println("x,y is "+path[i][0]+" "+path[i][1]);
         }
         /*
-        for(int i=path_pos-1;i>=0;i--) {
+        for(int i=pathPos-1;i>=0;i--) {
             System.out.print("("+path[i][0]+","+path[i][1]+") ");
         }
         */
         System.out.println();
     }
 
-    void add_to_path(int x, int y) {
-        path[path_pos][0]=x;
-        path[path_pos][1]=y;
-        path_pos++;
+    void addToPath(int x, int y) {
+        path[pathPos][0]=x;
+        path[pathPos][1]=y;
+        pathPos++;
     }
 
-    boolean go_to(int gx, int gy) {
+    boolean goTo(int gx, int gy) {
         /* check if:
             gx, gy are still on the grid -> done
             gx, gy is not a wall -> done
@@ -58,7 +58,7 @@ public class MazeNoRecursion {
             add to path
             and call solve recursively
          */
-        if(gx<0 || gx>=size_x || gy<0 || gy>=size_y) {
+        if(gx<0 || gx>=sizeX || gy<0 || gy>=sizeY) {
             return false;
         }
         if(maze[gy][gx]=='*') {
@@ -68,37 +68,37 @@ public class MazeNoRecursion {
             return false;
         }
         maze[gy][gx]='v';
-        add_to_path(gx, gy);
+        addToPath(gx, gy);
         return true;
     }
 
     boolean solve(int sx, int sy) {
-        add_to_path(sx, sy);
+        addToPath(sx, sy);
         while(sx!=fx || sy!=fy) {
             // System.out.println("sx is "+sx+", and sy is "+sy);
-            // print_path();
-            if(go_to(sx+1, sy)) {
+            // printPath();
+            if(goTo(sx+1, sy)) {
                 sx++;
                 continue;
             }
-            if(go_to(sx-1,sy)) {
+            if(goTo(sx-1,sy)) {
                 sx--;
                 continue;
             }
-            if(go_to(sx, sy-1)) {
+            if(goTo(sx, sy-1)) {
                 sy--;
                 continue;
             }
-            if(go_to(sx, sy+1)) {
+            if(goTo(sx, sy+1)) {
                 sy++;
                 continue;
             }
-            if(path_pos==0) {
+            if(pathPos==0) {
                 return false;
             } else {
-                path_pos--;
-                sx = path[path_pos][0];
-                sy = path[path_pos][1];
+                pathPos--;
+                sx = path[pathPos][0];
+                sy = path[pathPos][1];
             }
         }
         return true;
@@ -109,7 +109,7 @@ public class MazeNoRecursion {
         if(!m.solve(1, 1)) {
             System.out.println("Cant solve");
         } else {
-            m.print_path();
+            m.printPath();
         }
     }
 }

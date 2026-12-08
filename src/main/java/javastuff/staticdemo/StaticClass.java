@@ -12,8 +12,8 @@ public class StaticClass {
 
     }
     public static void main(String[] args) {
-        StaticClass my_object=new StaticClass();
-        // my_object.y
+        StaticClass myObject=new StaticClass();
+        // myObject.y
         System.out.println("Hello, World!");
     }
 }

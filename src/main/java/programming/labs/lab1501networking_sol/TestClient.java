@@ -44,7 +44,7 @@ public class TestClient implements ActionListener {
 		}
 	}
 
-	public void finalize_it() {
+	public void finalizeIt() {
 		try {
 			socket.close();
 		} catch (IOException e) {

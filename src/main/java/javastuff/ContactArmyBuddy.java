@@ -5,9 +5,9 @@ import java.util.Scanner;
 public final class ContactArmyBuddy extends ContactBase {
     private String armyid;
 
-    public ContactArmyBuddy(String[] split_strings) {
-        super(split_strings);
-        setArmyid(split_strings[4]);
+    public ContactArmyBuddy(String[] splitStrings) {
+        super(splitStrings);
+        setArmyid(splitStrings[4]);
     }
     public ContactArmyBuddy() {
 
@@ -21,7 +21,7 @@ public final class ContactArmyBuddy extends ContactBase {
         this.armyid = armyid;
     }
     @Override
-    public String to_line() {
+    public String toLine() {
         return String.format("%s,%s,%s,%s,%s\n",
                 "ArmyBuddy",
                 getName(),
@@ -31,7 +31,7 @@ public final class ContactArmyBuddy extends ContactBase {
         );
     }
     @Override
-    public void read_extra_properties(Scanner scanner) {
+    public void readExtraProperties(Scanner scanner) {
         System.out.print("What armyid: ");
         String armyid=scanner.nextLine();
         setArmyid(armyid);

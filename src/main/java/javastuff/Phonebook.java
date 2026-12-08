@@ -8,8 +8,8 @@ import java.util.Scanner;
 
 public class Phonebook {
     // these are constants
-    int MAX_NUMBER_OF_CONTACTS=100;
-    String FILENAME="contacts.txt";
+    static final int MAX_NUMBER_OF_CONTACTS=100;
+    static final String FILENAME="contacts.txt";
 
     // these are real members
     Contact[] contacts;
@@ -28,33 +28,33 @@ public class Phonebook {
         } catch (FileNotFoundException e) {
             throw new RuntimeException(e);
         }
-        int line_counter = 0;
+        int lineCounter = 0;
         while (scanner.hasNextLine()) {
-            String current_line = scanner.nextLine();
-            line_counter++;
-            String[] split_strings = current_line.split(",");
-            if (split_strings.length != 3) {
-                System.err.println("You stupid user! Your line " + line_counter + " is very bad");
+            String currentLine = scanner.nextLine();
+            lineCounter++;
+            String[] splitStrings = currentLine.split(",");
+            if (splitStrings.length != 3) {
+                System.err.println("You stupid user! Your line " + lineCounter + " is very bad");
                 return;
             }
-            Contact new_contact = new Contact(split_strings[0], split_strings[1], split_strings[2]);
-            contacts[capacity] = new_contact;
+            Contact newContact = new Contact(splitStrings[0], splitStrings[1], splitStrings[2]);
+            contacts[capacity] = newContact;
             capacity++;
         }
     }
 
     public void write() {
         try {
-            FileWriter file_writer = new FileWriter(FILENAME);
+            FileWriter fileWriter = new FileWriter(FILENAME);
             for (int i = 0; i < capacity; i++) {
-                Contact current_contact = this.contacts[i];
-                String contact_to_write=String.format("%s,%s,%s\n",
-                        current_contact.getName(),
-                        current_contact.getSurname(),
-                        current_contact.getPhone());
-                file_writer.write(contact_to_write);
+                Contact currentContact = this.contacts[i];
+                String contactToWrite=String.format("%s,%s,%s\n",
+                        currentContact.getName(),
+                        currentContact.getSurname(),
+                        currentContact.getPhone());
+                fileWriter.write(contactToWrite);
             }
-            file_writer.close();
+            fileWriter.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -66,7 +66,7 @@ public class Phonebook {
         }
     }
 
-    public void loop_menu() {
+    public void loopMenu() {
         outer: while(true) {
             System.out.println("Phonebook in java (ver 5.6.1-beta)");
             System.out.println("==================================");
@@ -77,19 +77,19 @@ public class Phonebook {
             System.out.println("5) print the phonebook");
             System.out.println("6) exit");
             Scanner scanner=new Scanner(System.in);
-            String user_answer=scanner.nextLine();
-            switch (user_answer) {
+            String userAnswer=scanner.nextLine();
+            switch (userAnswer) {
                 case "1":
-                    this.add_contact(scanner);
+                    this.addContact(scanner);
                     break;
                 case "2":
-                    this.remove_contact(scanner);
+                    this.removeContact(scanner);
                     break;
                 case "3":
-                    this.search_for_contact(scanner);
+                    this.searchForContact(scanner);
                     break;
                 case "4":
-                    this.change_phone(scanner);
+                    this.changePhone(scanner);
                     break;
                 case "5":
                     this.print();
@@ -104,19 +104,19 @@ public class Phonebook {
         }
     }
 
-    private void add_contact(Scanner scanner) {
+    private void addContact(Scanner scanner) {
         System.out.print("What is the name of the contact: ");
         String name=scanner.nextLine();
         System.out.print("What is the surname of the contact: ");
         String surname=scanner.nextLine();
         System.out.print("What is the phone of the contact: ");
         String phone=scanner.nextLine();
-        Contact new_contact = new Contact(name, surname, phone);
-        this.contacts[capacity]=new_contact;
+        Contact newContact = new Contact(name, surname, phone);
+        this.contacts[capacity]=newContact;
         capacity++;
     }
 
-    private void remove_contact(Scanner scanner) {
+    private void removeContact(Scanner scanner) {
         /*
             contacts:
                 | X | Y | Z | NULL | NULL | NULL |....
@@ -127,8 +127,8 @@ public class Phonebook {
         System.out.print("What is the name of the contact: ");
         String name=scanner.nextLine();
         for(int i=0;i<this.capacity;i++) {
-            Contact current_contact=this.contacts[i];
-            if(current_contact.getName().equals(name)) {
+            Contact currentContact=this.contacts[i];
+            if(currentContact.getName().equals(name)) {
                 if(i<this.capacity-1) {
                     this.contacts[i] = this.contacts[capacity - 1];
                 }
@@ -140,28 +140,28 @@ public class Phonebook {
         System.out.println("Haven't found you contact");
     }
 
-    private void search_for_contact(Scanner scanner) {
+    private void searchForContact(Scanner scanner) {
         System.out.print("What is the name of the contact: ");
         String name=scanner.nextLine();
         for(int i=0;i<this.capacity;i++) {
-            Contact current_contact = this.contacts[i];
-            if (current_contact.getName().equals(name)) {
-                System.out.println(current_contact);
+            Contact currentContact = this.contacts[i];
+            if (currentContact.getName().equals(name)) {
+                System.out.println(currentContact);
                 break;
             }
         }
         System.out.println("Haven't found you contact");
     }
 
-    private void change_phone(Scanner scanner) {
+    private void changePhone(Scanner scanner) {
         System.out.print("What is the name of the contact: ");
         String name=scanner.nextLine();
         for(int i=0;i<this.capacity;i++) {
-            Contact current_contact = this.contacts[i];
-            if (current_contact.getName().equals(name)) {
+            Contact currentContact = this.contacts[i];
+            if (currentContact.getName().equals(name)) {
                 System.out.print("What is the new phone of the contact: ");
-                String new_phone=scanner.nextLine();
-                current_contact.setPhone(new_phone);
+                String newPhone=scanner.nextLine();
+                currentContact.setPhone(newPhone);
                 break;
             }
         }
@@ -172,6 +172,6 @@ public class Phonebook {
         Phonebook phonebook=new Phonebook();
         phonebook.read();
         // phonebook.print();
-        phonebook.loop_menu();
+        phonebook.loopMenu();
     }
 }

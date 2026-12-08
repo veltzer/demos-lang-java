@@ -23,11 +23,11 @@ public class StaticVariable {
     static int x=7;
     int y=17;
     public static void main(String[] args) {
-        StaticVariable my_object=new StaticVariable();
-        // my_object.y
+        StaticVariable myObject=new StaticVariable();
+        // myObject.y
         System.out.println("Hello, World!" +x);
     }
-    public void do_something(){
+    public void doSomething(){
         System.out.println("Hello, World!" +x+y);
     }
 }

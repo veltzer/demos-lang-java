@@ -11,11 +11,11 @@ public class Inheritance {
             name=iname;
             salary=isalary;
         }
-        public void print_me() {
+        public void printMe() {
             System.out.println("my name is "+name);
             System.out.println("my salary is "+salary);
         }
-        public int get_salary(){
+        public int getSalary(){
             return salary;
         }
     }
@@ -27,16 +27,16 @@ public class Inheritance {
             super(iname, isalary);
             bonus= ibonus;
         }
-        public void print_me() {
-            super.print_me();
+        public void printMe() {
+            super.printMe();
             //System.out.println("my name is "+name);
             //System.out.println("my salary is "+salary);
             System.out.println("my bonus is "+bonus);
         }
-        public int get_salary(){
+        public int getSalary(){
             return salary+bonus;
         }
-        public void make_bonus_bigger() {
+        public void makeBonusBigger() {
             bonus+=bonus;
         }
     }
@@ -49,10 +49,10 @@ public class Inheritance {
             employees[0]=mark;
             employees[1]=shay;
         }
-        public int all_salaries() {
+        public int allSalaries() {
             int sum=0;
             for(int i=0;i<employees.length;i++) {
-                sum+=employees[i].get_salary();
+                sum+=employees[i].getSalary();
             }
             return sum;
         }
@@ -60,9 +60,9 @@ public class Inheritance {
 
     public static void main(String[] args) {
         //Factory factory=new Factory();
-        //System.out.println("sum of all salaries is "+factory.all_salaries());
+        //System.out.println("sum of all salaries is "+factory.allSalaries());
         Manager m = new Manager("shay", 100, 20);
-        m.print_me();
+        m.printMe();
         //System.out.println("my type is "+m.getClass().getName());
         //Employee e=m;
         //System.out.println("my type is "+e.getClass().getName());

@@ -8,7 +8,7 @@ public class PassingArraysToFunctions {
         }
         return sum/a.length;
     }
-    public static void print_length_of_array(double[] a) {
+    public static void printLengthOfArray(double[] a) {
         System.out.println("The length of the array is "+a.length);
     }
     public static void main(String[] args) {

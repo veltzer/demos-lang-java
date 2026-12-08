@@ -13,12 +13,10 @@ public abstract class Copy {
 	private static final String ERR_STRING1 = "Copy operation seems to have failed";
 
 	public static void copy(String inName, String outName) {
-		BufferedInputStream in = null;
-		BufferedOutputStream out = null;
-
-		try {
-			in = new BufferedInputStream(new FileInputStream(inName));
-			out = new BufferedOutputStream(new FileOutputStream(outName));
+		// try-with-resources closes both files, the output before the
+		// input, whether the copy succeeds or throws
+		try (BufferedInputStream in = new BufferedInputStream(new FileInputStream(inName));
+				BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(outName))) {
 			// notice that we use our own buffer anyway
 			// even though we use the buffer steams in order
 			// to cut down on the number of method calls
@@ -34,24 +32,6 @@ public abstract class Copy {
 			// as not the sweep the error condition under the
 			// table
 			throw new RuntimeException(e);
-		} finally {
-			// notice the strict way to make sure we
-			// close both files
-			if (in != null) {
-				try {
-					in.close();
-				} catch (IOException e) {
-					throw new RuntimeException(e);
-				} finally {
-					if (out != null) {
-						try {
-							out.close();
-						} catch (IOException e) {
-							throw new RuntimeException(e);
-						}
-					}
-				}
-			}
 		}
 	}
 

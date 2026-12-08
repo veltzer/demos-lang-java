@@ -16,34 +16,34 @@ public class Maze {
             {'*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', ' ', '*'},
             {'*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', ' ', '*'}
     };
-    int size_x;
-    int size_y;
+    int sizeX;
+    int sizeY;
     int fx;
     int fy;
-    int path_pos;
+    int pathPos;
     int[][] path;
     public Maze(int ifx, int ify) {
-        size_x=maze[0].length;
-        size_y=maze.length;
+        sizeX=maze[0].length;
+        sizeY=maze.length;
         fx=ifx;
         fy=ify;
-        path=new int[size_x*size_y][2];
-        path_pos=0;
+        path=new int[sizeX*sizeY][2];
+        pathPos=0;
     }
 
-    void print_path() {
-        for(int i=path_pos-1;i>=0;i--) {
+    void printPath() {
+        for(int i=pathPos-1;i>=0;i--) {
             System.out.println("x,y is "+path[i][0]+" "+path[i][1]);
         }
     }
 
-    void add_to_path(int x, int y) {
-        path[path_pos][0]=x;
-        path[path_pos][1]=y;
-        path_pos++;
+    void addToPath(int x, int y) {
+        path[pathPos][0]=x;
+        path[pathPos][1]=y;
+        pathPos++;
     }
 
-    boolean check_and_add_to_path(int gx, int gy) {
+    boolean checkAndAddToPath(int gx, int gy) {
         /* check if:
             gx, gy are still on the grid -> done
             gx, gy is not a wall -> done
@@ -52,7 +52,7 @@ public class Maze {
             add to path
             and call solve recursively
          */
-        if(gx<0 || gx>=size_x || gy<0 || gy>=size_y) {
+        if(gx<0 || gx>=sizeX || gy<0 || gy>=sizeY) {
             return false;
         }
         if(maze[gy][gx]=='*') {
@@ -63,7 +63,7 @@ public class Maze {
         }
         maze[gy][gx]='v';
         if (solve(gx,gy)) {
-            add_to_path(gx, gy);
+            addToPath(gx, gy);
             return true;
         }
         return false;
@@ -74,16 +74,16 @@ public class Maze {
         if(sx==fx && sy==fy) {
             return true;
         }
-        if(check_and_add_to_path(sx+1, sy)) {
+        if(checkAndAddToPath(sx+1, sy)) {
             return true;
         }
-        if(check_and_add_to_path(sx-1, sy)) {
+        if(checkAndAddToPath(sx-1, sy)) {
             return true;
         }
-        if(check_and_add_to_path(sx, sy+1)) {
+        if(checkAndAddToPath(sx, sy+1)) {
             return true;
         }
-        if(check_and_add_to_path(sx, sy-1)) {
+        if(checkAndAddToPath(sx, sy-1)) {
             return true;
         }
         maze[sy][sx]=' ';
@@ -95,7 +95,7 @@ public class Maze {
         if(!m.solve(1, 1)) {
             System.out.println("Cant solve");
         } else {
-            m.print_path();
+            m.printPath();
         }
     }
 }

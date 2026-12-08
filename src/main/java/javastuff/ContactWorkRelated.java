@@ -4,9 +4,9 @@ import java.util.Scanner;
 
 public final class ContactWorkRelated extends ContactBase {
     private String company;
-    public ContactWorkRelated(String[] split_strings) {
-        super(split_strings);
-        setCompany(split_strings[4]);
+    public ContactWorkRelated(String[] splitStrings) {
+        super(splitStrings);
+        setCompany(splitStrings[4]);
     }
     public ContactWorkRelated() {
     }
@@ -19,7 +19,7 @@ public final class ContactWorkRelated extends ContactBase {
         this.company = company;
     }
     @Override
-    public String to_line() {
+    public String toLine() {
         return String.format("%s,%s,%s,%s,%s\n",
                 "WorkRelated",
                 getName(),
@@ -29,7 +29,7 @@ public final class ContactWorkRelated extends ContactBase {
         );
     }
     @Override
-    public void read_extra_properties(Scanner scanner) {
+    public void readExtraProperties(Scanner scanner) {
         System.out.print("What company: ");
         String company=scanner.nextLine();
         setCompany(company);

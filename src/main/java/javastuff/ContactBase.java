@@ -7,15 +7,15 @@ public class ContactBase {
     private String surname;
     private String phone;
 
-    public ContactBase (String[] split_strings) {
-        this.name = split_strings[1];
-        this.surname = split_strings[2];
-        this.phone = split_strings[3];
+    public ContactBase (String[] splitStrings) {
+        this.name = splitStrings[1];
+        this.surname = splitStrings[2];
+        this.phone = splitStrings[3];
     }
     public ContactBase() {
     }
 
-    public String to_line() {
+    public String toLine() {
         return String.format("%s,%s,%s,%s\n",
                 "Base",
                 getName(),
@@ -24,13 +24,13 @@ public class ContactBase {
         );
     }
 
-    public void read_extra_properties(Scanner scanner) {
+    public void readExtraProperties(Scanner scanner) {
     }
 
-    public void setBaseAttributes(String[] split_strings) {
-        this.name = split_strings[1];
-        this.surname = split_strings[2];
-        this.phone = split_strings[3];
+    public void setBaseAttributes(String[] splitStrings) {
+        this.name = splitStrings[1];
+        this.surname = splitStrings[2];
+        this.phone = splitStrings[3];
     }
 
     public String getName() {

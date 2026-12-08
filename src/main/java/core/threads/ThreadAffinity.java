@@ -161,7 +161,7 @@ abstract class ThreadAffinity {
 			final int index;
 			try {
 				index = Integer.parseInt(token);
-			} catch (NumberFormatException e1) {
+			} catch (NumberFormatException nfe) {
 				ParseException e = new ParseException(
 						"Can't parse [" + i + "]='" + token + "' as Integer",
 						i);

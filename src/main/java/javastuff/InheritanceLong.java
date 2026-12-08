@@ -1,6 +1,6 @@
 package javastuff;
 
-public class inheritance_long {
+public class InheritanceLong {
     /* these class I write */
     static class A {
         void doit() {

@@ -2,7 +2,7 @@ package javastuff;
 
 public class Main {
 
-    public static boolean is_prime(int x) {
+    public static boolean isPrime(int x) {
         if(x<4) {
             return true;
         }
@@ -18,14 +18,14 @@ public class Main {
 
     public static void main(String[] args) {
         int count=500;
-        int last_prime_found=1;
+        int lastPrimeFound=1;
         while(true) {
-            if(is_prime(count)) {
-                if(last_prime_found+2==count) {
-                    System.out.println("the pair is " + last_prime_found + " " + count);
+            if(isPrime(count)) {
+                if(lastPrimeFound+2==count) {
+                    System.out.println("the pair is " + lastPrimeFound + " " + count);
                     break;
                 }
-                last_prime_found=count;
+                lastPrimeFound=count;
             }
             count++;
         }

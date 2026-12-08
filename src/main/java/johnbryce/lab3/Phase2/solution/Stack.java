@@ -11,8 +11,8 @@ public class Stack {
 				System.out.println(
 						Thread.currentThread().getName() + " is waiting");
 				wait();
-			} catch (InterruptedException e1) {
-				throw new RuntimeException(e1);
+			} catch (InterruptedException ex) {
+				throw new RuntimeException(ex);
 			}
 		}
 		System.out.println(Thread.currentThread().getName() + " poped number "

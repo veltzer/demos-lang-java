@@ -6,9 +6,9 @@ public final class ContactServiceProvider extends ContactBase {
     private String occupation;
 
 
-    public ContactServiceProvider(String[] split_strings) {
-        super(split_strings);
-        setOccupation(split_strings[4]);
+    public ContactServiceProvider(String[] splitStrings) {
+        super(splitStrings);
+        setOccupation(splitStrings[4]);
     }
     public ContactServiceProvider() {
     }
@@ -21,7 +21,7 @@ public final class ContactServiceProvider extends ContactBase {
         this.occupation = occupation;
     }
     @Override
-    public String to_line() {
+    public String toLine() {
         return String.format("%s,%s,%s,%s,%s\n",
                 "ServiceProvider",
                 getName(),
@@ -31,7 +31,7 @@ public final class ContactServiceProvider extends ContactBase {
         );
     }
     @Override
-    public void read_extra_properties(Scanner scanner) {
+    public void readExtraProperties(Scanner scanner) {
         System.out.print("What occupation: ");
         String occupation=scanner.nextLine();
         setOccupation(occupation);

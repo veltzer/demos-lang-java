@@ -44,8 +44,8 @@ public abstract class ClassServer {
 				} catch (IOException e) {
 					try {
 						out.writeObject(null);
-					} catch (IOException e1) {
-						throw new RuntimeException(e1);
+					} catch (IOException writeError) {
+						throw new RuntimeException(writeError);
 					}
 				}
 			}

@@ -34,7 +34,7 @@ public class TestServer {
 		}
 	}
 
-	public void finalize_it() {
+	public void finalizeIt() {
 		try {
 			for (int i = 0; i < sockets.size(); i++) {
 				sockets.get(i).close();

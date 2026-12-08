@@ -1,11 +1,11 @@
 package javastuff;
 
-public class static_classes {
+public class StaticClasses {
     static class A {
     }
     public static void main(String[] args) {
         /*
-        static_classes foo=new static_classes();
+        StaticClasses foo=new StaticClasses();
         A a=foo.new A();
         A another_a=foo.new A();
         */

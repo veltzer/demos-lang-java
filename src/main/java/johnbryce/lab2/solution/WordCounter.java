@@ -18,20 +18,20 @@ public abstract class WordCounter {
 		BufferedReader in;
 		try {
 			in = new BufferedReader(new FileReader(fileName));
-		} catch (FileNotFoundException e1) {
-			throw new RuntimeException(e1);
+		} catch (FileNotFoundException ex) {
+			throw new RuntimeException(ex);
 		}
 		Map<Word, Integer> count = new TreeMap<Word, Integer>();
 		String line;
 		try {
 			line = in.readLine();
-		} catch (IOException e1) {
+		} catch (IOException ex) {
 			try {
 				in.close();
 			} catch (IOException e) {
 				throw new RuntimeException(e);
 			}
-			throw new RuntimeException(e1);
+			throw new RuntimeException(ex);
 		}
 		String curr = null;
 		int frequency = 0;
@@ -53,8 +53,8 @@ public abstract class WordCounter {
 			} catch (IOException e) {
 				try {
 					in.close();
-				} catch (IOException e1) {
-					throw new RuntimeException(e1);
+				} catch (IOException ex) {
+					throw new RuntimeException(ex);
 				}
 				throw new RuntimeException(e);
 			}
