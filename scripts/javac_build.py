@@ -28,7 +28,10 @@ def main() -> None:
     if not sources:
         return
     os.makedirs(OUT, exist_ok=True)
-    run(["mvn", "--quiet", "--batch-mode", "dependency:build-classpath",
+    # the plugin by its coordinates, not the "dependency:" prefix, which
+    # maven must first look up in the plugin groups' metadata
+    run(["mvn", "--batch-mode", "--no-transfer-progress",
+         "org.apache.maven.plugins:maven-dependency-plugin:build-classpath",
          f"-Dmdep.outputFile={CLASSPATH}"])
     with open(CLASSPATH, encoding="utf-8") as stream:
         classpath = stream.read().strip()
