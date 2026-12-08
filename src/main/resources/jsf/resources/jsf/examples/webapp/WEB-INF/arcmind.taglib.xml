@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+The ArcMind tags for Facelets views: Faces 4 dropped JSP views, so the tag
+classes arcmind.tld names are Facelets component handlers now.
+-->
+<facelet-taglib xmlns="https://jakarta.ee/xml/ns/jakartaee" version="4.0">
+	<namespace>http://arcmind.com/jsf/component/tags</namespace>
+	<tag>
+		<tag-name>slabel</tag-name>
+		<component>
+			<component-type>simple.Label</component-type>
+			<handler-class>com.arcmind.jsfquickstart.LabelTag</handler-class>
+		</component>
+	</tag>
+	<tag>
+		<tag-name>label</tag-name>
+		<component>
+			<component-type>arcmind.Label</component-type>
+			<handler-class>com.arcmind.jsfquickstart.FancyLabelTag</handler-class>
+		</component>
+	</tag>
+	<tag>
+		<tag-name>field</tag-name>
+		<component>
+			<component-type>arcmind.Field</component-type>
+			<renderer-type>arcmind.Field</renderer-type>
+			<handler-class>com.arcmind.jsfquickstart.FieldTag</handler-class>
+		</component>
+	</tag>
+</facelet-taglib>

@@ -1,0 +1,66 @@
+package servlets.s03_cookies_and_sessions;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@SuppressWarnings("serial")
+public class CookieFormServlet extends HttpServlet {
+	public void doGet(HttpServletRequest request,
+			HttpServletResponse response) {
+		PrintWriter out;
+		try {
+			out = response.getWriter();
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		}
+		out.println("<html>");
+		out.println("<head>");
+		out.println("<title>Cookie Form Servlet</title>");
+		out.println("</head>");
+		out.println("<body>");
+		String uName = getUserNameCookie(request);
+		if (uName != null) {
+			out.println("<b>Welcome back, " + uName + ":</b>");
+		} else {
+			out.println("<b>Please login:</b>");
+			uName = "";
+		}
+		out.println("<form action='' method=POST>");
+		out.println("User Name: <input type=text name=uname value=" + uName
+				+ "><br>");
+		out.println("Password: <input type=password name=pass><br>");
+		out.println(
+				"<input type=checkbox name=remember>Remember my user name<br>");
+		out.println("<input type=submit value=Login>");
+		out.println("</form>");
+		out.println("</body>");
+		out.println("</html>");
+	}
+
+	public void doPost(HttpServletRequest request,
+			HttpServletResponse response) {
+		PrintWriter out;
+		try {
+			out = response.getWriter();
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		}
+		out.println("<html>");
+		out.println("<head>");
+		out.println("<title>Form Servlet</title>");
+		out.println("</head>");
+		out.println("<body>");
+		out.println("Main application screen");
+		out.println("</body>");
+		out.println("</html>");
+
+	}
+
+	private String getUserNameCookie(HttpServletRequest request) {
+		return "";
+	}
+}

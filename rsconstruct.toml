@@ -16,7 +16,7 @@ src_dirs = ["src", "scripts", "exercises"]
 # ─── shell ───────────────────────────────────────────────────────────────────
 
 [processor.checker.ishellcheck]
-src_dirs = ["scripts", "src", "exercises", "to_integrate/AspectJ/scripts"]
+src_dirs = ["scripts", "src", "exercises"]
 src_files = ["build_maven.sh"]
 
 # ─── toml / yaml / json ──────────────────────────────────────────────────────
@@ -25,19 +25,26 @@ src_files = ["build_maven.sh"]
 src_files = [".ruff.toml", ".rumdl.toml", "pyproject.toml", "rsconstruct.toml"]
 
 [processor.checker.itidy]
-src_dirs = ["src", "to_integrate/RcpView/html"]
+src_dirs = ["src"]
 
 # ─── repo-specific configuration ────────────────────────────────────────────
 
 # The Makefile compiled all src/**/*.java together with
 # `javac -Werror -Xlint:all <sources> -d out/classes` (one batched build --
 # the types reference each other). scripts/javac_build.py runs that exact
-# command; the explicit processor triggers it on any .java change. DO_IVY was 0,
-# so the ivy dependency-fetch step was off and is not reproduced.
+# command, against the libraries pom.xml declares (maven resolves them into
+# out/classpath.txt); the explicit processor triggers it on any .java or
+# pom.xml change.
 [processor.explicit.generic.java]
 command = "scripts/javac_build.py"
+inputs = ["pom.xml", "scripts/javac_build.py"]
 input_globs = ["src/**/*.java"]
+output_files = ["out/classpath.txt"]
 output_dirs = ["out/classes"]
+
+# maven resolves the libraries pom.xml declares
+[dependencies]
+system = ["maven"]
 
 # lint the Lua configuration with luacheck (policy: .luacheckrc)
 [processor.checker.iluacheck]
@@ -76,23 +83,23 @@ src_files = ["README.md"]
 [processor.checker.ixmllint]
 # warnings fail too, not only fatal errors
 strict = true
-src_dirs = ["ivy", "resources/Standard/src/johnbryce/lab5", "src/main/resources", "support", "to_integrate"]
-src_files = ["build_bootstrap.xml", "checkstyle.xml", "ivysettings.xml"]
+src_dirs = ["ivy", "resources/Standard/src/johnbryce/lab5", "src/main/resources", "support"]
+src_files = ["build_bootstrap.xml", "checkstyle.xml", "ivysettings.xml", "pom.xml"]
 
 # ─── java ────────────────────────────────────────────────────────────────────
 
 [processor.checker.icheckstyle]
-src_dirs = ["jit", "src/main/java", "to_integrate"]
+src_dirs = ["jit", "src/main/java"]
 
 # ─── css ─────────────────────────────────────────────────────────────────────
 
 # Only .css is passed: .biome.jsonc turns biome's JavaScript and JSON linters
 # off, oxlint covers JavaScript and ijsonlint covers JSON.
 [processor.checker.biome]
-src_dirs = ["to_integrate/Jsf/resources/jsf/examples/webapp"]
+src_dirs = ["src/main/resources/jsf/resources/jsf/examples/webapp"]
 src_extensions = [".css"]
 
 # every lint suppression names a rule and says why (see the fleet's CLAUDE.md)
 [processor.checker.suppressions]
-src_dirs = [".github", "config", "exercises", "jit", "scripts", "src", "to_integrate"]
+src_dirs = [".github", "config", "exercises", "jit", "scripts", "src"]
 src_files = [".yamllint.yaml", "README.md", "build_maven.sh"]

@@ -1,0 +1,30 @@
+package rcp.view.views.model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public final class Employee extends Person {
+	private List<Employee> managed = new ArrayList<Employee>();
+	private Employee manager = null;
+
+	public Employee(String firstName, String lastName, String number,
+			Employee imanager) {
+		super(firstName, lastName, number);
+		manager = imanager;
+		if (manager != null) {
+			manager.addManaged(this);
+		}
+	}
+
+	public void addManaged(Employee e) {
+		managed.add(e);
+	}
+
+	public List<Employee> getManaged() {
+		return managed;
+	}
+
+	public Employee getManager() {
+		return manager;
+	}
+}

@@ -1,9 +1,10 @@
 #!/usr/bin/env python
 
 """ Compile every Java source under src/ together, reproducing the Makefile's
-`javac -Werror -Xlint:all <all sources> -d out/classes`. File arguments are
-ignored -- javac is run once over the whole source set (types reference each
-other, so a per-file build would not work). """
+`javac -Werror -Xlint:all <all sources> -d out/classes`, against the libraries
+pom.xml declares. Maven only resolves them (dependency:build-classpath); javac
+is run once over the whole source set (types reference each other, so a
+per-file build would not work). File arguments are ignored. """
 
 import glob
 import os
@@ -11,6 +12,14 @@ import subprocess
 import sys
 
 OUT = os.path.join("out", "classes")
+CLASSPATH = os.path.join("out", "classpath.txt")
+
+
+def run(args: list[str]) -> None:
+    """ run a command, aborting the build on failure """
+    ret = subprocess.call(args)
+    if ret != 0:
+        sys.exit(ret)
 
 
 def main() -> None:
@@ -19,8 +28,11 @@ def main() -> None:
     if not sources:
         return
     os.makedirs(OUT, exist_ok=True)
-    sys.exit(subprocess.call(
-        ["javac", "-Werror", "-Xlint:all", *sources, "-d", OUT]))
+    run(["mvn", "--quiet", "--batch-mode", "dependency:build-classpath",
+         f"-Dmdep.outputFile={CLASSPATH}"])
+    with open(CLASSPATH, encoding="utf-8") as stream:
+        classpath = stream.read().strip()
+    run(["javac", "-Werror", "-Xlint:all", "-cp", classpath, *sources, "-d", OUT])
 
 
 if __name__ == "__main__":
