@@ -13,6 +13,7 @@ import ejb.exercises.solutions.source.daos.BookstoreDAO;
 import ejb.exercises.solutions.source.daos.BookstoreDaoFactory;
 import ejb.exercises.solutions.source.dtos.BookDTO;
 import ejb.exercises.solutions.source.dtos.CustomerDTO;
+import javax.naming.NamingException;
 
 /**
  * Bean implementation class for Enterprise Bean: BookstoreAdmin (For details,
@@ -43,7 +44,7 @@ public class BookstoreAdminBean implements SessionBean {
 			dao = BookstoreDaoFactory.getDAO(dataSrouce);
 			obj = ictx.lookup("ejb/entity/BookLocalHome");
 			obj = (BookHome) PortableRemoteObject.narrow(obj, BookHome.class);
-		} catch (Exception e) {
+		} catch (NamingException e) {
 			throw new RuntimeException(e);
 		}
 	}

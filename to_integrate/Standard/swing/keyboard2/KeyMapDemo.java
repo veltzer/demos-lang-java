@@ -13,7 +13,6 @@ import javax.swing.text.TextAction;
 
 @SuppressWarnings("serial")
 public class KeyMapDemo extends JPanel {
-	private JTextField field = new JTextField("Try writing in lower case...");
 	private static Keymap keymap;
 
 	private static final JTextComponent.KeyBinding[] UPCASE_BINDINGS = {
@@ -86,6 +85,7 @@ public class KeyMapDemo extends JPanel {
 			new InsertMeAction("W"), new InsertMeAction("X"),
 			new InsertMeAction("Y"), new InsertMeAction("Z"),
 	};
+	private JTextField field = new JTextField("Try writing in lower case...");
 
 	public KeyMapDemo() {
 		keymap = JTextComponent.addKeymap("Upcase", field.getKeymap());
@@ -104,6 +104,8 @@ public class KeyMapDemo extends JPanel {
 	}
 
 	static class InsertMeAction extends TextAction {
+		private String s;
+
 		/**
 		 * Creates this object with the appropriate identifier.
 		 * @param s Description of the Parameter
@@ -123,8 +125,6 @@ public class KeyMapDemo extends JPanel {
 				target.replaceSelection(s);
 			}
 		}
-
-		private String s;
 	}
 
 }

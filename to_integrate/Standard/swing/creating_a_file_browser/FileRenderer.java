@@ -28,6 +28,6 @@ public class FileRenderer extends DefaultTreeCellRenderer {
 		value = ((File) value).getName();
 		Component cmp = super.getTreeCellRendererComponent(tree, value,
 				selected, expanded, leaf, row, hasFocus);
-		return (cmp);
+		return cmp;
 	}
 }

@@ -5,6 +5,8 @@ import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.HashMap;
 import java.util.Map;
+import java.net.MalformedURLException;
+import java.rmi.AlreadyBoundException;
 
 @SuppressWarnings("serial")
 public class BankImpl extends UnicastRemoteObject implements Bank {
@@ -41,7 +43,7 @@ public class BankImpl extends UnicastRemoteObject implements Bank {
 		try {
 			BankImpl bank = new BankImpl();
 			Naming.bind("myBank", bank);
-		} catch (Exception e) {
+		} catch (AlreadyBoundException | RemoteException | MalformedURLException e) {
 			throw new RuntimeException(e);
 		}
 	}

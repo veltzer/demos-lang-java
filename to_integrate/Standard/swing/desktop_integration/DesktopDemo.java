@@ -40,14 +40,10 @@ public class DesktopDemo extends JPanel {
 			return true;
 		}
 
-		protected abstract void perform() throws Exception;
+		protected abstract void perform();
 
 		public void actionPerformed(ActionEvent ev) {
-			try {
-				perform();
-			} catch (Exception e) {
-				throw new RuntimeException(e);
-			}
+			perform();
 		}
 	}
 

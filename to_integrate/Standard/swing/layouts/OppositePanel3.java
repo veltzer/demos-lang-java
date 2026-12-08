@@ -10,6 +10,8 @@ import javax.swing.JLabel;
 
 @SuppressWarnings("serial")
 public class OppositePanel3 extends JComponent {
+	static final String ERR_STRING1 = "Cannot hold more than two components in OppositePanel2";
+
 	private boolean leftComponentAdded;
 	private boolean rightComponentAdded;
 
@@ -19,8 +21,6 @@ public class OppositePanel3 extends JComponent {
 		setLayout(new BorderLayout());
 
 	}
-
-	static final String ERR_STRING1 = "Cannot hold more than two components in OppositePanel2";
 
 	@Override
 	public Component add(Component comp) {

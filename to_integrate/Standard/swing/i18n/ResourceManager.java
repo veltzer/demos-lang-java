@@ -7,6 +7,7 @@ import java.util.WeakHashMap;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import java.net.URL;
 
 public final class ResourceManager {
 	private static ResourceManager instance = new ResourceManager();
@@ -20,26 +21,26 @@ public final class ResourceManager {
 	private Icon getIconImpl(String icon) {
 		Icon current = icons.get(icon);
 		if (current == null) {
-			try {
-				current = new ImageIcon(getClass().getResource(icon));
-				icons.put(icon, current);
-			} catch (RuntimeException err) {
+			URL url = getClass().getResource(icon);
+			if (url == null) {
 				System.out.println("Error is icon: " + icon);
-				throw (err);
+				throw new IllegalArgumentException("no such icon: " + icon);
 			}
+			current = new ImageIcon(url);
+			icons.put(icon, current);
 		}
-		return (current);
+		return current;
 	}
 
 	public static Icon getIcon(String icon) {
-		return (instance.getIconImpl(instance.bundle.getString(icon)));
+		return instance.getIconImpl(instance.bundle.getString(icon));
 	}
 
 	public static String getString(String str) {
-		return (instance.bundle.getString(str));
+		return instance.bundle.getString(str);
 	}
 
 	public static Color getColor(String color) {
-		return (Color.decode(getString(color)));
+		return Color.decode(getString(color));
 	}
 }

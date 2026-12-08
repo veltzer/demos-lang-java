@@ -9,11 +9,11 @@ import java.util.List;
  * Math.log(n) for each n in the original list.
  */
 public final class ProfileTest1 {
-	private List<Integer> numbers;
-
 	private static final int TEST_COUNT = 50000;
 
 	private static final int MAX_VALUE = 100;
+
+	private List<Integer> numbers;
 
 	private ProfileTest1() {
 		numbers = new LinkedList<Integer>();
@@ -51,12 +51,8 @@ public final class ProfileTest1 {
 	 */
 	public static void main(String[] args) {
 		System.out.println("starting...");
-		try {
-			ProfileTest1 test = new ProfileTest1();
-			test.test();
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		ProfileTest1 test = new ProfileTest1();
+		test.test();
 		System.out.println("done");
 	}
 

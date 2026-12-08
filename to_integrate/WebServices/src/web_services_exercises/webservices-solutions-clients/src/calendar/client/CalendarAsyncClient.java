@@ -1,5 +1,7 @@
 package calendar.client;
 
+import java.util.concurrent.ExecutionException;
+
 public abstract class CalendarAsyncClient {
 
 	/**
@@ -14,7 +16,7 @@ public abstract class CalendarAsyncClient {
 				try {
 					System.out.println(
 							"Response arrived: " + res.get().getReturn());
-				} catch (Exception e) {
+				} catch (InterruptedException | ExecutionException e) {
 					throw new RuntimeException(e);
 				}
 			}

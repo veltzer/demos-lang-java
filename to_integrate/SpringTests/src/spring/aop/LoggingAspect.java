@@ -6,6 +6,9 @@ import org.aspectj.lang.annotation.Aspect;
 
 @Aspect
 public class LoggingAspect {
+	// Around advice passes on whatever the advised method throws, and
+	// ProceedingJoinPoint.proceed() declares Throwable.
+	@SuppressWarnings("checkstyle:IllegalThrows")
 	@Around("within(spring.MyBean)")
 	public Object log(ProceedingJoinPoint pjp) throws Throwable {
 		System.out.println("before " + pjp.toShortString());

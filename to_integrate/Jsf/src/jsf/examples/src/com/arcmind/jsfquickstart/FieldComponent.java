@@ -7,12 +7,16 @@ public class FieldComponent extends UIInput {
 
 	private String label;
 
+	public FieldComponent() {
+		setRendererType("arcmind.Field");
+	}
+
 	@Override
 	public Object saveState(FacesContext context) {
 		Object[] values = new Object[2];
 		values[0] = super.saveState(context);
 		values[1] = label;
-		return ((Object) (values));
+		return (Object) values;
 	}
 
 	@Override
@@ -20,10 +24,6 @@ public class FieldComponent extends UIInput {
 		Object[] values = (Object[]) state;
 		super.restoreState(context, values[0]);
 		label = (String) values[1];
-	}
-
-	public FieldComponent() {
-		setRendererType("arcmind.Field");
 	}
 
 	/**

@@ -35,7 +35,6 @@ import java.util.Hashtable;
  */
 public class HtmlLayout implements LayoutManager {
 	static final String ANONLABELNAME = new String("Anonymous label");
-	private boolean labelsAdded;
 
 	// x in xLayoutSize()
 	static final int MIN = 0;
@@ -53,6 +52,7 @@ public class HtmlLayout implements LayoutManager {
 	static final String[] ALIGNNAMES = {
 			"LEFT", "RIGHT", "CENTER", "FIT", "MAX", "TOP", "BOTTOM"
 	};
+	private boolean labelsAdded;
 
 	/* these tables are shared by the layout and all nested layouts */
 	private Hashtable<String, Cell> nameToCell;

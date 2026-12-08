@@ -1,12 +1,12 @@
 package programming.labs.lab0502java_class_definition;
 
 public class Account {
-	private String id;
-	private double balance;
-	private int typeOfAccount;
 	private static int nextId = 1001;
 	private static final int CHECKING_ACCOUNT = 1;
 	private static final int BUSINESS_ACCOUNT = 2;
+	private String id;
+	private double balance;
+	private int typeOfAccount;
 
 	public Account(double ibalance) {
 		id = "" + nextId++;

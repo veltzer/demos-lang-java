@@ -5,6 +5,9 @@ import java.io.Serializable;
 @SuppressWarnings("serial")
 public class User implements Serializable {
 
+	private static final String ERR_STRING1 = "First name is empty";
+	private static final String ERR_STRING2 = "Last name is empty";
+
 	/** Holds value of property fname. */
 	private String fname;
 
@@ -84,9 +87,6 @@ public class User implements Serializable {
 	public void setEmail(String iemail) {
 		email = iemail;
 	}
-
-	private static final String ERR_STRING1 = "First name is empty";
-	private static final String ERR_STRING2 = "Last name is empty";
 
 	public void validate() {
 		if (fname == null || fname.equals("")) {

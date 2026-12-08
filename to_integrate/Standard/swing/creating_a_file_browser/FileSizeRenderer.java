@@ -47,6 +47,6 @@ public class FileSizeRenderer extends DefaultTableCellRenderer {
 		}
 		Component cmp = super.getTableCellRendererComponent(table, value,
 				selected, hasFocus, row, column);
-		return (cmp);
+		return cmp;
 	}
 }

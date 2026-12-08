@@ -9,9 +9,9 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.DocumentFilter;
 
 public class DocumentSizeFilter extends DocumentFilter {
-	private int maxCharacters;
-
 	static final boolean DEBUG = false;
+
+	private int maxCharacters;
 
 	public DocumentSizeFilter(int maxChars) {
 		maxCharacters = maxChars;

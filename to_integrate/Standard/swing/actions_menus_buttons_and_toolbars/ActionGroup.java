@@ -19,11 +19,11 @@ public class ActionGroup implements Action {
 	}
 
 	public Object getValue(String key) {
-		return (actions[0].getValue(key));
+		return actions[0].getValue(key);
 	}
 
 	public boolean isEnabled() {
-		return (actions[0].isEnabled());
+		return actions[0].isEnabled();
 	}
 
 	public void putValue(String key, Object value) {

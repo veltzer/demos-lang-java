@@ -3,6 +3,7 @@ package johnbryce.lab1.solution.client;
 import java.io.DataOutputStream;
 import java.io.ObjectInputStream;
 import java.net.Socket;
+import java.io.IOException;
 
 public class RemoteClassLoader extends ClassLoader {
 
@@ -28,7 +29,7 @@ public class RemoteClassLoader extends ClassLoader {
 				throw new NoClassDefFoundError();
 			}
 			return defineClass(className, classData, 0, classData.length);
-		} catch (Exception e) {
+		} catch (IOException | ClassNotFoundException e) {
 			throw new RuntimeException(e);
 		}
 	}

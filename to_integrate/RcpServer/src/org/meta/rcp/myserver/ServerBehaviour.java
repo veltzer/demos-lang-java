@@ -16,6 +16,11 @@ import org.eclipse.wst.server.core.model.ServerBehaviourDelegate;
 
 public class ServerBehaviour extends ServerBehaviourDelegate {
 
+	private static final String ERR_STRING1 = "cannot stop stopped";
+	private static final String ERR_STRING2 = "cannot stop process";
+
+	private IProcess process;
+
 	/**
 	 * This is probably a hook to handle changes to server configuration. Set
 	 * the server to restart here...
@@ -35,11 +40,6 @@ public class ServerBehaviour extends ServerBehaviourDelegate {
 			trace("in here");
 		}
 	}
-
-	private IProcess process;
-
-	private static final String ERR_STRING1 = "cannot stop stopped";
-	private static final String ERR_STRING2 = "cannot stop process";
 
 	@Override
 	public void stop(boolean force) {

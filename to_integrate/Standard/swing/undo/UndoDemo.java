@@ -61,6 +61,31 @@ public class UndoDemo extends JPanel {
 		}
 	}
 
+	public UndoDemo() {
+		instance = this;
+		addMouseMotionListener(new MouseMotionAdapter() {
+			public void mouseDragged(MouseEvent e) {
+				currentPoint = e.getPoint();
+				if (startingPoint == null) {
+					startingPoint = e.getPoint();
+					Drawable d = createDrawable();
+					d.redo();
+					UndoAction.add(d);
+				} else {
+					Drawable d = drawing.get(drawing.size() - 1);
+					d.shape = createCurrentShape();
+					repaint();
+				}
+			}
+		});
+		addMouseListener(new MouseAdapter() {
+			public void mouseReleased(MouseEvent e) {
+				startingPoint = null;
+				repaint();
+			}
+		});
+	}
+
 	private Shape createCurrentShape() {
 		if (rectMode) {
 			return new Rectangle(startingPoint.x, startingPoint.y,
@@ -71,14 +96,6 @@ public class UndoDemo extends JPanel {
 					Math.abs(startingPoint.x - currentPoint.x),
 					Math.abs(startingPoint.y - currentPoint.y));
 		}
-	}
-
-	Drawable createDrawable() {
-		Drawable d = new Drawable();
-		d.shape = createCurrentShape();
-		d.color = color;
-		d.filled = fillMode;
-		return d;
 	}
 
 	public static class Drawable extends AbstractUndoableEdit
@@ -145,7 +162,7 @@ public class UndoDemo extends JPanel {
 		}
 
 		public void actionPerformed(ActionEvent ev) {
-			fillMode = (!fillMode);
+			fillMode = !fillMode;
 		}
 	}
 
@@ -181,29 +198,12 @@ public class UndoDemo extends JPanel {
 		}
 	}
 
-	public UndoDemo() {
-		instance = this;
-		addMouseMotionListener(new MouseMotionAdapter() {
-			public void mouseDragged(MouseEvent e) {
-				currentPoint = e.getPoint();
-				if (startingPoint == null) {
-					startingPoint = e.getPoint();
-					Drawable d = createDrawable();
-					d.redo();
-					UndoAction.add(d);
-				} else {
-					Drawable d = drawing.get(drawing.size() - 1);
-					d.shape = createCurrentShape();
-					repaint();
-				}
-			}
-		});
-		addMouseListener(new MouseAdapter() {
-			public void mouseReleased(MouseEvent e) {
-				startingPoint = null;
-				repaint();
-			}
-		});
+	Drawable createDrawable() {
+		Drawable d = new Drawable();
+		d.shape = createCurrentShape();
+		d.color = color;
+		d.filled = fillMode;
+		return d;
 	}
 
 	private JToolBar createToolBar() {

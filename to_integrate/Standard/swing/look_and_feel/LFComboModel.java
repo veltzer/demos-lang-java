@@ -7,6 +7,7 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.event.ListDataListener;
+import javax.swing.UnsupportedLookAndFeelException;
 
 public class LFComboModel implements ComboBoxModel<UIManager.LookAndFeelInfo> {
 	private UIManager.LookAndFeelInfo[] lfData = UIManager
@@ -17,15 +18,15 @@ public class LFComboModel implements ComboBoxModel<UIManager.LookAndFeelInfo> {
 	}
 
 	public UIManager.LookAndFeelInfo getElementAt(int index) {
-		return (lfData[index]);
+		return lfData[index];
 	}
 
 	public Object getSelectedItem() {
-		return (UIManager.getLookAndFeel());
+		return UIManager.getLookAndFeel();
 	}
 
 	public int getSize() {
-		return (lfData.length);
+		return lfData.length;
 	}
 
 	public void addListDataListener(ListDataListener l) {
@@ -41,7 +42,7 @@ public class LFComboModel implements ComboBoxModel<UIManager.LookAndFeelInfo> {
 			JFrame.getFrames()[0].invalidate();
 			JFrame.getFrames()[0].validate();
 			JFrame.getFrames()[0].repaint();
-		} catch (Exception err) {
+		} catch (ReflectiveOperationException | UnsupportedLookAndFeelException err) {
 			JOptionPane.showMessageDialog(JFrame.getFrames()[0],
 					"This Look and Feel isn't\nsupported by the current platform",
 					"Look And Feel Not Supported", JOptionPane.ERROR_MESSAGE);

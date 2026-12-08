@@ -83,25 +83,25 @@ public class ImageBorder implements Border {
 
 	private static Icon createIcon(String icon) {
 		if (icon == null) {
-			return (null);
+			return null;
 		}
-		return (new ImageIcon(ImageBorder.class.getResource(icon)));
+		return new ImageIcon(ImageBorder.class.getResource(icon));
 	}
 
 	private static Icon createIcon(URL icon) {
 		if (icon == null) {
-			return (null);
+			return null;
 		}
-		return (new ImageIcon(icon));
+		return new ImageIcon(icon);
 	}
 
 	public Insets getBorderInsets(Component c) {
-		return (new Insets(top.getIconHeight(), left.getIconWidth(),
-				bottom.getIconHeight(), right.getIconWidth()));
+		return new Insets(top.getIconHeight(), left.getIconWidth(),
+				bottom.getIconHeight(), right.getIconWidth());
 	}
 
 	public boolean isBorderOpaque() {
-		return (false);
+		return false;
 	}
 
 	public void paintBorder(Component c, Graphics g, int x, int y, int width,
@@ -164,11 +164,11 @@ public class ImageBorder implements Border {
 	static class NullIcon implements Icon {
 
 		public int getIconHeight() {
-			return (0);
+			return 0;
 		}
 
 		public int getIconWidth() {
-			return (0);
+			return 0;
 		}
 
 		public void paintIcon(Component c, Graphics g, int x, int y) {

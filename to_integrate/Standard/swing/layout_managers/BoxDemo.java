@@ -31,7 +31,7 @@ public class BoxDemo extends Box {
 		d.height = cmp.getPreferredSize().height;
 		cmp.setMaximumSize(d);
 		cmp.setAlignmentY(0.75f);
-		return (cmp);
+		return cmp;
 	}
 
 	private Box createPair(JComponent first, JComponent second, int spacing) {
@@ -39,7 +39,7 @@ public class BoxDemo extends Box {
 		line.add(first);
 		line.add(Box.createHorizontalStrut(spacing));
 		line.add(second);
-		return (line);
+		return line;
 	}
 
 	public static void main(String[] argv) {

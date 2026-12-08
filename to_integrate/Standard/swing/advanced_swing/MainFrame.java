@@ -14,6 +14,12 @@ import javax.swing.LayoutStyle.ComponentPlacement;
 @SuppressWarnings("serial")
 public class MainFrame extends JFrame {
 
+	// Variables declaration - do not modify//GEN-BEGIN:variables
+	private JCheckBox jCheckBox1;
+	private JCheckBox jCheckBox2;
+	private JRadioButton jRadioButton1;
+	private JToolBar jToolBar1;
+
 	/** Creates new form MainFrame */
 	public MainFrame() {
 		initComponents();
@@ -89,12 +95,6 @@ public class MainFrame extends JFrame {
 			}
 		});
 	}
-
-	// Variables declaration - do not modify//GEN-BEGIN:variables
-	private JCheckBox jCheckBox1;
-	private JCheckBox jCheckBox2;
-	private JRadioButton jRadioButton1;
-	private JToolBar jToolBar1;
 	// End of variables declaration//GEN-END:variables
 
 }

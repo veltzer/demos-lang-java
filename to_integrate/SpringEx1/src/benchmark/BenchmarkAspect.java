@@ -6,6 +6,9 @@ import org.aspectj.lang.annotation.Aspect;
 
 @Aspect
 public class BenchmarkAspect {
+	// Around advice passes on whatever the advised method throws, and
+	// ProceedingJoinPoint.proceed() declares Throwable.
+	@SuppressWarnings("checkstyle:IllegalThrows")
 	@Around("execution(* meta.sorter.Sorter.*(..))")
 	public Object invoke(ProceedingJoinPoint pjp) throws Throwable {
 		long startTime = System.currentTimeMillis();

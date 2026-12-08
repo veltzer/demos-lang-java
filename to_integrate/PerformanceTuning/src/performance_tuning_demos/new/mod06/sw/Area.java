@@ -1,6 +1,6 @@
 public abstract class Area {
 	static final long ITERATIONS = 5000000000L;
-	static final long NANOS_PER_MS = (1000L * 1000L);
+	static final long NANOS_PER_MS = 1000L * 1000L;
 	static final StringBuilder SB = new StringBuilder();
 
 	private static void printStats(String s, long n, long elapsedTime) {

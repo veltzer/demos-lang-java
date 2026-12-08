@@ -6,6 +6,22 @@ public class Customer {
 	private String email;
 	private String address;
 
+	Customer() {
+
+	}
+
+	public Customer(String iname, String iemail, String iaddress) {
+		super();
+		name = iname;
+		email = iemail;
+		address = iaddress;
+	}
+
+	public Customer(String iid, String iname, String iemail, String iaddress) {
+		this(iname, iemail, iaddress);
+		id = iid;
+	}
+
 	public String getAddress() {
 		return address;
 	}
@@ -36,22 +52,6 @@ public class Customer {
 
 	public void setName(String iname) {
 		name = iname;
-	}
-
-	Customer() {
-
-	}
-
-	public Customer(String iname, String iemail, String iaddress) {
-		super();
-		name = iname;
-		email = iemail;
-		address = iaddress;
-	}
-
-	public Customer(String iid, String iname, String iemail, String iaddress) {
-		this(iname, iemail, iaddress);
-		id = iid;
 	}
 
 	@Override

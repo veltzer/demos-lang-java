@@ -37,7 +37,7 @@ public class MaskedFieldDemo extends JPanel {
 					}
 
 					private boolean isValid(String str) {
-						return (str.matches("\\d*"));
+						return str.matches("\\d*");
 					}
 				});
 		add(field);

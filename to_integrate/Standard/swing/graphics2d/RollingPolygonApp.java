@@ -13,6 +13,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JToolBar;
 import javax.swing.UIManager;
+import javax.swing.UnsupportedLookAndFeelException;
 
 @SuppressWarnings("serial")
 public class RollingPolygonApp extends JFrame {
@@ -103,7 +104,7 @@ public class RollingPolygonApp extends JFrame {
 	public static void main(String[] args) {
 		try {
 			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-		} catch (Exception e) {
+		} catch (ReflectiveOperationException | UnsupportedLookAndFeelException e) {
 			throw new RuntimeException(e);
 		}
 

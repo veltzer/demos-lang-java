@@ -21,16 +21,16 @@ import org.eclipse.swt.widgets.Text;
 
 public class FontPicker {
 
-	public static void main(String[] args) {
-		FontPicker me = new FontPicker();
-		me.run();
-	}
-
 	private Text fontName;
+
 	private Text fontStyle;
 	private Text fontSize;
 	private Label fontShow;
 	private Font font;
+	public static void main(String[] args) {
+		FontPicker me = new FontPicker();
+		me.run();
+	}
 
 	public void run() {
 		Display display = new Display();
@@ -82,14 +82,10 @@ public class FontPicker {
 			font.dispose();
 		}
 
-		try {
-			font = new Font(null, fontName.getText(),
-					Integer.parseInt(fontSize.getText()),
-					((Integer) (fontStyle.getData())).intValue());
-			fontShow.setFont(font);
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		font = new Font(null, fontName.getText(),
+				Integer.parseInt(fontSize.getText()),
+				((Integer) (fontStyle.getData())).intValue());
+		fontShow.setFont(font);
 	}
 
 	private void createFontNameColumn(Shell shell) {
@@ -200,7 +196,7 @@ public class FontPicker {
 				}
 				try {
 					Integer.parseInt(e.text);
-				} catch (Exception ex) {
+				} catch (NumberFormatException ex) {
 					e.doit = false;
 				}
 			}

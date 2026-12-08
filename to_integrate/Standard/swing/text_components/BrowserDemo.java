@@ -13,6 +13,7 @@ import javax.swing.event.HyperlinkEvent;
 import javax.swing.event.HyperlinkListener;
 import javax.swing.text.html.HTMLDocument;
 import javax.swing.text.html.HTMLFrameHyperlinkEvent;
+import java.io.IOException;
 
 @SuppressWarnings("serial")
 public class BrowserDemo extends JPanel {
@@ -27,7 +28,7 @@ public class BrowserDemo extends JPanel {
 			public void actionPerformed(ActionEvent ev) {
 				try {
 					pane.setPage(address.getText());
-				} catch (Throwable e) {
+				} catch (IOException e) {
 					throw new RuntimeException(e);
 				}
 			}
@@ -44,7 +45,7 @@ public class BrowserDemo extends JPanel {
 					} else {
 						try {
 							ipane.setPage(ev.getURL());
-						} catch (Throwable e) {
+						} catch (IOException e) {
 							throw new RuntimeException(e);
 						}
 					}

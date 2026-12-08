@@ -6,19 +6,19 @@ import javax.swing.plaf.metal.MetalLookAndFeel;
 @SuppressWarnings("serial")
 public class TriangleLookAndFeel extends MetalLookAndFeel {
 	public String getDescription() {
-		return ("A wacky demo of what Swing can really do");
+		return "A wacky demo of what Swing can really do";
 	}
 
 	public String getName() {
-		return ("Triangle");
+		return "Triangle";
 	}
 
 	public boolean isNativeLookAndFeel() {
-		return (false);
+		return false;
 	}
 
 	public boolean isSupportedLookAndFeel() {
-		return (true);
+		return true;
 	}
 
 	protected void initClassDefaults(UIDefaults table) {

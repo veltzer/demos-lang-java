@@ -5,20 +5,20 @@ import java.util.Scanner;
 public class ContactArmyBuddy extends ContactBase {
     private String armyid;
 
-    public String getArmyid() {
-        return armyid;
-    }
-
-    public void setArmyid(String armyid) {
-        this.armyid = armyid;
-    }
-
     public ContactArmyBuddy(String[] split_strings) {
         super(split_strings);
         setArmyid(split_strings[4]);
     }
     public ContactArmyBuddy() {
 
+    }
+
+    public String getArmyid() {
+        return armyid;
+    }
+
+    public void setArmyid(String armyid) {
+        this.armyid = armyid;
     }
     @Override
     public String to_line() {

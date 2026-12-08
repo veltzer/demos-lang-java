@@ -51,7 +51,7 @@ public class WordsReader extends Reader {
 			}
 			System.out.println("Done");
 			reader.close();
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
 	}

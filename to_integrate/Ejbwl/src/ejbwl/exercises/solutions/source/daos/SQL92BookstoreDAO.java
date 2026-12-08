@@ -88,7 +88,7 @@ public class SQL92BookstoreDAO implements BookstoreDAO {
 			try {
 				stmt.close();
 				con.close();
-			} catch (Exception e) {
+			} catch (SQLException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -110,7 +110,7 @@ public class SQL92BookstoreDAO implements BookstoreDAO {
 			try {
 				stmt.close();
 				con.close();
-			} catch (Exception e) {
+			} catch (SQLException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -130,7 +130,7 @@ public class SQL92BookstoreDAO implements BookstoreDAO {
 			try {
 				stmt.close();
 				con.close();
-			} catch (Exception e) {
+			} catch (SQLException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -156,7 +156,7 @@ public class SQL92BookstoreDAO implements BookstoreDAO {
 			try {
 				stmt.close();
 				con.close();
-			} catch (Exception e) {
+			} catch (SQLException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -178,7 +178,7 @@ public class SQL92BookstoreDAO implements BookstoreDAO {
 		} finally {
 			try {
 				con.close();
-			} catch (Exception e) {
+			} catch (SQLException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -203,7 +203,7 @@ public class SQL92BookstoreDAO implements BookstoreDAO {
 		} finally {
 			try {
 				con.close();
-			} catch (Exception e) {
+			} catch (SQLException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -236,7 +236,7 @@ public class SQL92BookstoreDAO implements BookstoreDAO {
 		} finally {
 			try {
 				con.close();
-			} catch (Exception e) {
+			} catch (SQLException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -277,7 +277,7 @@ public class SQL92BookstoreDAO implements BookstoreDAO {
 		} finally {
 			try {
 				con.close();
-			} catch (Exception e) {
+			} catch (SQLException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -301,7 +301,7 @@ public class SQL92BookstoreDAO implements BookstoreDAO {
 		} finally {
 			try {
 				con.close();
-			} catch (Exception e) {
+			} catch (SQLException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -327,7 +327,7 @@ public class SQL92BookstoreDAO implements BookstoreDAO {
 		} finally {
 			try {
 				con.close();
-			} catch (Exception e) {
+			} catch (SQLException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -357,7 +357,7 @@ public class SQL92BookstoreDAO implements BookstoreDAO {
 		} finally {
 			try {
 				con.close();
-			} catch (Exception e) {
+			} catch (SQLException e) {
 				throw new RuntimeException(e);
 			}
 		}

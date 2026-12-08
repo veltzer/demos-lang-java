@@ -16,7 +16,7 @@ public class Consumer<T> implements Callable<Integer> {
 			long sleepTime = (long) (Math.random() * 1500 + 500);
 			try {
 				Thread.sleep(sleepTime);
-			} catch (Exception e) {
+			} catch (InterruptedException e) {
 				throw new RuntimeException(e);
 			}
 			s.pop();

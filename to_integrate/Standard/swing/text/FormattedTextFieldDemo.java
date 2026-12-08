@@ -22,6 +22,15 @@ import javax.swing.SwingUtilities;
 @SuppressWarnings("serial")
 public class FormattedTextFieldDemo extends JPanel
 		implements PropertyChangeListener {
+	// Strings for the labels
+	private static String amountString = "Loan Amount: ";
+
+	private static String rateString = "APR (%): ";
+
+	private static String numPeriodsString = "Years: ";
+
+	private static String paymentString = "Monthly Payment: ";
+
 	// Values for the fields
 	private double amount = 100000;
 
@@ -37,15 +46,6 @@ public class FormattedTextFieldDemo extends JPanel
 	private JLabel numPeriodsLabel;
 
 	private JLabel paymentLabel;
-
-	// Strings for the labels
-	private static String amountString = "Loan Amount: ";
-
-	private static String rateString = "APR (%): ";
-
-	private static String numPeriodsString = "Years: ";
-
-	private static String paymentString = "Monthly Payment: ";
 
 	// Fields for data entry
 	private JFormattedTextField amountField;
@@ -181,7 +181,7 @@ public class FormattedTextFieldDemo extends JPanel
 		inumPeriods *= 12; // get number of months
 		if (irate > 0.01) {
 			iI = irate / 100.0 / 12.0; // get monthly rate from annual
-			partial1 = Math.pow((1 + iI), (0.0 - inumPeriods));
+			partial1 = Math.pow(1 + iI, 0.0 - inumPeriods);
 			denominator = (1 - partial1) / iI;
 		} else { // irate ~= 0
 			denominator = inumPeriods;

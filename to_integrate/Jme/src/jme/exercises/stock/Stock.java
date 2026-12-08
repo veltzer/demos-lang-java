@@ -1,5 +1,7 @@
 package jme.exercises.stock;
 
+import java.io.IOException;
+
 /**
  * Exercise 5: Stock ticker.
  */
@@ -120,17 +122,17 @@ public class Stock extends MIDlet implements CommandListener {
 			}
 
 			showMessage(symbol, buf.toString()); // Display result to user
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 		} finally {
 			try {
 				is.close();
-			} catch (Exception e) {
+			} catch (IOException e) {
 				throw new RuntimeException(e);
 			}
 			try {
 				conn.close();
-			} catch (Exception e) {
+			} catch (IOException e) {
 				throw new RuntimeException(e);
 			}
 		}

@@ -16,6 +16,10 @@ import javax.swing.table.AbstractTableModel;
 
 @SuppressWarnings("serial")
 public class ActionMapDemo extends JPanel {
+	private static final String[] COLUMNS = {
+			"Key", "Action"
+	};
+
 	public ActionMapDemo() {
 		Action a = new ActionMapEditor();
 		JButton button = new JButton(a);
@@ -23,15 +27,6 @@ public class ActionMapDemo extends JPanel {
 				"showActionScreen");
 		getActionMap().put("showActionScreen", a);
 		add(button);
-	}
-
-	public static void main(String[] argv) {
-		ActionMapDemo demo = new ActionMapDemo();
-		JFrame frm = new JFrame();
-		frm.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frm.getContentPane().add("Center", demo);
-		frm.pack();
-		frm.setVisible(true);
 	}
 
 	class ActionMapEditor extends AbstractAction {
@@ -49,9 +44,14 @@ public class ActionMapDemo extends JPanel {
 		}
 	}
 
-	private static final String[] COLUMNS = {
-			"Key", "Action"
-	};
+	public static void main(String[] argv) {
+		ActionMapDemo demo = new ActionMapDemo();
+		JFrame frm = new JFrame();
+		frm.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frm.getContentPane().add("Center", demo);
+		frm.pack();
+		frm.setVisible(true);
+	}
 
 	class ActionMapModel extends AbstractTableModel {
 		private InputMap input;
@@ -64,38 +64,38 @@ public class ActionMapDemo extends JPanel {
 		}
 
 		public Class<?> getColumnClass(int param) {
-			return (String.class);
+			return String.class;
 		}
 
 		public int getColumnCount() {
-			return (COLUMNS.length);
+			return COLUMNS.length;
 		}
 
 		public String getColumnName(int param) {
-			return (COLUMNS[param]);
+			return COLUMNS[param];
 		}
 
 		public int getRowCount() {
-			return (keys.length);
+			return keys.length;
 		}
 
 		private String keyToString(KeyStroke key) {
 			String s = key.toString();
 			s = s.replaceAll("-R", "").replaceAll("-P", "")
 					.replaceAll("keyChar ", "").replaceAll("keyCode", "");
-			return (s);
+			return s;
 		}
 
 		public Object getValueAt(int row, int column) {
 			if (column == 0) {
-				return (keyToString(keys[row]));
+				return keyToString(keys[row]);
 			} else {
-				return (input.get(keys[row]));
+				return input.get(keys[row]);
 			}
 		}
 
 		public boolean isCellEditable(int param, int param1) {
-			return (true);
+			return true;
 		}
 
 		public void setValueAt(Object obj, int row, int column) {

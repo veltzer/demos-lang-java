@@ -11,15 +11,15 @@ public class FileTreeModel implements TreeModel, FileFilter {
 	/**
 	 * Description of the Field
 	 */
+	private static final String ROOT = "";
+	/**
+	 * Description of the Field
+	 */
 	private Object parent;
 	/**
 	 * Description of the Field
 	 */
 	private Object[] files;
-	/**
-	 * Description of the Field
-	 */
-	private static final String ROOT = "";
 
 	/**
 	 * Description of the Method
@@ -47,7 +47,7 @@ public class FileTreeModel implements TreeModel, FileFilter {
 	 */
 	public Object getChild(Object iparent, int index) {
 		updateFiles(iparent);
-		return (files[index]);
+		return files[index];
 	}
 
 	/**
@@ -57,7 +57,7 @@ public class FileTreeModel implements TreeModel, FileFilter {
 	 */
 	public int getChildCount(Object iparent) {
 		updateFiles(iparent);
-		return (files.length);
+		return files.length;
 	}
 
 	/**
@@ -70,10 +70,10 @@ public class FileTreeModel implements TreeModel, FileFilter {
 		updateFiles(iparent);
 		for (int iter = 0; iter < files.length; iter++) {
 			if (files[iter].equals(child)) {
-				return (iter);
+				return iter;
 			}
 		}
-		return (-1);
+		return -1;
 	}
 
 	/**
@@ -127,6 +127,6 @@ public class FileTreeModel implements TreeModel, FileFilter {
 	 * @return Description of the Return Value
 	 */
 	public boolean accept(File pathname) {
-		return (pathname.isDirectory());
+		return pathname.isDirectory();
 	}
 }

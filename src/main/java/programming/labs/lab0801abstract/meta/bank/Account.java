@@ -1,10 +1,10 @@
 package programming.labs.lab0801abstract.meta.bank;
 
 public class Account {
-	private String id;
-	private double balance;
 	private static int nextId = 1001;
 	private static final double COMMITION = 0.05;
+	private String id;
+	private double balance;
 
 	@SuppressWarnings("this-escape")
 	public Account(double ibalance) {

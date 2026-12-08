@@ -13,6 +13,8 @@ import javax.ejb.MessageDrivenContext;
 
 import ejbwl.exercises.solutions.source.daos.BookstoreDAO;
 import ejbwl.exercises.solutions.source.daos.BookstoreDaoFactory;
+import javax.jms.JMSException;
+import javax.naming.NamingException;
 
 /**
  * Bean implementation class for Enterprise Bean: CancelOrders
@@ -34,7 +36,7 @@ public class CancelOrdersBean implements MessageListener, MessageDrivenBean {
 			DataSource dataSrouce = (DataSource) PortableRemoteObject
 					.narrow(obj, DataSource.class);
 			dao = BookstoreDaoFactory.getDAO(dataSrouce);
-		} catch (Exception e) {
+		} catch (NamingException e) {
 			throw new RuntimeException(e);
 		}
 	}
@@ -80,7 +82,7 @@ public class CancelOrdersBean implements MessageListener, MessageDrivenBean {
 			System.out.println("*** About to cancel order:" + orderId);
 			dao.cancelOrder(orderId);
 			System.out.println("*** Successfully cancelled order:" + orderId);
-		} catch (Exception e) {
+		} catch (JMSException e) {
 			throw new RuntimeException(e);
 		}
 	}

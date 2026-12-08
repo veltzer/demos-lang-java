@@ -22,11 +22,11 @@ public class Stack {
 	}
 
 	public boolean isEmpty() {
-		return (pointer == -1);
+		return pointer == -1;
 	}
 
 	public boolean isFull() {
-		return (pointer == maxSize - 1);
+		return pointer == maxSize - 1;
 	}
 
 	public static void main(String[] args) {

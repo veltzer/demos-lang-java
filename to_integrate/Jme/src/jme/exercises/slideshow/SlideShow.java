@@ -1,6 +1,7 @@
 package jme.exercises.slideshow;
 
 import javax.microedition.midlet.MIDlet;
+import java.io.IOException;
 
 /**
  * Exercise 3: Slide Show Midlet.
@@ -38,7 +39,7 @@ public class SlideShow extends MIDlet implements CommandListener {
 																			// loop
 				imagesVector.addElement(img);
 			}
-		} catch (Exception e) {
+		} catch (IOException e) {
 			break;
 		}
 

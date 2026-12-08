@@ -1,6 +1,7 @@
 package johnbryce.lab1.exercise.client;
 
 import java.net.Socket;
+import java.io.IOException;
 
 public class RemoteClassLoader extends ClassLoader {
 
@@ -17,7 +18,7 @@ public class RemoteClassLoader extends ClassLoader {
 			Socket s = new Socket(host, port);
 			// enter text here
 			s.close();
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
 		return null;

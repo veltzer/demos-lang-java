@@ -19,7 +19,7 @@ public class TotalProxyTableModel extends ProxyTableModel {
 	}
 
 	public int getRowCount() {
-		return (super.getRowCount() + 1);
+		return super.getRowCount() + 1;
 	}
 
 	public Object getValueAt(int row, int col) {
@@ -37,7 +37,7 @@ public class TotalProxyTableModel extends ProxyTableModel {
 			}
 			return "";
 		} else {
-			return (super.getValueAt(row, col));
+			return super.getValueAt(row, col);
 		}
 	}
 
@@ -45,6 +45,6 @@ public class TotalProxyTableModel extends ProxyTableModel {
 		if (rowIndex == getRowCount()) {
 			return false;
 		}
-		return (super.isCellEditable(rowIndex, columnIndex));
+		return super.isCellEditable(rowIndex, columnIndex);
 	}
 }

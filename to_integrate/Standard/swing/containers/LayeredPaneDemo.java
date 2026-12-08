@@ -29,6 +29,16 @@ import javax.swing.SwingUtilities;
 @SuppressWarnings("serial")
 public class LayeredPaneDemo extends JPanel
 		implements ActionListener, MouseMotionListener {
+	// Action commands
+	private static final String ON_TOP_COMMAND = "ontop";
+
+	private static final String LAYER_COMMAND = "layer";
+
+	// Adjustments to put Duke's toe at the cursor's tip.
+	private static final int XFUDGE = 40;
+
+	private static final int YFUDGE = 57;
+
 	private String[] layerStrings = {
 			"Yellow (0)", "Magenta (1)", "Cyan (2)", "Red (3)", "Green (4)"
 	};
@@ -44,16 +54,6 @@ public class LayeredPaneDemo extends JPanel
 	private JCheckBox onTop;
 
 	private JComboBox<String> layerList;
-
-	// Action commands
-	private static final String ON_TOP_COMMAND = "ontop";
-
-	private static final String LAYER_COMMAND = "layer";
-
-	// Adjustments to put Duke's toe at the cursor's tip.
-	private static final int XFUDGE = 40;
-
-	private static final int YFUDGE = 57;
 
 	public LayeredPaneDemo() {
 		setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));

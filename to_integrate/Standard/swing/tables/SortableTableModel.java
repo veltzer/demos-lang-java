@@ -29,21 +29,21 @@ public class SortableTableModel extends ProxyTableModel {
 
 	private int translate(int row) {
 		if (sortedOffsets == null) {
-			return (row);
+			return row;
 		}
-		return (sortedOffsets[row]);
+		return sortedOffsets[row];
 	}
 
 	public Object getValueAt(int rowIndex, int columnIndex) {
-		return (getModel().getValueAt(translate(rowIndex), columnIndex));
+		return getModel().getValueAt(translate(rowIndex), columnIndex);
 	}
 
 	private Object getRealValueAt(int rowIndex, int columnIndex) {
-		return (getModel().getValueAt(rowIndex, columnIndex));
+		return getModel().getValueAt(rowIndex, columnIndex);
 	}
 
 	public boolean isCellEditable(int rowIndex, int columnIndex) {
-		return (getModel().isCellEditable(translate(rowIndex), columnIndex));
+		return getModel().isCellEditable(translate(rowIndex), columnIndex);
 	}
 
 	public void setValueAt(Object aValue, int rowIndex, int columnIndex) {
@@ -56,8 +56,8 @@ public class SortableTableModel extends ProxyTableModel {
 			if (Number.class.isAssignableFrom(getColumnClass(icolumn))) {
 				icomparator = new Comparator<Object>() {
 					public int compare(Object o1, Object o2) {
-						return (((Number) o1).intValue()
-								- ((Number) o2).intValue());
+						return ((Number) o1).intValue()
+								- ((Number) o2).intValue();
 					}
 				};
 			} else {
@@ -91,15 +91,15 @@ public class SortableTableModel extends ProxyTableModel {
 
 		private String getData(Object o) {
 			if (o != null) {
-				return (o.toString());
+				return o.toString();
 			} else {
-				return ("");
+				return "";
 			}
 		}
 
 		public int compare(Object o1, Object o2) {
 			int value = c.compare(getData(o1), getData(o2));
-			return (value);
+			return value;
 		}
 	}
 
@@ -117,15 +117,15 @@ public class SortableTableModel extends ProxyTableModel {
 
 		private Object getRowData(Object row) {
 			row = getRealValueAt(((Number) row).intValue(), column);
-			return (row);
+			return row;
 		}
 
 		public int compare(Object o1, Object o2) {
 			int value = comparator.compare(getRowData(o1), getRowData(o2));
 			if (ascending) {
-				return (value);
+				return value;
 			}
-			return (value * -1);
+			return value * -1;
 		}
 	}
 }

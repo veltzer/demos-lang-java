@@ -10,6 +10,9 @@ public class OneWayAspect {
 	public Object invoke(final ProceedingJoinPoint pjp) {
 
 		Thread oneWay = new Thread(new Runnable() {
+			// proceed() declares Throwable: whatever the advised method throws
+			// ends this thread, wrapped.
+			@SuppressWarnings("checkstyle:IllegalCatch")
 			public void run() {
 				try {
 					pjp.proceed();

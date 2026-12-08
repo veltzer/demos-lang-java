@@ -14,18 +14,6 @@ public class FTable extends JSplitPane {
 	private JScrollPane frozenPane;
 	private JScrollPane notFrozenPane;
 
-	private int[] getNotFrozen(int count, int[] frozenColumns) {
-		int[] notFrozen = new int[count - frozenColumns.length];
-		int current = 0;
-		for (int iter = 0; iter < count; iter++) {
-			if (Arrays.binarySearch(frozenColumns, iter) < 0) {
-				notFrozen[current] = iter;
-				current++;
-			}
-		}
-		return (notFrozen);
-	}
-
 	public FTable(TableModel model, int[] frozenColumns) {
 		setDividerSize(2);
 		setContinuousLayout(true);
@@ -64,5 +52,17 @@ public class FTable extends JSplitPane {
 					}
 				});
 		frozenTable.setSelectionModel(notFrozenTable.getSelectionModel());
+	}
+
+	private int[] getNotFrozen(int count, int[] frozenColumns) {
+		int[] notFrozen = new int[count - frozenColumns.length];
+		int current = 0;
+		for (int iter = 0; iter < count; iter++) {
+			if (Arrays.binarySearch(frozenColumns, iter) < 0) {
+				notFrozen[current] = iter;
+				current++;
+			}
+		}
+		return notFrozen;
 	}
 }

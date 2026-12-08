@@ -24,15 +24,15 @@ import javax.swing.undo.UndoableEdit;
 
 @SuppressWarnings("serial")
 final class UndoAction extends AbstractAction {
-	private List<UndoableEdit> script = new ArrayList<UndoableEdit>();
+	private static final UndoAction INSTANCE = new UndoAction();
 	private RecordAction record = new RecordAction();
+
+	private List<UndoableEdit> script = new ArrayList<UndoableEdit>();
 	private StopAction stop = new StopAction();
 	private PlayAction play = new PlayAction();
 	private StoreAction store = new StoreAction();
 	private LoadAction load = new LoadAction();
 	private boolean recording = false;
-
-	private static final UndoAction INSTANCE = new UndoAction();
 	private UndoManager manager = new UndoManager();
 
 	private UndoAction() {

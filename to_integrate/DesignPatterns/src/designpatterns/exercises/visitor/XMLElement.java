@@ -49,38 +49,34 @@ public class XMLElement {
 	}
 
 	public static void main(String[] args) {
-		try {
-			XMLElement root = new XMLElement("Root");
-			XMLElement courseElement = new XMLElement("Course");
-			courseElement.addElement(
-					new XMLElement("name").setData("Design Patterns"));
-			courseElement
-					.addElement(new XMLElement("duration").setData("4 days"));
-			root.addElement(courseElement);
-			root.addElement(new XMLElement("dummy"));
+		XMLElement root = new XMLElement("Root");
+		XMLElement courseElement = new XMLElement("Course");
+		courseElement.addElement(
+				new XMLElement("name").setData("Design Patterns"));
+		courseElement
+				.addElement(new XMLElement("duration").setData("4 days"));
+		root.addElement(courseElement);
+		root.addElement(new XMLElement("dummy"));
 
-			courseElement = new XMLElement("Course");
-			courseElement.addElement(
-					new XMLElement("name").setData("Java Programming"));
-			courseElement
-					.addElement(new XMLElement("duration").setData("5 days"));
-			root.addElement(courseElement);
+		courseElement = new XMLElement("Course");
+		courseElement.addElement(
+				new XMLElement("name").setData("Java Programming"));
+		courseElement
+				.addElement(new XMLElement("duration").setData("5 days"));
+		root.addElement(courseElement);
 
-			root.accept(new XMLVisitor() {
-				public void visit(XMLElement element) {
-					if (element.getName().equals("name")) {
-						System.out.println("course name: " + element.getData());
-					}
+		root.accept(new XMLVisitor() {
+			public void visit(XMLElement element) {
+				if (element.getName().equals("name")) {
+					System.out.println("course name: " + element.getData());
 				}
-			});
+			}
+		});
 
-			TagsCountVisitor tagsCountVisitor = new TagsCountVisitor();
-			root.accept(tagsCountVisitor);
-			System.out.println(
-					"Number of tags: " + tagsCountVisitor.getCountTags());
-			System.out.println("Done");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		TagsCountVisitor tagsCountVisitor = new TagsCountVisitor();
+		root.accept(tagsCountVisitor);
+		System.out.println(
+				"Number of tags: " + tagsCountVisitor.getCountTags());
+		System.out.println("Done");
 	}
 }

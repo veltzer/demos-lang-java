@@ -2,9 +2,9 @@ package programming.labs.lab1201collections.meta.bank;
 
 public final class Bank implements Business {
 	private static Bank bank;
+	private static boolean isExist;
 	private Customer[] customers;
 	private int index;
-	private static boolean isExist;
 
 	private Bank() {
 		customers = new Customer[1000];

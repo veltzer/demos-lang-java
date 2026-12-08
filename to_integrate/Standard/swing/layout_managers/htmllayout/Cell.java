@@ -8,6 +8,8 @@ import java.awt.Label;
 import java.util.Hashtable;
 
 class Cell {
+	static final Insets ZERO_INSETS = new Insets(0, 0, 0, 0);
+
 	private int hfill = HtmlLayout.LEFT;
 	private int vfill = HtmlLayout.CENTER;
 
@@ -24,6 +26,9 @@ class Cell {
 	private int vgap;
 	private int hpad;
 	private int vpad;
+
+	private int reqwidth;
+	private int reqheight;
 
 	Cell(int hg, int vg, int hp, int vp) {
 		setHgap(hg);
@@ -42,9 +47,6 @@ class Cell {
 			getNested().addCellsToTable(nameToCell);
 		}
 	}
-
-	private int reqwidth;
-	private int reqheight;
 
 	void addLabels(Container parent) {
 		if (getLabelText() != null && getComp() == null) {
@@ -188,8 +190,6 @@ class Cell {
 		}
 	}
 
-	static final Insets ZERO_INSETS = new Insets(0, 0, 0, 0);
-
 	Dimension getSize(int whichSize) {
 		if (getNested() != null) {
 			return getNested().layoutSize(ZERO_INSETS, whichSize);
@@ -221,7 +221,7 @@ class Cell {
 				+ ", " + getVfill() + " gap = " + getHgap() + ", " + getVgap()
 				+ " pad = " + getHpad() + ", " + getVpad()
 				+ (getName() != null ? (" name = " + getName())
-						: (getNested() != null ? (" nested = ")
+						: (getNested() != null ? " nested = "
 								: (getLabelText() != null
 										? (" label = " + getLabelText())
 										: " empty ")));

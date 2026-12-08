@@ -29,28 +29,24 @@ public abstract class DynamicProxyDemo {
 	}
 
 	public static void main(String[] clargs) {
-		try {
-			Doable reference = new DoableAction();
-			Doable proxy = (Doable) Proxy.newProxyInstance(
-					Doable.class.getClassLoader(), new Class<?>[] {
-							Doable.class
-			}, new DynamicDoableProxy(reference));
-			long startTime;
-			long endTime;
-			startTime = System.currentTimeMillis();
-			for (int i = 0; i < 1000000; ++i) {
-				proxy.doIt();
-			}
-			endTime = System.currentTimeMillis() - startTime;
-			System.out.println("Proxy time: " + endTime);
-			startTime = System.currentTimeMillis();
-			for (int i = 0; i < 1000000; ++i) {
-				reference.doIt();
-			}
-			endTime = System.currentTimeMillis() - startTime;
-			System.out.println("Direct time: " + endTime);
-		} catch (Exception e) {
-			throw new RuntimeException(e);
+		Doable reference = new DoableAction();
+		Doable proxy = (Doable) Proxy.newProxyInstance(
+				Doable.class.getClassLoader(), new Class<?>[] {
+						Doable.class
+		}, new DynamicDoableProxy(reference));
+		long startTime;
+		long endTime;
+		startTime = System.currentTimeMillis();
+		for (int i = 0; i < 1000000; ++i) {
+			proxy.doIt();
 		}
+		endTime = System.currentTimeMillis() - startTime;
+		System.out.println("Proxy time: " + endTime);
+		startTime = System.currentTimeMillis();
+		for (int i = 0; i < 1000000; ++i) {
+			reference.doIt();
+		}
+		endTime = System.currentTimeMillis() - startTime;
+		System.out.println("Direct time: " + endTime);
 	}
 }

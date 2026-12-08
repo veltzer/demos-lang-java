@@ -30,7 +30,7 @@ public class WordsIterator implements Iterator<String> {
 	 * @see java.util.Iterator#hasNext()
 	 */
 	public boolean hasNext() {
-		return (currentWord < words.length);
+		return currentWord < words.length;
 	}
 
 	/**

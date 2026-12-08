@@ -41,6 +41,9 @@ public final class PriorityTest {
 		}
 	}
 
+	private PriorityTest() {
+	}
+
 	private void act() {
 		ActingThread t1 = new ActingThread("t1");
 		ActingThread t2 = new ActingThread("t2");
@@ -64,19 +67,12 @@ public final class PriorityTest {
 		}
 	}
 
-	private PriorityTest() {
-	}
-
 	/**
 	 * @param args
 	 */
 	public static void main(String[] args) {
-		try {
-			PriorityTest test = new PriorityTest();
-			test.act();
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		PriorityTest test = new PriorityTest();
+		test.act();
 		System.out.println("when?");
 	}
 }

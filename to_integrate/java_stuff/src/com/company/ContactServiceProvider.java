@@ -5,20 +5,20 @@ import java.util.Scanner;
 public class ContactServiceProvider extends ContactBase {
     private String occupation;
 
-    public String getOccupation() {
-        return occupation;
-    }
-
-    public void setOccupation(String occupation) {
-        this.occupation = occupation;
-    }
-
 
     public ContactServiceProvider(String[] split_strings) {
         super(split_strings);
         setOccupation(split_strings[4]);
     }
     public ContactServiceProvider() {
+    }
+
+    public String getOccupation() {
+        return occupation;
+    }
+
+    public void setOccupation(String occupation) {
+        this.occupation = occupation;
     }
     @Override
     public String to_line() {

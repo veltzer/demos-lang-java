@@ -7,11 +7,11 @@ import java.awt.Insets;
 import java.awt.LayoutManager;
 
 public class StretchLayout implements LayoutManager {
-	private static final int SPACING = 4;
-
 	public static final int TOP_ALIGNMENT = 0x01;
 
 	public static final int BOTTOM_ALIGNMENT = 0x02;
+
+	private static final int SPACING = 4;
 
 	private int alignment;
 

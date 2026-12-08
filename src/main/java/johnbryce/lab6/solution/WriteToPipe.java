@@ -4,6 +4,7 @@ import java.nio.ByteBuffer;
 import java.nio.IntBuffer;
 import java.nio.channels.Pipe;
 import java.nio.channels.Pipe.SinkChannel;
+import java.io.IOException;
 
 public class WriteToPipe implements Runnable {
 	private SinkChannel sink;
@@ -21,7 +22,7 @@ public class WriteToPipe implements Runnable {
 			}
 			sink.write(buf);
 			System.out.println("Pipe loaded");
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
 	}

@@ -9,9 +9,9 @@ import javax.swing.tree.TreePath;
 
 public class DirTreeModel implements TreeModel, FileFilter {
 
+	private static final String ROOT = "";
 	private Object parent;
 	private Object[] files;
-	private static final String ROOT = "";
 
 	private void updateFiles(Object iparent) {
 		// updates the cached fields for the performance
@@ -30,19 +30,19 @@ public class DirTreeModel implements TreeModel, FileFilter {
 
 	public Object getChild(Object iparent, int index) {
 		updateFiles(iparent);
-		return (files[index]);
+		return files[index];
 	}
 
 	public int getChildCount(Object iparent) {
 		updateFiles(iparent);
-		return (files.length);
+		return files.length;
 	}
 
 	public int getIndexOfChild(Object iparent, Object child) {
 		updateFiles(iparent);
 		for (int iter = 0; iter < files.length; iter++) {
 			if (files[iter].equals(child)) {
-				return (iter);
+				return iter;
 			}
 		}
 		return -1;
@@ -70,6 +70,6 @@ public class DirTreeModel implements TreeModel, FileFilter {
 	}
 
 	public boolean accept(File pathname) {
-		return (pathname.isDirectory());
+		return pathname.isDirectory();
 	}
 }

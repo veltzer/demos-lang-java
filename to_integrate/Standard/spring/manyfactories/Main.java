@@ -7,6 +7,8 @@ import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 public abstract class Main {
 
+	private static ApplicationContext f = null;
+
 	public static void main(String[] args) {
 		ApplicationContext factory = new ClassPathXmlApplicationContext(
 				"beans.xml", Main.class);
@@ -21,8 +23,6 @@ public abstract class Main {
 		worker.doWork();
 		((AbstractApplicationContext) factory).close();
 	}
-
-	private static ApplicationContext f = null;
 
 	public static synchronized ApplicationContext getInstance() {
 		return f;

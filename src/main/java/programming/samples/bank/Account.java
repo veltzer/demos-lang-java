@@ -3,6 +3,7 @@ package programming.samples.bank;
 public class Account {
 	public static final int CHECKING_ACCOUNT = 1;
 	public static final int BUSINESS_ACCOUNT = 2;
+	private static int counter = 0;
 	/**
 	 * This is the account id
 	 */
@@ -12,7 +13,6 @@ public class Account {
 	 */
 	private double balance;
 	private int typeOfAccount;
-	private static int counter = 0;
 
 	/**
 	 * @param balance

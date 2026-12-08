@@ -13,7 +13,7 @@ public abstract class ProxyTableModel extends AbstractTableModel {
 	}
 
 	public TableModel getModel() {
-		return (model);
+		return model;
 	}
 
 	public void addTableModelListener(TableModelListener l) {
@@ -22,27 +22,27 @@ public abstract class ProxyTableModel extends AbstractTableModel {
 	}
 
 	public Class<?> getColumnClass(int columnIndex) {
-		return (model.getColumnClass(columnIndex));
+		return model.getColumnClass(columnIndex);
 	}
 
 	public int getColumnCount() {
-		return (model.getColumnCount());
+		return model.getColumnCount();
 	}
 
 	public String getColumnName(int columnIndex) {
-		return (model.getColumnName(columnIndex));
+		return model.getColumnName(columnIndex);
 	}
 
 	public int getRowCount() {
-		return (model.getRowCount());
+		return model.getRowCount();
 	}
 
 	public Object getValueAt(int rowIndex, int columnIndex) {
-		return (model.getValueAt(rowIndex, columnIndex));
+		return model.getValueAt(rowIndex, columnIndex);
 	}
 
 	public boolean isCellEditable(int rowIndex, int columnIndex) {
-		return (model.isCellEditable(rowIndex, columnIndex));
+		return model.isCellEditable(rowIndex, columnIndex);
 	}
 
 	public void removeTableModelListener(TableModelListener l) {

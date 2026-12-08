@@ -1,10 +1,10 @@
 package programming.labs.lab0702inheritance;
 
 public class Account {
+	static final double COMMITION = 0.05;
+	private static int nextId = 1001;
 	private String id;
 	private double balance;
-	private static int nextId = 1001;
-	static final double COMMITION = 0.05;
 
 	public Account() {
 		this(0);

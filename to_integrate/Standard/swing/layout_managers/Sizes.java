@@ -267,7 +267,13 @@ public final class Sizes {
 	 */
 	@SuppressWarnings("serial")
 	static final class ComponentSize implements Size, Serializable {
+		// Serialization *****************************************************
+
+		private static int nextOrdinal = 0;
+
 		private final transient String name;
+
+		private final int ordinal = nextOrdinal++;
 
 		private ComponentSize(String iname) {
 			name = iname;
@@ -328,12 +334,6 @@ public final class Sizes {
 		public String toString() {
 			return name.substring(0, 1);
 		}
-
-		// Serialization *****************************************************
-
-		private static int nextOrdinal = 0;
-
-		private final int ordinal = nextOrdinal++;
 
 		private Object readResolve() {
 			return VALUES[ordinal]; // Canonicalize

@@ -35,7 +35,7 @@ public class HangManLogic {
 	public boolean guessCharacter(char c) {
 		guessedCharacters.add(new Character(c));
 
-		return (word.indexOf(c) >= 0);
+		return word.indexOf(c) >= 0;
 	}
 
 	public char[] getCharacters() {

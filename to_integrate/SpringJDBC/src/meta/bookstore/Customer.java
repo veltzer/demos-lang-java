@@ -9,6 +9,18 @@ public class Customer {
 
 	private String address;
 
+	Customer() {
+
+	}
+
+	public Customer(String iid, String iname, String iemail, String iaddress) {
+		super();
+		id = iid;
+		name = iname;
+		email = iemail;
+		address = iaddress;
+	}
+
 	public String getAddress() {
 		return address;
 	}
@@ -39,18 +51,6 @@ public class Customer {
 
 	public void setName(String iname) {
 		name = iname;
-	}
-
-	Customer() {
-
-	}
-
-	public Customer(String iid, String iname, String iemail, String iaddress) {
-		super();
-		id = iid;
-		name = iname;
-		email = iemail;
-		address = iaddress;
 	}
 
 	@Override

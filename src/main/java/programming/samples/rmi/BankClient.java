@@ -1,6 +1,9 @@
 package programming.samples.rmi;
 
 import java.rmi.Naming;
+import java.net.MalformedURLException;
+import java.rmi.NotBoundException;
+import java.rmi.RemoteException;
 
 public abstract class BankClient {
 	public static void main(String[] args) {
@@ -11,7 +14,7 @@ public abstract class BankClient {
 			Account acc = bank.find(accId);
 			System.out.println(acc);
 			acc.deposit(800);
-		} catch (Exception e) {
+		} catch (RemoteException | NotBoundException | MalformedURLException e) {
 			throw new RuntimeException(e);
 		}
 	}

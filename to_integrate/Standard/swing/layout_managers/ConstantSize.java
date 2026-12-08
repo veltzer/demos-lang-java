@@ -255,9 +255,15 @@ public final class ConstantSize implements Size, Serializable {
 	 * instances of {@link ConstantSize}.
 	 */
 	public static final class Unit implements Serializable {
+		// Serialization *****************************************************
+
+		private static int nextOrdinal = 0;
+
 		private final transient String name;
 		private final transient String abbreviation;
 		private final transient boolean requiresIntegers;
+
+		private final int ordinal = nextOrdinal++;
 
 		private Unit(String iname, String iabbreviation,
 				boolean irequiresIntegers) {
@@ -310,12 +316,6 @@ public final class ConstantSize implements Size, Serializable {
 		public String abbreviation() {
 			return abbreviation;
 		}
-
-		// Serialization *****************************************************
-
-		private static int nextOrdinal = 0;
-
-		private final int ordinal = nextOrdinal++;
 
 		private Object readResolve() {
 			return VALUES[ordinal]; // Canonicalize

@@ -5,6 +5,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.List;
+import java.lang.reflect.InvocationTargetException;
 
 /**
  * This class demos the use of a proxy. It intercepts all calls to an interface
@@ -77,7 +78,7 @@ public abstract class PersonProxy {
 			System.out.println("Args are " + args);
 			try {
 				return method.invoke(obj, args);
-			} catch (Exception e) {
+			} catch (IllegalAccessException | InvocationTargetException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -100,7 +101,7 @@ public abstract class PersonProxy {
 			synchronized (proxy) {
 				try {
 					return method.invoke(obj, args);
-				} catch (Exception e) {
+				} catch (IllegalAccessException | InvocationTargetException e) {
 					throw new RuntimeException(e);
 				}
 			}
@@ -130,21 +131,21 @@ public abstract class PersonProxy {
 	 * method names which start with "set" and allows all others.
 	 */
 	public static class ReadOnlyInvocationHandler implements InvocationHandler {
+		private static final String ERR_STRING1 = "Cannot call set";
+
 		private Object obj;
 
 		public ReadOnlyInvocationHandler(Object iobj) {
 			obj = iobj;
 		}
 
-		private static final String ERR_STRING1 = "Cannot call set";
-
 		public Object invoke(Object proxy, Method method, Object[] args) {
 			if (method.getName().startsWith("set")) {
-				throw new RuntimeException(ERR_STRING1);
+				throw new UnsupportedOperationException(ERR_STRING1);
 			}
 			try {
 				return method.invoke(obj, args);
-			} catch (Exception e) {
+			} catch (IllegalAccessException | InvocationTargetException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -169,7 +170,7 @@ public abstract class PersonProxy {
 		IPerson ip = (IPerson) o;
 		try {
 			ip.setName("hh");
-		} catch (RuntimeException e) {
+		} catch (UnsupportedOperationException e) {
 			System.out.println("yes, got exception for calling set");
 		}
 		System.out.println("person name is " + ip.getName());

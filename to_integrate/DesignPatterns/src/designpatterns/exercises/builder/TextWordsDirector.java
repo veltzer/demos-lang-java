@@ -51,18 +51,14 @@ public class TextWordsDirector {
 	}
 
 	public static void main(String[] args) {
-		try {
-			File inputFile = new File("/tmp/words.txt");
-			WordsBuilder builder = new WordsCounterBuilder();
-			// WordsBuilder builder = new DictionaryBuilder();
+		File inputFile = new File("/tmp/words.txt");
+		WordsBuilder builder = new WordsCounterBuilder();
+		// WordsBuilder builder = new DictionaryBuilder();
 
-			TextWordsDirector director = new TextWordsDirector(builder);
-			director.produceCollection(inputFile);
-			director.printCollection();
+		TextWordsDirector director = new TextWordsDirector(builder);
+		director.produceCollection(inputFile);
+		director.printCollection();
 
-			System.out.println("Done");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		System.out.println("Done");
 	}
 }

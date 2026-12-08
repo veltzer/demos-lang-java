@@ -19,7 +19,7 @@ public class WordsIterable implements Iterable<String> {
 		}
 
 		public boolean hasNext() {
-			return (currentWord < words.length);
+			return currentWord < words.length;
 		}
 
 		public String next() {

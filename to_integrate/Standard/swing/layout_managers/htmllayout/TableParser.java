@@ -1,6 +1,11 @@
 package swing.layout_managers.htmllayout;
 
 class TableParser {
+	static final String[] VALUES = {
+			"HORZ", "VERT", "ROWS", "COLS", "HGAP", "VGAP", "HPAD", "VPAD",
+			"COLSPAN", "ROWSPAN", "COMPONENT"
+	};
+
 	private Scanner in;
 
 	private int rows = -1;
@@ -18,6 +23,9 @@ class TableParser {
 	// private int gridcount;
 	private int cellCount;
 	private boolean[][] taken;
+
+	// hack, the value of the key returned by parsePair
+	private int pairValue;
 
 	TableParser(Scanner iin, boolean eatTable, TableParser parent) {
 		setIn(iin);
@@ -40,11 +48,6 @@ class TableParser {
 		finishTable();
 	}
 
-	static final String[] VALUES = {
-			"HORZ", "VERT", "ROWS", "COLS", "HGAP", "VGAP", "HPAD", "VPAD",
-			"COLSPAN", "ROWSPAN", "COMPONENT"
-	};
-
 	int lookup(String[] poss, String value) {
 		for (int i = 0; i < poss.length; i++) {
 			if (poss[i].equals(value)) {
@@ -55,9 +58,6 @@ class TableParser {
 		error("Invalid value " + value);
 		return -1;
 	}
-
-	// hack, the value of the key returned by parsePair
-	private int pairValue;
 
 	int parsePair() {
 		int key = lookup(VALUES, getIn().getCurrentString());

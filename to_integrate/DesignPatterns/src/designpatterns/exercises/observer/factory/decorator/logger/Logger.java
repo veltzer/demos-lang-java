@@ -8,10 +8,10 @@ import java.util.Map;
 import java.util.Set;
 
 public final class Logger {
-	private String name;
-	private Set<LoggerObserver> observers;
-
 	private static Map<String, Logger> loggers = new HashMap<String, Logger>();
+	private String name;
+
+	private Set<LoggerObserver> observers;
 
 	private Logger(String iname) {
 		name = iname;
@@ -46,16 +46,12 @@ public final class Logger {
 	}
 
 	public static void main(String[] args) {
-		try {
-			Logger logger = Logger.getLogger("default");
-			logger.addObserver(new ConsoleLogger());
-			logger.addObserver(
-					new LoggerObserverFilter(new StdErrorLogger(), 3));
-			logger.logMessage(3, "alert", "memory is low");
-			logger.logMessage(2, "info", "logger is active");
-			System.out.println("Done");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		Logger logger = Logger.getLogger("default");
+		logger.addObserver(new ConsoleLogger());
+		logger.addObserver(
+				new LoggerObserverFilter(new StdErrorLogger(), 3));
+		logger.logMessage(3, "alert", "memory is low");
+		logger.logMessage(2, "info", "logger is active");
+		System.out.println("Done");
 	}
 }

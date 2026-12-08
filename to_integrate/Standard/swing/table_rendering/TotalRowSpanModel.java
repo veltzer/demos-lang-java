@@ -14,10 +14,10 @@ public class TotalRowSpanModel implements SpanModel {
 	}
 
 	public boolean spanRight(int row, int column) {
-		return ((row == model.getRowCount() - 1) && (column < 1));
+		return (row == model.getRowCount() - 1) && (column < 1);
 	}
 
 	public boolean isSpanRoot(int row, int column) {
-		return ((column == 0) && (row == model.getRowCount() - 1));
+		return (column == 0) && (row == model.getRowCount() - 1);
 	}
 }

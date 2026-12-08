@@ -16,13 +16,9 @@ public abstract class AbstractLogger {
 	protected abstract void logMessageLine(String messageLine);
 
 	public static void main(String[] args) {
-		try {
-			AbstractLogger logger = new ConsoleLogger();
-			logger.logMessage("alert", "memory is low");
-			logger.logMessage("info", "logger is active");
-			System.out.println("Done");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		AbstractLogger logger = new ConsoleLogger();
+		logger.logMessage("alert", "memory is low");
+		logger.logMessage("info", "logger is active");
+		System.out.println("Done");
 	}
 }

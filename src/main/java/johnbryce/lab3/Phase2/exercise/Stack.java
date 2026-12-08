@@ -11,7 +11,7 @@ public class Stack {
 				System.out.println(
 						Thread.currentThread().getName() + " is waiting");
 				wait();
-			} catch (Exception e) {
+			} catch (InterruptedException e) {
 				throw new RuntimeException(e);
 			}
 		}

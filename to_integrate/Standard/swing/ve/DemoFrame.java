@@ -36,6 +36,14 @@ public class DemoFrame extends JFrame {
 	private JMenuItem jMenuItem;
 
 	/**
+	 * This is the default constructor
+	 */
+	public DemoFrame() {
+		super();
+		initialize();
+	}
+
+	/**
 	 * This method initializes jContentPane
 	 */
 	private JPanel getJContentPane() {
@@ -199,14 +207,6 @@ public class DemoFrame extends JFrame {
 				thisClass.setVisible(true);
 			}
 		});
-	}
-
-	/**
-	 * This is the default constructor
-	 */
-	public DemoFrame() {
-		super();
-		initialize();
 	}
 
 	/**

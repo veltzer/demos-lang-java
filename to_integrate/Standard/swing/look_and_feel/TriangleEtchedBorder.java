@@ -39,11 +39,11 @@ public class TriangleEtchedBorder extends EtchedBorder {
 		int width = Math.max(fontWidth, iconWidth);
 		int height = iconHeight + fm.getHeight();
 
-		return (new Insets(width / 2 + height, height, 0, height));
+		return new Insets(width / 2 + height, height, 0, height);
 	}
 
 	public boolean isBorderOpaque() {
-		return (true);
+		return true;
 	}
 
 	public void paintBorder(Component c, Graphics g, int x, int y, int width,

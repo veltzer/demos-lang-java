@@ -25,25 +25,25 @@ public class FilterTableModel extends ProxyTableModel {
 
 	public Object getValueAt(int rowIndex, int columnIndex) {
 		if (rows == null) {
-			return (super.getValueAt(rowIndex, columnIndex));
+			return super.getValueAt(rowIndex, columnIndex);
 		} else {
-			return (super.getValueAt(rows[rowIndex], columnIndex));
+			return super.getValueAt(rows[rowIndex], columnIndex);
 		}
 	}
 
 	public boolean isCellEditable(int rowIndex, int columnIndex) {
 		if (rows == null) {
-			return (super.isCellEditable(rowIndex, columnIndex));
+			return super.isCellEditable(rowIndex, columnIndex);
 		} else {
-			return (super.isCellEditable(rows[rowIndex], columnIndex));
+			return super.isCellEditable(rows[rowIndex], columnIndex);
 		}
 	}
 
 	public int getRowCount() {
 		if (rows == null) {
-			return (super.getRowCount());
+			return super.getRowCount();
 		} else {
-			return (rows.length);
+			return rows.length;
 		}
 	}
 
@@ -54,8 +54,8 @@ public class FilterTableModel extends ProxyTableModel {
 
 	public int getRow(int row) {
 		if (rows != null) {
-			return (rows[row]);
+			return rows[row];
 		}
-		return (row);
+		return row;
 	}
 }

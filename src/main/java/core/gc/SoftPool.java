@@ -67,12 +67,8 @@ public class SoftPool {
 
 	public static void main(String[] args) {
 		System.out.println("starting");
-		try {
-			SoftPool pool = new SoftPool(90000);
-			System.out.println("There are " + pool.getAvailableSize()
-					+ " out of " + pool.getSize() + " objects available");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		SoftPool pool = new SoftPool(90000);
+		System.out.println("There are " + pool.getAvailableSize()
+				+ " out of " + pool.getSize() + " objects available");
 	}
 }

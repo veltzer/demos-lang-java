@@ -14,11 +14,11 @@ public abstract class AbstractTemplate implements Template {
 	}
 
 	protected JComponent createBasicPanel() {
-		return (new JPanel());
+		return new JPanel();
 	}
 
 	public JComponent getView() {
-		return (panel);
+		return panel;
 	}
 
 	public void setAction(String location, Action action) {
@@ -28,7 +28,7 @@ public abstract class AbstractTemplate implements Template {
 	}
 
 	protected AbstractButton createButton(Action action) {
-		return (new JButton(action));
+		return new JButton(action);
 	}
 
 	public void setActions(String location, Action[] actions) {

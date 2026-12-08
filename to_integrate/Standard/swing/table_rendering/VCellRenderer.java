@@ -23,6 +23,7 @@ import javax.swing.table.TableCellRenderer;
 
 @SuppressWarnings("serial")
 public class VCellRenderer extends JLabel implements Border, TableCellRenderer {
+	private static final Insets BOTH = new Insets(0, 0, 1, 1);
 	private final JCheckBox booleanRenderer = new JCheckBox() {
 		public void paint(Graphics graphics) {
 			super.paint(graphics);
@@ -32,8 +33,15 @@ public class VCellRenderer extends JLabel implements Border, TableCellRenderer {
 					getHeight() - 1);
 		}
 	};
-	private static final Insets BOTH = new Insets(0, 0, 1, 1);
 	private Color gridColor;
+
+	/**
+	 * We recycle the image for performance
+	 */
+	private BufferedImage img = new BufferedImage(300, 300,
+			BufferedImage.TYPE_INT_RGB);
+
+	private Map<Cell, JLabel> cells = new HashMap<Cell, JLabel>();
 
 	public Component getTableCellRendererComponent(JTable table, Object value,
 			boolean isSelected, boolean hasFocus, int row, int column) {
@@ -114,7 +122,7 @@ public class VCellRenderer extends JLabel implements Border, TableCellRenderer {
 		}
 
 		cmp = span(row, column, cmp, ctable.getSpan(), table);
-		return (cmp);
+		return cmp;
 	}
 
 	public Insets getBorderInsets(Component component) {
@@ -131,14 +139,6 @@ public class VCellRenderer extends JLabel implements Border, TableCellRenderer {
 		graphics.drawLine(0, getHeight() - 1, getWidth(), getHeight() - 1);
 		graphics.drawLine(getWidth() - 1, 0, getWidth() - 1, getHeight() - 1);
 	}
-
-	/**
-	 * We recycle the image for performance
-	 */
-	private BufferedImage img = new BufferedImage(300, 300,
-			BufferedImage.TYPE_INT_RGB);
-
-	private Map<Cell, JLabel> cells = new HashMap<Cell, JLabel>();
 
 	public JComponent span(int row, int column, JComponent cmp, SpanModel model,
 			JTable table) {
@@ -208,11 +208,11 @@ public class VCellRenderer extends JLabel implements Border, TableCellRenderer {
 				return false;
 			}
 			Cell c = (Cell) obj;
-			return (c.row == row && c.column == column);
+			return c.row == row && c.column == column;
 		}
 
 		public int hashCode() {
-			return (row + (column >> 10));
+			return row + (column >> 10);
 		}
 	}
 }

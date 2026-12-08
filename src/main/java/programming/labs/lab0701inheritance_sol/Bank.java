@@ -2,9 +2,9 @@ package programming.labs.lab0701inheritance_sol;
 
 public final class Bank {
 	private static Bank bank;
+	private static boolean isExist;
 	private Customer[] customers;
 	private int index;
-	private static boolean isExist;
 
 	private Bank() {
 		customers = new Customer[1000];

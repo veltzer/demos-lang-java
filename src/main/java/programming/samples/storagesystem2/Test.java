@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 
 public class Test {
+	private static final String ERR_STRING1 = "bad selection";
+
 	private StorageSystem s;
 
 	public Test() {
@@ -53,8 +55,6 @@ public class Test {
 			s.itrNext();
 		}
 	}
-
-	private static final String ERR_STRING1 = "bad selection";
 
 	/**
 	 * @param args

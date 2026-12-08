@@ -4,6 +4,8 @@ import java.sql.ResultSet;
 
 import javax.servlet.jsp.JspException;
 import javax.servlet.jsp.tagext.TagSupport;
+import java.io.IOException;
+import java.sql.SQLException;
 
 @SuppressWarnings("serial")
 public class RowTag extends TagSupport {
@@ -17,7 +19,7 @@ public class RowTag extends TagSupport {
 			}
 			ResultSet rs = table.getRs();
 			pageContext.getOut().print(rs.getString(colName));
-		} catch (Exception e) {
+		} catch (JspException | IOException | SQLException e) {
 			throw new RuntimeException(e);
 		}
 		return SKIP_BODY;

@@ -33,18 +33,18 @@ public class DefaultTableColorModel implements TableColorModel {
 	}
 
 	public Color getBackground(int row, int column) {
-		return (background);
+		return background;
 	}
 
 	public Color getForeground(int row, int column) {
-		return (foreground);
+		return foreground;
 	}
 
 	public Color getSelectedBackground(int row, int column) {
-		return (selectedBackground);
+		return selectedBackground;
 	}
 
 	public Color getSelectedForeground(int row, int column) {
-		return (selectedForeground);
+		return selectedForeground;
 	}
 }

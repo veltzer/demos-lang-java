@@ -13,9 +13,9 @@ import java.nio.ByteBuffer;
 
 @SuppressWarnings("serial")
 public class ByteBufferWrapper implements Externalizable {
-	private ByteBuffer buffer;
-
 	private static final int BLOCK_SIZE = 1024;
+
+	private ByteBuffer buffer;
 
 	public ByteBufferWrapper() {
 		this(null);
@@ -104,7 +104,7 @@ public class ByteBufferWrapper implements Externalizable {
 				+ buffer.position() + "]";
 	}
 
-	private static void testSimpleWrite() throws Exception {
+	private static void testSimpleWrite() throws IOException {
 		ByteBuffer buff = ByteBuffer.allocate(1024);
 		for (int i = 0; i < 26; ++i) {
 			buff.put((byte) ('a' + i));
@@ -120,7 +120,7 @@ public class ByteBufferWrapper implements Externalizable {
 		System.out.println("Written: " + wrapper.getBuffer());
 	}
 
-	private static void testSimpleRead() throws Exception {
+	private static void testSimpleRead() throws IOException, ClassNotFoundException {
 		File serialFile = new File("serial.ser");
 
 		ObjectInputStream input = new ObjectInputStream(
@@ -136,7 +136,7 @@ public class ByteBufferWrapper implements Externalizable {
 		System.out.println();
 	}
 
-	private static void testCustomWrite() throws Exception {
+	private static void testCustomWrite() throws IOException {
 		ByteBuffer buff = ByteBuffer.allocate(1024);
 		for (int i = 0; i < 26; ++i) {
 			buff.put((byte) ('a' + i));
@@ -149,7 +149,7 @@ public class ByteBufferWrapper implements Externalizable {
 		output.close();
 	}
 
-	private static void testCustomRead() throws Exception {
+	private static void testCustomRead() throws IOException, ClassNotFoundException {
 		File serialFile = new File("serial.ser");
 
 		ObjectInputStream input = new BuffersAwareObjectInputStream(
@@ -175,7 +175,7 @@ public class ByteBufferWrapper implements Externalizable {
 			// custom Object IO streams:
 			testCustomWrite();
 			testCustomRead();
-		} catch (Exception e) {
+		} catch (IOException | ClassNotFoundException e) {
 			throw new RuntimeException(e);
 		}
 		System.out.println("Done");

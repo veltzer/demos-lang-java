@@ -3,6 +3,7 @@ package core.reflection;
 import java.lang.reflect.Method;
 
 import javax.swing.JLabel;
+import java.lang.reflect.InvocationTargetException;
 
 public abstract class MethodInvoker {
 	/*
@@ -61,7 +62,7 @@ public abstract class MethodInvoker {
 			Class<?> c = o.getClass();
 			Method m = c.getMethod(getSetMethodName(valName), String.class);
 			m.invoke(o, newValue);
-		} catch (Exception e) {
+		} catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
 			throw new RuntimeException(e);
 		}
 	}
@@ -77,7 +78,7 @@ public abstract class MethodInvoker {
 			Method m = c.getMethod(getSetMethodName(valName),
 					newValue.getClass());
 			m.invoke(o, newValue);
-		} catch (Exception e) {
+		} catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
 			throw new RuntimeException(e);
 		}
 	}

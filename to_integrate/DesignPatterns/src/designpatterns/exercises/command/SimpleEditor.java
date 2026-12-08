@@ -96,12 +96,8 @@ public class SimpleEditor {
 	}
 
 	public static void main(String[] args) {
-		try {
-			SimpleEditor editor = new SimpleEditor();
-			editor.demo();
-			System.out.println("Done");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		SimpleEditor editor = new SimpleEditor();
+		editor.demo();
+		System.out.println("Done");
 	}
 }

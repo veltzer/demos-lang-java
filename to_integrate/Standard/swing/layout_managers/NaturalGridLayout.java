@@ -8,19 +8,19 @@ import java.awt.Insets;
 import java.awt.LayoutManager;
 
 public class NaturalGridLayout implements LayoutManager {
-	private int rows;
-	private int columns;
 	private static final GetSize PREFERRED_SIZE = new GetSize() {
 		public Dimension getSize(Component cmp) {
-			return (cmp.getPreferredSize());
+			return cmp.getPreferredSize();
 		}
 	};
 
 	private static final GetSize MINIMUM_SIZE = new GetSize() {
 		public Dimension getSize(Component cmp) {
-			return (cmp.getMinimumSize());
+			return cmp.getMinimumSize();
 		}
 	};
+	private int rows;
+	private int columns;
 
 	public NaturalGridLayout(int irows, int icolumns) {
 		rows = irows;
@@ -74,11 +74,11 @@ public class NaturalGridLayout implements LayoutManager {
 	}
 
 	public Dimension minimumLayoutSize(Container parent) {
-		return (layoutSize(parent, MINIMUM_SIZE));
+		return layoutSize(parent, MINIMUM_SIZE);
 	}
 
 	public Dimension preferredLayoutSize(Container parent) {
-		return (layoutSize(parent, PREFERRED_SIZE));
+		return layoutSize(parent, PREFERRED_SIZE);
 	}
 
 	public void removeLayoutComponent(Component comp) {
@@ -113,7 +113,7 @@ public class NaturalGridLayout implements LayoutManager {
 		for (int iter = 0; iter < columns; iter++) {
 			height = Math.max(height, heights[iter]);
 		}
-		return (new Dimension(insets.left + insets.right + width,
-				insets.top + insets.bottom + height));
+		return new Dimension(insets.left + insets.right + width,
+				insets.top + insets.bottom + height);
 	}
 }

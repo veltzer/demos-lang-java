@@ -15,7 +15,7 @@ public class Producer<T> implements Callable<Integer> {
 		for (int i = 0; i < 20; i++) {
 			try {
 				Thread.sleep((long) Math.random() * 1500 + 500);
-			} catch (Exception e) {
+			} catch (InterruptedException e) {
 				throw new RuntimeException(e);
 			}
 			s.push(i);

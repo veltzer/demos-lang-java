@@ -2,6 +2,7 @@ package jme.exercises.todo2;
 
 import java.io.IOException;
 import javax.microedition.midlet.MIDlet;
+import javax.microedition.rms.RecordStoreException;
 
 /**
  * Exercise 2: To do list part II.
@@ -107,12 +108,12 @@ public class ToDo extends MIDlet implements CommandListener {
 			}
 
 			enm.destroy(); // Frees internal resources used by RecordEnumeration
-		} catch (Exception e) {
+		} catch (RecordStoreException | IOException e) {
 			throw new RuntimeException(e);
 		} finally {
 			try {
 				rs.closeRecordStore();
-			} catch (Exception e) {
+			} catch (RecordStoreException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -208,12 +209,12 @@ public class ToDo extends MIDlet implements CommandListener {
 
 			entries.addElement(newEntry); // Add to Vector
 			list.append(newEntry.toString(), null); // Add to List
-		} catch (Exception e) {
+		} catch (RecordStoreException e) {
 			throw new RuntimeException(e);
 		} finally {
 			try {
 				rs.closeRecordStore();
-			} catch (Exception e) {
+			} catch (RecordStoreException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -232,12 +233,12 @@ public class ToDo extends MIDlet implements CommandListener {
 
 			entries.removeElementAt(selectedIndex); // Delete from Vector
 			list.delete(selectedIndex); // Delete from List
-		} catch (Exception e) {
+		} catch (RecordStoreException e) {
 			throw new RuntimeException(e);
 		} finally {
 			try {
 				rs.closeRecordStore();
-			} catch (Exception e) {
+			} catch (RecordStoreException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -258,12 +259,12 @@ public class ToDo extends MIDlet implements CommandListener {
 			rs.setRecord(entry.recordId, entryBytes, 0, entryBytes.length);
 
 			list.set(editEntryIndex, entry.toString(), null); // Edit List item
-		} catch (Exception e) {
+		} catch (RecordStoreException e) {
 			throw new RuntimeException(e);
 		} finally {
 			try {
 				rs.closeRecordStore();
-			} catch (Exception e) {
+			} catch (RecordStoreException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -355,7 +356,7 @@ public class ToDo extends MIDlet implements CommandListener {
 				dos.writeLong(date.getTime());
 				dos.close();
 				return bos.toByteArray();
-			} catch (Exception e) {
+			} catch (IOException e) {
 				throw new RuntimeException(e);
 			}
 			return null;

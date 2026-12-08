@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Employee extends Person {
+	private List<Employee> managed = new ArrayList<Employee>();
+	private Employee manager = null;
+
 	public Employee(String firstName, String lastName, String number,
 			Employee imanager) {
 		super(firstName, lastName, number);
@@ -12,9 +15,6 @@ public class Employee extends Person {
 			manager.addManaged(this);
 		}
 	}
-
-	private List<Employee> managed = new ArrayList<Employee>();
-	private Employee manager = null;
 
 	public void addManaged(Employee e) {
 		managed.add(e);

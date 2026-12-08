@@ -4,9 +4,9 @@ import java.io.Serializable;
 
 @SuppressWarnings("serial")
 public abstract class Account implements Serializable {
+	private static int nextId = 1001;
 	private String id;
 	private double balance;
-	private static int nextId = 1001;
 
 	@SuppressWarnings("this-escape")
 	public Account(double ibalance) {

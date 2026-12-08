@@ -9,17 +9,11 @@ import org.springframework.beans.factory.BeanFactoryAware;
 import org.springframework.beans.factory.BeanNameAware;
 
 public class MyBean implements BeanFactoryAware, BeanNameAware, LogAware {
+	private static final String ERR_STRING1 = "negative value";
+
 	private String beanName;
 
-	public String getBeanName() {
-		return beanName;
-	}
-
 	private BeanFactory beanFactory;
-
-	public BeanFactory getBeanFactory() {
-		return beanFactory;
-	}
 
 	private String name;
 	private Class<?> c;
@@ -27,6 +21,14 @@ public class MyBean implements BeanFactoryAware, BeanNameAware, LogAware {
 	private Date d;
 	private List<Object> stuff;
 	private Logger logger;
+
+	public String getBeanName() {
+		return beanName;
+	}
+
+	public BeanFactory getBeanFactory() {
+		return beanFactory;
+	}
 
 	@Override
 	public void setLog(Logger ilogger) {
@@ -60,8 +62,6 @@ public class MyBean implements BeanFactoryAware, BeanNameAware, LogAware {
 	public void setD(Date id) {
 		d = id;
 	}
-
-	private static final String ERR_STRING1 = "negative value";
 
 	public void failOnNegative(int i) {
 		if (i < 0) {

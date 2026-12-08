@@ -35,7 +35,7 @@ public class ButtonDemo extends JPanel {
 
 	private AbstractAction action2 = new AbstractAction() {
 		public void actionPerformed(ActionEvent ev) {
-			JOptionPane.showMessageDialog(((JComponent) ev.getSource()),
+			JOptionPane.showMessageDialog((JComponent) ev.getSource(),
 					"Second button pressed", "Pressed",
 					JOptionPane.PLAIN_MESSAGE);
 		}

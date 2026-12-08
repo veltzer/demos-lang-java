@@ -41,24 +41,20 @@ public class MessageQueue extends Observable {
 	}
 
 	public static void main(String[] args) {
-		try {
-			MessageQueue messageQueue = new MessageQueue();
-			messageQueue.addObserver(new Observer() {
-				public void update(Observable o, Object arg) {
-					System.err.println("Oh, no! There is a message: " + arg);
-				}
-			});
-			messageQueue.addObserver(new Observer() {
-				public void update(Observable o, Object arg) {
-					System.out.println("Good! There is a message: " + arg);
-				}
-			});
-			for (int i = 0; i < 10; ++i) {
-				messageQueue.addMessage("mgs #" + i);
+		MessageQueue messageQueue = new MessageQueue();
+		messageQueue.addObserver(new Observer() {
+			public void update(Observable o, Object arg) {
+				System.err.println("Oh, no! There is a message: " + arg);
 			}
-			System.out.println("Done");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
+		});
+		messageQueue.addObserver(new Observer() {
+			public void update(Observable o, Object arg) {
+				System.out.println("Good! There is a message: " + arg);
+			}
+		});
+		for (int i = 0; i < 10; ++i) {
+			messageQueue.addMessage("mgs #" + i);
 		}
+		System.out.println("Done");
 	}
 }

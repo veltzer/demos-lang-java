@@ -44,12 +44,12 @@ abstract class ThreadAffinity {
 			return sequence;
 		}
 
-		public void attachTo() throws Exception {
+		public void attachTo() {
 			final long mask = mask();
 			setCurrentThreadAffinityMask(mask);
 		}
 
-		public void attach(final Thread thread) throws Exception {
+		public void attach(final Thread thread) {
 			// final long mask = mask();
 			// fixme: it does not work for now!
 			// setThreadAffinityMask( thread.getId(), mask );
@@ -68,16 +68,12 @@ abstract class ThreadAffinity {
 	public static void setCurrentThreadAffinityMask(final long mask) {
 		final CLibrary lib = CLibrary.INSTANCE;
 		final int cpuMaskSize = Long.SIZE / 8;
-		try {
-			final int ret = lib.sched_setaffinity(0, cpuMaskSize,
-					new LongByReference(mask));
-			if (ret < 0) {
-				String errString = "sched_setaffinity( 0, (" + cpuMaskSize
-						+ ") , &(" + mask + ") ) return " + ret;
-				throw new RuntimeException(errString);
-			}
-		} catch (Throwable e) {
-			throw new RuntimeException(e);
+		final int ret = lib.sched_setaffinity(0, cpuMaskSize,
+				new LongByReference(mask));
+		if (ret < 0) {
+			String errString = "sched_setaffinity( 0, (" + cpuMaskSize
+					+ ") , &(" + mask + ") ) return " + ret;
+			throw new RuntimeException(errString);
 		}
 	}
 
@@ -85,16 +81,12 @@ abstract class ThreadAffinity {
 			final long mask) {
 		final CLibrary lib = CLibrary.INSTANCE;
 		final int cpuMaskSize = Long.SIZE / 8;
-		try {
-			final int ret = lib.sched_setaffinity((int) threadID, cpuMaskSize,
-					new LongByReference(mask));
-			if (ret < 0) {
-				String errString = "sched_setaffinity( " + threadID + ", ("
-						+ cpuMaskSize + ") , &(" + mask + ") ) return " + ret;
-				throw new RuntimeException(errString);
-			}
-		} catch (Throwable e) {
-			throw new RuntimeException(e);
+		final int ret = lib.sched_setaffinity((int) threadID, cpuMaskSize,
+				new LongByReference(mask));
+		if (ret < 0) {
+			String errString = "sched_setaffinity( " + threadID + ", ("
+					+ cpuMaskSize + ") , &(" + mask + ") ) return " + ret;
+			throw new RuntimeException(errString);
 		}
 	}
 
@@ -109,14 +101,10 @@ abstract class ThreadAffinity {
 
 	public static void nice(final int increment) {
 		final CLibrary lib = CLibrary.INSTANCE;
-		try {
-			final int ret = lib.nice(increment);
-			if (ret < 0) {
-				String errString = "nice( " + increment + " ) return " + ret;
-				throw new RuntimeException(errString);
-			}
-		} catch (Throwable e) {
-			throw new RuntimeException(e);
+		final int ret = lib.nice(increment);
+		if (ret < 0) {
+			String errString = "nice( " + increment + " ) return " + ret;
+			throw new RuntimeException(errString);
 		}
 	}
 
@@ -146,16 +134,12 @@ abstract class ThreadAffinity {
 			new Thread() {
 				@Override
 				public void run() {
-					try {
-						core.attachTo();
-						System.out.printf("currentCore() -> %s\n",
-								currentCore());
-						// spin forever so the thread keeps this core busy
-						while (true) {
-							Thread.onSpinWait();
-						}
-					} catch (Exception e) {
-						throw new RuntimeException(e);
+					core.attachTo();
+					System.out.printf("currentCore() -> %s\n",
+							currentCore());
+					// spin forever so the thread keeps this core busy
+					while (true) {
+						Thread.onSpinWait();
 					}
 				}
 			}.start();

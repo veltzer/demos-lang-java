@@ -108,16 +108,12 @@ public final class OptimizationTest {
 	public static void main(String[] args) {
 		System.out.println("starting");
 		boolean syncTest = true;
-		try {
 
-			OptimizationTest test = new OptimizationTest();
-			if (syncTest) {
-				test.synchroTest();
-			} else {
-				test.lowLevelTest();
-			}
-		} catch (Exception e) {
-			throw new RuntimeException(e);
+		OptimizationTest test = new OptimizationTest();
+		if (syncTest) {
+			test.synchroTest();
+		} else {
+			test.lowLevelTest();
 		}
 		System.out.println("done");
 	}

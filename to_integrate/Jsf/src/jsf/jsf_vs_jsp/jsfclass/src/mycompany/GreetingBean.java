@@ -13,10 +13,10 @@ public class GreetingBean implements Serializable {
 	public String greet() {
 		if (!String.valueOf(cell).contains("-")) {
 			businessProblem = "cell no must contain the - sign";
-			return ("businessProblem");
+			return "businessProblem";
 		}
 		greetText = "Dear Mr " + name + " your cell number is " + cell;
-		return ("success");
+		return "success";
 	}
 
 	public String getName() {

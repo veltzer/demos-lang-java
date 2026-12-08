@@ -12,6 +12,7 @@ import javax.ejb.SessionBean;
 import ejbwl.exercises.solutions.source.daos.BookstoreDAO;
 import ejbwl.exercises.solutions.source.daos.BookstoreDaoFactory;
 import ejbwl.exercises.solutions.source.dtos.BookDTO;
+import javax.naming.NamingException;
 
 @SuppressWarnings("serial")
 public class ShoppingCartBean implements SessionBean {
@@ -38,7 +39,7 @@ public class ShoppingCartBean implements SessionBean {
 			DataSource dataSrouce = (DataSource) PortableRemoteObject
 					.narrow(obj, DataSource.class);
 			dao = BookstoreDaoFactory.getDAO(dataSrouce);
-		} catch (Exception e) {
+		} catch (NamingException e) {
 			throw new RuntimeException(e);
 		}
 	}

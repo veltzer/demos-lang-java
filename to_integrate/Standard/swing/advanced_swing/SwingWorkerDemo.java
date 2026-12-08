@@ -40,7 +40,7 @@ public class SwingWorkerDemo extends JPanel {
 			} catch (InterruptedException e) {
 				throw new RuntimeException(e);
 			}
-			return ("Saved");
+			return "Saved";
 		}
 
 		public void finished() {

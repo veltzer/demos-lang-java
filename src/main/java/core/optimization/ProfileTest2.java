@@ -6,11 +6,11 @@ import java.util.List;
 import java.util.Map;
 
 public final class ProfileTest2 {
-	private List<Integer> numbers;
-
 	private static final int TEST_COUNT = 50000;
 
 	private static final int MAX_VALUE = 100;
+
+	private List<Integer> numbers;
 
 	private LogCache logCache;
 
@@ -67,12 +67,8 @@ public final class ProfileTest2 {
 	 */
 	public static void main(String[] args) {
 		System.out.println("starting...");
-		try {
-			ProfileTest2 test = new ProfileTest2();
-			test.test();
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		ProfileTest2 test = new ProfileTest2();
+		test.test();
 		System.out.println("done");
 	}
 

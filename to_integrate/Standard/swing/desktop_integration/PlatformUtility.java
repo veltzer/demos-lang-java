@@ -41,6 +41,9 @@ public final class PlatformUtility {
 	private static final boolean OS2 = OS_NAME.indexOf("OS/2") > -1;
 	private static final String PLATFORM_NAME = initOSName();
 
+	private PlatformUtility() {
+	}
+
 	private static String initOSName() {
 		if (WINDOWS) {
 			return "Windows";
@@ -58,9 +61,6 @@ public final class PlatformUtility {
 			return "OS/2";
 		}
 		return "Unknown";
-	}
-
-	private PlatformUtility() {
 	}
 
 	public static PlatformUtility getInstance() {
@@ -138,13 +138,9 @@ public final class PlatformUtility {
 
 		protected Object handleGetObject(String key) {
 			for (int iter = 0; iter < bundles.length; iter++) {
-				try {
-					Object o = bundles[iter].getObject(key);
-					if (o != null) {
-						return o;
-					}
-				} catch (Exception e) {
-					throw new RuntimeException(e);
+				Object o = bundles[iter].getObject(key);
+				if (o != null) {
+					return o;
 				}
 			}
 			return null;
@@ -221,7 +217,7 @@ public final class PlatformUtility {
 						f
 				});
 			}
-		} catch (Exception e) {
+		} catch (ReflectiveOperationException e) {
 			throw new RuntimeException(e);
 		}
 	}

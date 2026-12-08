@@ -43,23 +43,19 @@ public final class DataRecordPool {
 	}
 
 	public static void main(String[] args) {
-		try {
-			DataRecordPool dataRecordPool = DataRecordPool.getInstance();
-			DataRecord[] buffer = new DataRecord[10];
-			for (int i = 0; i < buffer.length; ++i) {
-				buffer[i] = dataRecordPool.createDataRecord(i, "a");
-			}
-			int releaseCount = buffer.length / 2;
-			for (int i = 0; i < releaseCount; ++i) {
-				dataRecordPool.release(buffer[i]);
-			}
-			for (int i = 0; i < releaseCount; ++i) {
-				buffer[i] = dataRecordPool.createDataRecord(i, "a");
-			}
-			System.out.println("Done");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
+		DataRecordPool dataRecordPool = DataRecordPool.getInstance();
+		DataRecord[] buffer = new DataRecord[10];
+		for (int i = 0; i < buffer.length; ++i) {
+			buffer[i] = dataRecordPool.createDataRecord(i, "a");
 		}
+		int releaseCount = buffer.length / 2;
+		for (int i = 0; i < releaseCount; ++i) {
+			dataRecordPool.release(buffer[i]);
+		}
+		for (int i = 0; i < releaseCount; ++i) {
+			buffer[i] = dataRecordPool.createDataRecord(i, "a");
+		}
+		System.out.println("Done");
 	}
 
 }

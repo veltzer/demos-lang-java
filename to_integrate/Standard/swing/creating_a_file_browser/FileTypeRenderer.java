@@ -31,6 +31,6 @@ public class FileTypeRenderer extends DefaultTableCellRenderer {
 		Component cmp = super.getTableCellRendererComponent(table, "", selected,
 				hasFocus, row, column);
 		setIcon(fileSystem.getSystemIcon((File) value));
-		return (cmp);
+		return cmp;
 	}
 }

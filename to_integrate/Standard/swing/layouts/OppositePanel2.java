@@ -13,6 +13,8 @@ import javax.swing.JPanel;
 
 @SuppressWarnings("serial")
 public class OppositePanel2 extends JComponent {
+	static final String ERR_STRING1 = "Cannot hold more than two components in OppositePanel2";
+
 	private JPanel leftPanel;
 	private JPanel rightPanel;
 	private boolean leftComponentAdded;
@@ -33,8 +35,6 @@ public class OppositePanel2 extends JComponent {
 
 		panelsAdded = true;
 	}
-
-	static final String ERR_STRING1 = "Cannot hold more than two components in OppositePanel2";
 
 	@Override
 	public Component add(Component comp) {

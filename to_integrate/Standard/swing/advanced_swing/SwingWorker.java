@@ -36,6 +36,33 @@ public abstract class SwingWorker {
 	private ThreadVar threadVar;
 
 	/**
+	 * Start a thread that will call the <code>construct</code> method and then
+	 * exit.
+	 */
+	public SwingWorker() {
+		final Runnable doFinished = new Runnable() {
+			public void run() {
+				finished();
+			}
+		};
+
+		Runnable doConstruct = new Runnable() {
+			public void run() {
+				try {
+					setValue(construct());
+				} finally {
+					threadVar.clear();
+				}
+
+				SwingUtilities.invokeLater(doFinished);
+			}
+		};
+
+		Thread t = new Thread(doConstruct);
+		threadVar = new ThreadVar(t);
+	}
+
+	/**
 	 * Get the value produced by the worker thread, or null if it hasn't been
 	 * constructed yet.
 	 * @return The value value
@@ -97,33 +124,6 @@ public abstract class SwingWorker {
 				return null;
 			}
 		}
-	}
-
-	/**
-	 * Start a thread that will call the <code>construct</code> method and then
-	 * exit.
-	 */
-	public SwingWorker() {
-		final Runnable doFinished = new Runnable() {
-			public void run() {
-				finished();
-			}
-		};
-
-		Runnable doConstruct = new Runnable() {
-			public void run() {
-				try {
-					setValue(construct());
-				} finally {
-					threadVar.clear();
-				}
-
-				SwingUtilities.invokeLater(doFinished);
-			}
-		};
-
-		Thread t = new Thread(doConstruct);
-		threadVar = new ThreadVar(t);
 	}
 
 	/**

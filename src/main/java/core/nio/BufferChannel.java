@@ -3,6 +3,7 @@ package core.nio;
 import java.io.FileOutputStream;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
+import java.io.IOException;
 
 public abstract class BufferChannel {
 	/**
@@ -26,7 +27,7 @@ public abstract class BufferChannel {
 			buff.flip();
 			channel.write(buff);
 			output.close();
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
 		System.out.println("Done");

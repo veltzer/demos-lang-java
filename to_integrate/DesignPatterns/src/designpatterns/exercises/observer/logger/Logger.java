@@ -30,19 +30,15 @@ public class Logger {
 	}
 
 	public static void main(String[] args) {
-		try {
-			Logger logger = new Logger();
-			LoggerObserver consoleLogger = new ConsoleLogger();
-			logger.addObserver(consoleLogger);
-			logger.logMessage("info", "added console logger");
-			logger.addObserver(new StdErrorLogger());
-			logger.logMessage("alert", "added error logger");
-			logger.logMessage("info", "loggers are active");
-			logger.removeObserver(consoleLogger);
-			logger.logMessage("info", "removed console logger");
-			System.out.println("Done");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		Logger logger = new Logger();
+		LoggerObserver consoleLogger = new ConsoleLogger();
+		logger.addObserver(consoleLogger);
+		logger.logMessage("info", "added console logger");
+		logger.addObserver(new StdErrorLogger());
+		logger.logMessage("alert", "added error logger");
+		logger.logMessage("info", "loggers are active");
+		logger.removeObserver(consoleLogger);
+		logger.logMessage("info", "removed console logger");
+		System.out.println("Done");
 	}
 }

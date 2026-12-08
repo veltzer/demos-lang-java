@@ -50,6 +50,12 @@ import java.util.ListIterator;
 @SuppressWarnings("serial")
 public class TableLayout implements LayoutManager2, Serializable {
 
+	/** Indicates a column */
+	protected static final int C = 0;
+
+	/** Indicates a row */
+	protected static final int R = 1;
+
 	/*
 	 * Note: In this file, a cr refers to either a column or a row. cr[C] always
 	 * means column and cr[R] always means row. A cr size is either a column
@@ -64,12 +70,6 @@ public class TableLayout implements LayoutManager2, Serializable {
 	private static final double[][] DEFAULT_SIZE = {
 			{}, {}
 	};
-
-	/** Indicates a column */
-	protected static final int C = 0;
-
-	/** Indicates a row */
-	protected static final int R = 1;
 
 	/** Used to minimize reflection calls */
 	private static boolean checkForComponentOrientationSupport = true;
@@ -1082,6 +1082,9 @@ public class TableLayout implements LayoutManager2, Serializable {
 	 * @param container container being served by this layout manager
 	 */
 
+	// A component that cannot be placed gets zero bounds; the others are
+	// still laid out, whatever went wrong with it.
+	@SuppressWarnings("checkstyle:IllegalCatch")
 	public void layoutContainer(Container container) {
 		// Calculate sizes if container has changed size or components were
 		// added
@@ -1195,7 +1198,7 @@ public class TableLayout implements LayoutManager2, Serializable {
 				co = (ComponentOrientation) methodGetComponentOrientation
 						.invoke(container, new Object[0]);
 			}
-		} catch (Exception e) {
+		} catch (ReflectiveOperationException e) {
 			throw new RuntimeException(e);
 		}
 

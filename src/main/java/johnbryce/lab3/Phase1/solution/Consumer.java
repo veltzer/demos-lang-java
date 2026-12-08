@@ -14,7 +14,7 @@ public class Consumer implements Runnable {
 			long sleepTime = (long) (Math.random() * 1500 + 500);
 			try {
 				Thread.sleep(sleepTime);
-			} catch (Exception e1) {
+			} catch (InterruptedException e1) {
 				throw new RuntimeException(e1);
 			}
 			s.pop();

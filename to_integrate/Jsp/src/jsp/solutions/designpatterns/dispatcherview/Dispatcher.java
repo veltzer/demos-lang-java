@@ -10,10 +10,10 @@ import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
 
 public class Dispatcher {
-	private ServletContext ctx;
 	private static final String CATALOG_PAGE = "/list.jsp";
 	private static final String ITEM_PAGE = "/item.jsp";
 	private static final String ERR_STRING1 = "illegal mode";
+	private ServletContext ctx;
 
 	Dispatcher(ServletContext ictx) {
 		ctx = ictx;

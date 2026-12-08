@@ -35,6 +35,7 @@ import org.eclipse.ui.part.MultiPageEditorPart;
 
 import com.example.addressbook.view.ViewPlugin;
 import com.example.addressbook.view.preferences.AddressBookPreferences;
+import java.io.IOException;
 
 /**
  * An example showing how to create a multi-page editor. This example has 3
@@ -226,7 +227,7 @@ public class AddressBookEditor extends MultiPageEditorPart
 		// Set the change listeners:
 		ModifyListener modifyListener = new ModifyListener() {
 			public void modifyText(ModifyEvent e) {
-				if (!(wasModified)) {
+				if (!wasModified) {
 					wasModified = true;
 					firePropertyChange(IEditorPart.PROP_DIRTY);
 				}
@@ -342,7 +343,7 @@ public class AddressBookEditor extends MultiPageEditorPart
 				fax.setText(in.readLine());
 				mobile.setText(in.readLine());
 			}
-		} catch (Exception e) {
+		} catch (IOException e) {
 			// Assuming the rest of the data is missing...
 			throw new RuntimeException(e);
 		}

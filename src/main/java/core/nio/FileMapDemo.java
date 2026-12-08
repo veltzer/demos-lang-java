@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.RandomAccessFile;
 import java.nio.MappedByteBuffer;
 import java.nio.channels.FileChannel;
+import java.io.IOException;
 
 public abstract class FileMapDemo {
 
@@ -22,7 +23,7 @@ public abstract class FileMapDemo {
 			b.putLong(6, -12L);
 			c.close();
 			f.close();
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
 		System.out.println("Done");

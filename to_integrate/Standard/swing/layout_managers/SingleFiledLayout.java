@@ -41,6 +41,8 @@ public class SingleFiledLayout implements LayoutManager, Serializable {
 	/** Default gap -- derived classes may override */
 	public static final int DEFAULT_GAP = 5;
 
+	private static final String ERR_STRING1 = "bad justification";
+
 	/** ROW or COLUMN -- should the components be aligned in a row or column */
 	private int orientation;
 
@@ -102,8 +104,6 @@ public class SingleFiledLayout implements LayoutManager, Serializable {
 		justification = ijustification;
 		gap = igap;
 	}
-
-	private static final String ERR_STRING1 = "bad justification";
 
 	/**
 	 * To lay out the specified container using this layout. This method

@@ -9,7 +9,7 @@ final class Main {
 		for (int j = 0; j < lim; j++) {
 			sum += j;
 		}
-		return (sum);
+		return sum;
 	}
 
 	public static void main(String[] args) {

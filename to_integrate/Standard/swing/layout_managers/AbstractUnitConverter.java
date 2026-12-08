@@ -12,6 +12,8 @@ public abstract class AbstractUnitConverter implements UnitConverter {
 
 	private static final int DTP_RESOLUTION = 72;
 
+	private static int defaultScreenResolution = -1;
+
 	// Unit Converter Implementation
 	// *********************************************
 
@@ -197,8 +199,6 @@ public abstract class AbstractUnitConverter implements UnitConverter {
 			return getDefaultScreenResolution();
 		}
 	}
-
-	private static int defaultScreenResolution = -1;
 
 	/**
 	 * Computes and returns the default resolution.

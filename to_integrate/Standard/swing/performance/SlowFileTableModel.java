@@ -7,6 +7,7 @@ import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.SwingUtilities;
 import javax.swing.table.AbstractTableModel;
+import java.awt.MediaTracker;
 
 @SuppressWarnings("serial")
 public class SlowFileTableModel extends AbstractTableModel {
@@ -28,11 +29,11 @@ public class SlowFileTableModel extends AbstractTableModel {
 	}
 
 	public int getColumnCount() {
-		return (COLUMN_NAMES.length);
+		return COLUMN_NAMES.length;
 	}
 
 	public String getColumnName(int offset) {
-		return (COLUMN_NAMES[offset]);
+		return COLUMN_NAMES[offset];
 	}
 
 	public int getRowCount() {
@@ -56,15 +57,15 @@ public class SlowFileTableModel extends AbstractTableModel {
 			icons[row] = LOADING;
 			new Thread(new IconLoader(files[row], row)).start();
 		}
-		return (icons[row]);
+		return icons[row];
 	}
 
 	public Class<?> getColumnClass(int columnIndex) {
-		return (COLUMN_CLASS[columnIndex]);
+		return COLUMN_CLASS[columnIndex];
 	}
 
 	public boolean isCellEditable(int row, int column) {
-		return (column == 1);
+		return column == 1;
 	}
 
 	public void setValueAt(Object value, int row, int column) {
@@ -83,12 +84,12 @@ public class SlowFileTableModel extends AbstractTableModel {
 		}
 
 		public void run() {
-			try {
-				ImageIcon icon = new ImageIcon(file.getAbsolutePath());
-				icon = new ImageIcon(icon.getImage().getScaledInstance(16, 16,
-						Image.SCALE_SMOOTH));
-				icons[offset] = icon;
-			} catch (Exception notAnImage) {
+			ImageIcon icon = new ImageIcon(file.getAbsolutePath());
+			if (icon.getImageLoadStatus() == MediaTracker.COMPLETE) {
+				icons[offset] = new ImageIcon(icon.getImage()
+						.getScaledInstance(16, 16, Image.SCALE_SMOOTH));
+			} else {
+				// not an image
 				icons[offset] = NONE;
 			}
 			SwingUtilities.invokeLater(new Runnable() {

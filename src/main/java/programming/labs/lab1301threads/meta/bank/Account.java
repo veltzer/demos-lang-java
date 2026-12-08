@@ -1,9 +1,9 @@
 package programming.labs.lab1301threads.meta.bank;
 
 public abstract class Account {
+	private static int nextId = 1001;
 	private String id;
 	private double balance;
-	private static int nextId = 1001;
 
 	@SuppressWarnings("this-escape")
 	public Account(double ibalance) {

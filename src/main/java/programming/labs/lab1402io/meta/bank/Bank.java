@@ -5,8 +5,8 @@ import java.util.List;
 
 public final class Bank implements Business {
 	private static Bank bank;
-	private List<Customer> customers;
 	private static boolean isExist;
+	private List<Customer> customers;
 
 	private Bank() {
 		customers = new LinkedList<Customer>();

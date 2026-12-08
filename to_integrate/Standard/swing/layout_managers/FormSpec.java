@@ -18,6 +18,18 @@ import java.util.StringTokenizer;
 @SuppressWarnings("serial")
 public abstract class FormSpec implements Serializable {
 
+	// Resizing Weights *****************************************************
+
+	/**
+	 * Gives a column or row a fixed size.
+	 */
+	public static final double NO_GROW = 0.0d;
+
+	/**
+	 * The default resize weight.
+	 */
+	public static final double DEFAULT_GROW = 1.0d;
+
 	// Horizontal and Vertical Default Alignments ***************************
 
 	/**
@@ -58,18 +70,6 @@ public abstract class FormSpec implements Serializable {
 			LEFT_ALIGN, RIGHT_ALIGN, TOP_ALIGN, BOTTOM_ALIGN, CENTER_ALIGN,
 			FILL_ALIGN
 	};
-
-	// Resizing Weights *****************************************************
-
-	/**
-	 * Gives a column or row a fixed size.
-	 */
-	public static final double NO_GROW = 0.0d;
-
-	/**
-	 * The default resize weight.
-	 */
-	public static final double DEFAULT_GROW = 1.0d;
 
 	// Fields ***************************************************************
 
@@ -404,7 +404,13 @@ public abstract class FormSpec implements Serializable {
 	 * default alignment types.
 	 */
 	public static final class DefaultAlignment implements Serializable {
+		// Serialization *****************************************************
+
+		private static int nextOrdinal = 0;
+
 		private final transient String name;
+
+		private final int ordinal = nextOrdinal++;
 
 		private DefaultAlignment(String iname) {
 			name = iname;
@@ -458,12 +464,6 @@ public abstract class FormSpec implements Serializable {
 		public char abbreviation() {
 			return name.charAt(0);
 		}
-
-		// Serialization *****************************************************
-
-		private static int nextOrdinal = 0;
-
-		private final int ordinal = nextOrdinal++;
 
 		private Object readResolve() {
 			return VALUES[ordinal]; // Canonicalize

@@ -10,6 +10,8 @@ import java.io.IOException;
 public abstract class Copy {
 	private static final int BUF_SIZE = 1024;
 
+	private static final String ERR_STRING1 = "Copy operation seems to have failed";
+
 	public static void copy(String inName, String outName) {
 		BufferedInputStream in = null;
 		BufferedOutputStream out = null;
@@ -52,8 +54,6 @@ public abstract class Copy {
 			}
 		}
 	}
-
-	private static final String ERR_STRING1 = "Copy operation seems to have failed";
 
 	public static void main(String[] args) {
 		// notice the use of relative file names

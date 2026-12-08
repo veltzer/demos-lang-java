@@ -881,8 +881,15 @@ public final class CellConstraints implements Serializable {
 		private static final int VERTICAL = 1;
 		private static final int BOTH = 2;
 
+		// Serialization
+		// *********************************************************
+
+		private static int nextOrdinal = 0;
+
 		private final transient String name;
 		private final transient int orientation;
+
+		private final int ordinal = nextOrdinal++;
 
 		private Alignment(String iname, int iorientation) {
 			name = iname;
@@ -937,13 +944,6 @@ public final class CellConstraints implements Serializable {
 		private boolean isVertical() {
 			return orientation != HORIZONTAL;
 		}
-
-		// Serialization
-		// *********************************************************
-
-		private static int nextOrdinal = 0;
-
-		private final int ordinal = nextOrdinal++;
 
 		private Object readResolve() {
 			return VALUES[ordinal]; // Canonicalize

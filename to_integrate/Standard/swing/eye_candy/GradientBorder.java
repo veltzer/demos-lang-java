@@ -34,7 +34,7 @@ public class GradientBorder implements Border {
 
 	public Insets getBorderInsets(Component c) {
 		int top = c.getFont().getSize() + 6;
-		return (new Insets(top, 2, 2, 2));
+		return new Insets(top, 2, 2, 2);
 	}
 
 	public boolean isBorderOpaque() {

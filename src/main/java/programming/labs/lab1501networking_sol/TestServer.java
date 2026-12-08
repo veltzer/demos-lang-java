@@ -6,6 +6,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.LinkedList;
 import java.util.List;
+import java.io.IOException;
 
 public class TestServer {
 	private ServerSocket serverSocket;
@@ -15,7 +16,7 @@ public class TestServer {
 		try {
 			serverSocket = new ServerSocket(2525);
 			sockets = new LinkedList<Socket>();
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
 	}
@@ -27,7 +28,7 @@ public class TestServer {
 				tempSocket = serverSocket.accept();
 				sockets.add(tempSocket);
 				new Thread(new ClientManager(tempSocket)).start();
-			} catch (Exception e) {
+			} catch (IOException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -39,7 +40,7 @@ public class TestServer {
 				sockets.get(i).close();
 			}
 			serverSocket.close();
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
 	}
@@ -51,7 +52,7 @@ public class TestServer {
 		public ClientManager(Socket socket) {
 			try {
 				in = new DataInputStream(socket.getInputStream());
-			} catch (Exception e) {
+			} catch (IOException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -69,7 +70,7 @@ public class TestServer {
 						out.writeUTF(message);
 					}
 
-				} catch (Exception e) {
+				} catch (IOException e) {
 					throw new RuntimeException(e);
 				}
 			}

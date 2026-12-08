@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Customer {
+	private static final String ERR_STRING1 = "bad age";
+
 	private String name;
 	private String id;
 	private int age;
@@ -46,8 +48,6 @@ public class Customer {
 		// point than delay the problem by returning null
 		return accounts.get(index);
 	}
-
-	private static final String ERR_STRING1 = "bad age";
 
 	public void setAge(int iage) {
 		if (iage > 0 && iage < 120) {

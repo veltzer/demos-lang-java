@@ -1,10 +1,10 @@
 package programming.labs.lab0702inheritance;
 
 public class Customer {
+	private static final int MAX_ACCOUNTS = 5;
 	private String name;
 	private String id;
 	private int age;
-	private static final int MAX_ACCOUNTS = 5;
 	// this array will hold the customers accounts
 	private Account[] accounts;
 	// this running index will hold how far down the

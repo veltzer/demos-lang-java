@@ -8,6 +8,7 @@ import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.util.Iterator;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.StringTokenizer;
 
 import org.eclipse.core.runtime.IPath;
@@ -16,6 +17,7 @@ import com.example.addressbook.view.ViewPlugin;
 import com.example.addressbook.view.views.model.AddressBook;
 import com.example.addressbook.view.views.model.Company;
 import com.example.addressbook.view.views.model.Person;
+import java.io.IOException;
 
 public abstract class AddressBookManager {
 	private static AddressBook instance;
@@ -57,16 +59,11 @@ public abstract class AddressBookManager {
 				writer.print('\t');
 				writer.println(company.getNumber());
 			}
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 		} finally {
-			try {
-				if (writer != null) {
-					writer.close();
-				}
-			} catch (Exception e) {
-				// Can't even close files, eh?
-				throw new RuntimeException(e);
+			if (writer != null) {
+				writer.close();
 			}
 		}
 	}
@@ -84,7 +81,7 @@ public abstract class AddressBookManager {
 		} catch (FileNotFoundException e) {
 			// Ignore -- no existing data.
 			return;
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 			// Log the error...
 		} finally {
@@ -92,7 +89,7 @@ public abstract class AddressBookManager {
 				if (reader != null) {
 					reader.close();
 				}
-			} catch (Exception e) {
+			} catch (IOException e) {
 				// Can't even close files, eh?
 				throw new RuntimeException(e);
 			}
@@ -118,9 +115,9 @@ public abstract class AddressBookManager {
 				throw new IllegalArgumentException(
 						"Unknown line type: " + type);
 			}
-		} catch (Exception e) {
+		} catch (NoSuchElementException e) {
 			// Should log the error...
-			throw new RuntimeException(e);
+			throw new IllegalArgumentException("Truncated line: " + line, e);
 		}
 	}
 

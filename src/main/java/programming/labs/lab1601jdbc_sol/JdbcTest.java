@@ -26,7 +26,7 @@ public class JdbcTest {
 			connection = DriverManager
 					.getConnection("jdbc:odbc:ExampleDataSource");
 			statement = connection.createStatement();
-		} catch (Exception e) {
+		} catch (SQLException e) {
 			throw new RuntimeException(e);
 		}
 	}
@@ -39,7 +39,7 @@ public class JdbcTest {
 			statement.executeUpdate("INSERT INTO chat VALUES ('pasi',2222)");
 			statement.executeUpdate("INSERT INTO chat VALUES ('moshe',3333)");
 			result = statement.executeQuery("SELECT * FROM chat WHERE ID>2000");
-		} catch (Exception e) {
+		} catch (SQLException e) {
 			System.out.println("Cannot make an sql statement");
 			throw new RuntimeException(e);
 		}
@@ -54,8 +54,6 @@ public class JdbcTest {
 			}
 		} catch (SQLException e) {
 			System.out.println("no rows found");
-		} catch (Exception e) {
-			System.out.println("select failed");
 		}
 	}
 
@@ -64,7 +62,7 @@ public class JdbcTest {
 			result.close();
 			statement.close();
 			connection.close();
-		} catch (Exception e) {
+		} catch (SQLException e) {
 			System.out.println("Cannot close the resources");
 			throw new RuntimeException(e);
 		}

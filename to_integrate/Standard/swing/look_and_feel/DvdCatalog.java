@@ -51,17 +51,6 @@ import javax.swing.text.JTextComponent;
 
 @SuppressWarnings("serial")
 public class DvdCatalog extends JFrame implements Runnable {
-	private JTextComponent title;
-	private JTextComponent by;
-	private JTextComponent year;
-	private JTextComponent featuring;
-	private JTextComponent keywords;
-	private JToggleButton dvd;
-	private JToggleButton cd;
-	private JTable table;
-
-	private DvdModel tableModel;
-
 	private static final Icon DVD_ICON = new ImageIcon(
 			DvdCatalog.class.getResource("/dvd.gif"));
 	private static final Icon CD_ICON = new ImageIcon(
@@ -80,6 +69,25 @@ public class DvdCatalog extends JFrame implements Runnable {
 			"TableHeader", "TabbedPane", "PasswordField", "FormattedTextField",
 			"ToggleButton"
 	};
+
+	private static final transient String[] COLUMN_NAMES = {
+			"Title", "By", "Featuring", "Year", "Keywords", "Media"
+	};
+	private static final transient Class<?>[] COLUMN_CLASSES = {
+			String.class, String.class, String.class, String.class,
+			String.class, Integer.class
+	};
+
+	private JTextComponent title;
+	private JTextComponent by;
+	private JTextComponent year;
+	private JTextComponent featuring;
+	private JTextComponent keywords;
+	private JToggleButton dvd;
+	private JToggleButton cd;
+	private JTable table;
+
+	private DvdModel tableModel;
 
 	public DvdCatalog() throws IOException {
 		super("DVD/CD Catalog");
@@ -137,7 +145,18 @@ public class DvdCatalog extends JFrame implements Runnable {
 		JButton remove = new JButton(new RemoveAction());
 		removePane.add(remove);
 		b.add("South", removePane);
-		return (b);
+		return b;
+	}
+
+	static class IconRenderer extends DefaultTableCellRenderer {
+		public Component getTableCellRendererComponent(JTable table,
+				Object value, boolean isSelected, boolean hasFocus, int row,
+				int column) {
+			super.getTableCellRendererComponent(table, "", isSelected, hasFocus,
+					row, column);
+			setIcon(ICONS[((Number) value).intValue()]);
+			return this;
+		}
 	}
 
 	private JComponent createAddDvdPane() {
@@ -186,7 +205,7 @@ public class DvdCatalog extends JFrame implements Runnable {
 				keywords.setText("");
 			}
 		});
-		return (pane);
+		return pane;
 	}
 
 	private JComponent createGroup(JComponent a, JComponent b, JComponent c) {
@@ -200,34 +219,15 @@ public class DvdCatalog extends JFrame implements Runnable {
 		box.add(Box.createHorizontalStrut(10));
 		box.add(c);
 		box.add(Box.createGlue());
-		return (box);
+		return box;
 	}
-
-	static class IconRenderer extends DefaultTableCellRenderer {
-		public Component getTableCellRendererComponent(JTable table,
-				Object value, boolean isSelected, boolean hasFocus, int row,
-				int column) {
-			super.getTableCellRendererComponent(table, "", isSelected, hasFocus,
-					row, column);
-			setIcon(ICONS[((Number) value).intValue()]);
-			return (this);
-		}
-	}
-
-	private static final transient String[] COLUMN_NAMES = {
-			"Title", "By", "Featuring", "Year", "Keywords", "Media"
-	};
-	private static final transient Class<?>[] COLUMN_CLASSES = {
-			String.class, String.class, String.class, String.class,
-			String.class, Integer.class
-	};
 
 	public static class DvdModel extends AbstractTableModel
 			implements TableModel, Serializable, ExceptionListener {
 		private List<Object[]> tableData = new ArrayList<Object[]>();
 
 		public List<Object[]> getTableData() {
-			return (tableData);
+			return tableData;
 		}
 
 		public void setTableData(List<Object[]> itableData) {
@@ -274,27 +274,27 @@ public class DvdCatalog extends JFrame implements Runnable {
 		}
 
 		public Class<?> getColumnClass(int param) {
-			return (COLUMN_CLASSES[param]);
+			return COLUMN_CLASSES[param];
 		}
 
 		public int getColumnCount() {
-			return (COLUMN_NAMES.length);
+			return COLUMN_NAMES.length;
 		}
 
 		public String getColumnName(int param) {
-			return (COLUMN_NAMES[param]);
+			return COLUMN_NAMES[param];
 		}
 
 		public int getRowCount() {
-			return (tableData.size());
+			return tableData.size();
 		}
 
 		public Object getValueAt(int row, int column) {
-			return (tableData.get(row)[column]);
+			return tableData.get(row)[column];
 		}
 
 		public boolean isCellEditable(int param, int param1) {
-			return (false);
+			return false;
 		}
 
 		public void setValueAt(Object obj, int param, int param2) {

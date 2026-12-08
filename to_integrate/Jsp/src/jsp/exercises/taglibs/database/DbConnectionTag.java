@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 
 import javax.servlet.jsp.tagext.TagSupport;
+import java.sql.SQLException;
 
 @SuppressWarnings("serial")
 public class DbConnectionTag extends TagSupport {
@@ -25,7 +26,7 @@ public class DbConnectionTag extends TagSupport {
 			Class.forName(driver);
 			Connection con = DriverManager.getConnection(url, user, password);
 			pageContext.setAttribute("connection", con);
-		} catch (Exception e) {
+		} catch (ClassNotFoundException | SQLException e) {
 			pageContext.removeAttribute("connection");
 			throw new RuntimeException(e);
 		}

@@ -4,6 +4,12 @@ import java.util.Scanner;
 
 public class ContactWorkRelated extends ContactBase {
     private String company;
+    public ContactWorkRelated(String[] split_strings) {
+        super(split_strings);
+        setCompany(split_strings[4]);
+    }
+    public ContactWorkRelated() {
+    }
 
     public String getCompany() {
         return company;
@@ -11,12 +17,6 @@ public class ContactWorkRelated extends ContactBase {
 
     public void setCompany(String company) {
         this.company = company;
-    }
-    public ContactWorkRelated(String[] split_strings) {
-        super(split_strings);
-        setCompany(split_strings[4]);
-    }
-    public ContactWorkRelated() {
     }
     @Override
     public String to_line() {

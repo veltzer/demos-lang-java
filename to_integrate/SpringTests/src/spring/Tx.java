@@ -8,6 +8,9 @@ import org.springframework.transaction.support.DefaultTransactionDefinition;
 public class Tx {
 	private PlatformTransactionManager txManager;
 
+	// The transaction template: whatever the work throws, the transaction is
+	// rolled back.
+	@SuppressWarnings("checkstyle:IllegalCatch")
 	public void doIt() {
 		TransactionDefinition def = new DefaultTransactionDefinition(
 				TransactionDefinition.PROPAGATION_NESTED);

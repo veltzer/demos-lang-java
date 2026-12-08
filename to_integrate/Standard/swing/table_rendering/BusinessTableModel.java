@@ -19,11 +19,11 @@ public class BusinessTableModel extends AbstractTableModel {
 	};
 
 	public int getColumnCount() {
-		return (COLUMN_NAMES.length);
+		return COLUMN_NAMES.length;
 	}
 
 	public String getColumnName(int offset) {
-		return (COLUMN_NAMES[offset]);
+		return COLUMN_NAMES[offset];
 	}
 
 	public int getRowCount() {
@@ -41,6 +41,6 @@ public class BusinessTableModel extends AbstractTableModel {
 	}
 
 	public Class<?> getColumnClass(int columnIndex) {
-		return (Object.class);
+		return Object.class;
 	}
 }

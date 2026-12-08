@@ -2,6 +2,8 @@ package programming.labs.lab0702inheritance.meta.bank;
 
 public final class Bank {
 	private static Bank bank;
+
+	private static final String ERR_STRING1 = "no more customers";
 	private Customer[] customers;
 	private int index;
 
@@ -15,8 +17,6 @@ public final class Bank {
 		}
 		return bank;
 	}
-
-	private static final String ERR_STRING1 = "no more customers";
 
 	public void addCustomer(Customer customer) {
 		if (index < customers.length) {

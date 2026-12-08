@@ -4,8 +4,8 @@ import java.util.EmptyStackException;
 import java.util.Stack;
 
 public final class ThreadPool {
-	private Stack<PooledThread> threads;
 	private static ThreadPool instance = new ThreadPool();
+	private Stack<PooledThread> threads;
 
 	private class PooledThread extends Thread {
 		private Runnable runnableJob;
@@ -25,24 +25,20 @@ public final class ThreadPool {
 
 		public synchronized void run() {
 			while (true) {
-				try {
-					// See if there's a job:
-					if (runnableJob == null) {
-						try {
-							threads.push(this);
-							wait();
-						} catch (InterruptedException e) {
-							throw new RuntimeException(e);
-						}
+				// See if there's a job:
+				if (runnableJob == null) {
+					try {
+						threads.push(this);
+						wait();
+					} catch (InterruptedException e) {
+						throw new RuntimeException(e);
 					}
-					// The thread is notified only when it gets a new runnable
-					// job. So at this
-					// point there is a valid runnable job!
-					runnableJob.run();
-					runnableJob = null;
-				} catch (Exception e) {
-					throw new RuntimeException(e);
 				}
+				// The thread is notified only when it gets a new runnable
+				// job. So at this
+				// point there is a valid runnable job!
+				runnableJob.run();
+				runnableJob = null;
 			}
 		}
 	}

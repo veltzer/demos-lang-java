@@ -9,6 +9,6 @@ public class ReadOnlyTableModel extends ProxyTableModel {
 	}
 
 	public boolean isCellEditable(int rowIndex, int columnIndex) {
-		return (false);
+		return false;
 	}
 }

@@ -70,13 +70,21 @@ public class GuiBuilder extends JPanel implements ExceptionListener {
 			JTextField.class, JTextArea.class
 	};
 	private static final File DATA_FILE = new File("gui_layout.xml");
+	private static final Class<?>[] COLUMNS = new Class<?>[] {
+			String.class, Object.class
+	};
+	private static final String[] NAMES = new String[] {
+			"Property", "Value"
+	};
 	private ComponentTreeModel treeModel = new ComponentTreeModel();
 	private JTree tree = new JTree(treeModel);
 	private JPanel content = new JPanel(null);
 	private JComponent oldEditComponent = null;
 	private Border oldEditComponentBorder = null;
 	private JTable propertySheet = null;
+
 	private PropertyModel propertyModel = new PropertyModel();
+
 	private ComponentPositioning positioner = null;
 
 	public GuiBuilder() {
@@ -97,7 +105,7 @@ public class GuiBuilder extends JPanel implements ExceptionListener {
 					if (img != null) {
 						setIcon(new ImageIcon(img));
 					}
-				} catch (Exception e) {
+				} catch (IntrospectionException e) {
 					throw new RuntimeException(e);
 				}
 				return cmp;
@@ -195,7 +203,7 @@ public class GuiBuilder extends JPanel implements ExceptionListener {
 			public JButton createActionComponent(Action a) {
 				JButton b = super.createActionComponent(a);
 				b.setTransferHandler(new ActionTransferHandler());
-				return (b);
+				return b;
 			}
 		};
 		for (int iter = 0; iter < SUPPORTED_WIDGETS.length; iter++) {
@@ -227,36 +235,6 @@ public class GuiBuilder extends JPanel implements ExceptionListener {
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
-	}
-
-	public static void main(String[] argv) throws IOException {
-		GuiBuilder layout = new GuiBuilder();
-		if (DATA_FILE.exists()) {
-			XMLDecoder d = new XMLDecoder(
-					new BufferedInputStream(new FileInputStream(DATA_FILE)));
-			d.setExceptionListener(new GuiBuilder());
-			layout.remove(layout.content);
-			layout.content = (JPanel) d.readObject();
-			layout.add("Center", layout.content);
-			d.close();
-		}
-		JFrame frm = new JFrame();
-		frm.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frm.getContentPane().add("North", layout.createWidgetBar());
-		frm.getContentPane().add("Center", layout);
-		frm.setSize(500, 500);
-		frm.setLocation(100, 100);
-		frm.validate();
-		frm.setVisible(true);
-		JDialog treeDialog = new JDialog(frm);
-		layout.treeModel.fireTreeStructureChanged();
-		treeDialog.getContentPane().add("Center", new JScrollPane(layout.tree));
-		treeDialog.pack();
-		treeDialog.setVisible(true);
-	}
-
-	public void exceptionThrown(Exception e) {
-		throw new RuntimeException(e);
 	}
 
 	class SelectBeanAction extends AbstractAction {
@@ -296,7 +274,7 @@ public class GuiBuilder extends JPanel implements ExceptionListener {
 				parent.add(cmp);
 				treeModel.fireTreeStructureChanged();
 				store();
-			} catch (Exception e) {
+			} catch (ReflectiveOperationException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -337,7 +315,7 @@ public class GuiBuilder extends JPanel implements ExceptionListener {
 
 		public Object getChild(Object parent, int index) {
 			Component[] cmps = ((Container) parent).getComponents();
-			return (cmps[index]);
+			return cmps[index];
 		}
 
 		public int getChildCount(Object parent) {
@@ -373,12 +351,34 @@ public class GuiBuilder extends JPanel implements ExceptionListener {
 		}
 	}
 
-	private static final Class<?>[] COLUMNS = new Class<?>[] {
-			String.class, Object.class
-	};
-	private static final String[] NAMES = new String[] {
-			"Property", "Value"
-	};
+	public static void main(String[] argv) throws IOException {
+		GuiBuilder layout = new GuiBuilder();
+		if (DATA_FILE.exists()) {
+			XMLDecoder d = new XMLDecoder(
+					new BufferedInputStream(new FileInputStream(DATA_FILE)));
+			d.setExceptionListener(new GuiBuilder());
+			layout.remove(layout.content);
+			layout.content = (JPanel) d.readObject();
+			layout.add("Center", layout.content);
+			d.close();
+		}
+		JFrame frm = new JFrame();
+		frm.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frm.getContentPane().add("North", layout.createWidgetBar());
+		frm.getContentPane().add("Center", layout);
+		frm.setSize(500, 500);
+		frm.setLocation(100, 100);
+		frm.validate();
+		frm.setVisible(true);
+		JDialog treeDialog = new JDialog(frm);
+		layout.treeModel.fireTreeStructureChanged();
+		treeDialog.getContentPane().add("Center", new JScrollPane(layout.tree));
+		treeDialog.pack();
+		treeDialog.setVisible(true);
+	}
+	public void exceptionThrown(Exception e) {
+		throw new RuntimeException(e);
+	}
 
 	class PropertyModel extends AbstractTableModel {
 
@@ -392,7 +392,7 @@ public class GuiBuilder extends JPanel implements ExceptionListener {
 				info = Introspector.getBeanInfo(current.getClass());
 				descriptors = info.getPropertyDescriptors();
 				fireTableDataChanged();
-			} catch (Exception e) {
+			} catch (IntrospectionException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -416,13 +416,13 @@ public class GuiBuilder extends JPanel implements ExceptionListener {
 		public Object getValueAt(int rowIndex, int columnIndex) {
 			try {
 				if (columnIndex == 0) {
-					return (descriptors[rowIndex].getDisplayName());
+					return descriptors[rowIndex].getDisplayName();
 				}
 				Method m = descriptors[rowIndex].getReadMethod();
 				if (m != null) {
-					return (m.invoke(current, (Object[]) null));
+					return m.invoke(current, (Object[]) null);
 				}
-			} catch (Exception e) {
+			} catch (ReflectiveOperationException e) {
 				throw new RuntimeException(e);
 			}
 			return null;
@@ -445,7 +445,7 @@ public class GuiBuilder extends JPanel implements ExceptionListener {
 							.setValue(descriptors[rowIndex].getName(), aValue);
 				}
 				store();
-			} catch (Exception e) {
+			} catch (ReflectiveOperationException e) {
 				throw new RuntimeException(e);
 			}
 		}
@@ -554,33 +554,33 @@ public class GuiBuilder extends JPanel implements ExceptionListener {
 			JComponent c = (JComponent) ev.getSource();
 			Rectangle inside = new Rectangle(2, 2, c.getWidth() - 4,
 					c.getHeight() - 4);
-			return (inside.contains(ev.getPoint()));
+			return inside.contains(ev.getPoint());
 		}
 
 		private boolean isNorthComponentBorder(MouseEvent ev) {
 			JComponent c = (JComponent) ev.getSource();
 			Rectangle border = new Rectangle(0, -2, c.getWidth() + 4, 4);
-			return (border.contains(ev.getPoint()));
+			return border.contains(ev.getPoint());
 		}
 
 		private boolean isSouthComponentBorder(MouseEvent ev) {
 			JComponent c = (JComponent) ev.getSource();
 			Rectangle border = new Rectangle(0, c.getHeight() - 2,
 					c.getWidth() + 4, 4);
-			return (border.contains(ev.getPoint()));
+			return border.contains(ev.getPoint());
 		}
 
 		private boolean isEastComponentBorder(MouseEvent ev) {
 			JComponent c = (JComponent) ev.getSource();
 			Rectangle border = new Rectangle(-2, 0, 4, c.getHeight());
-			return (border.contains(ev.getPoint()));
+			return border.contains(ev.getPoint());
 		}
 
 		private boolean isWestComponentBorder(MouseEvent ev) {
 			JComponent c = (JComponent) ev.getSource();
 			Rectangle border = new Rectangle(c.getWidth() - 2, 0, 4,
 					c.getHeight());
-			return (border.contains(ev.getPoint()));
+			return border.contains(ev.getPoint());
 		}
 	}
 }

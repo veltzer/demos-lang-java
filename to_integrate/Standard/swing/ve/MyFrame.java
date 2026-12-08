@@ -28,6 +28,14 @@ public class MyFrame extends JFrame {
 	private JScrollPane jScrollPane;
 
 	/**
+	 * This is the default constructor
+	 */
+	public MyFrame() {
+		super();
+		initialize();
+	}
+
+	/**
 	 * This method initializes centralPanel
 	 */
 	private JPanel getCentralPanel() {
@@ -142,14 +150,6 @@ public class MyFrame extends JFrame {
 				thisClass.setVisible(true);
 			}
 		});
-	}
-
-	/**
-	 * This is the default constructor
-	 */
-	public MyFrame() {
-		super();
-		initialize();
 	}
 
 	/**

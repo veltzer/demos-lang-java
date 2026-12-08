@@ -20,11 +20,11 @@ public class FileTableModel extends AbstractTableModel {
 	}
 
 	public int getColumnCount() {
-		return (COLUMN_NAMES.length);
+		return COLUMN_NAMES.length;
 	}
 
 	public String getColumnName(int offset) {
-		return (COLUMN_NAMES[offset]);
+		return COLUMN_NAMES[offset];
 	}
 
 	public int getRowCount() {
@@ -43,11 +43,11 @@ public class FileTableModel extends AbstractTableModel {
 	}
 
 	public Class<?> getColumnClass(int columnIndex) {
-		return (COLUMN_CLASS[columnIndex]);
+		return COLUMN_CLASS[columnIndex];
 	}
 
 	public boolean isCellEditable(int row, int column) {
-		return (column == 1);
+		return column == 1;
 	}
 
 	public void setValueAt(Object value, int row, int column) {

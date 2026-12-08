@@ -20,7 +20,7 @@ public class ReflectionProxy implements InvocationHandler {
 	public Object invoke(Object proxy, Method method, Object[] args)
 			throws Throwable {
 		try {
-			return (method.invoke(obj, args));
+			return method.invoke(obj, args);
 		} catch (InvocationTargetException err) {
 			Throwable e = err.getTargetException();
 			CharArrayWriter writer = new CharArrayWriter();
@@ -33,7 +33,7 @@ public class ReflectionProxy implements InvocationHandler {
 					e.getClass().getName() + ": " + e.getMessage() + "\n"
 							+ new String(writer.toCharArray()),
 					"Exception", JOptionPane.ERROR_MESSAGE);
-			throw (e);
+			throw e;
 		}
 	}
 }

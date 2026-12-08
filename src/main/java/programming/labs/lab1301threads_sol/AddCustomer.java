@@ -29,7 +29,7 @@ public class AddCustomer implements Runnable {
 			i++;
 			try {
 				Thread.sleep((int) (Math.random() * 500));
-			} catch (Exception e) {
+			} catch (InterruptedException e) {
 				throw new RuntimeException(e);
 			}
 		}

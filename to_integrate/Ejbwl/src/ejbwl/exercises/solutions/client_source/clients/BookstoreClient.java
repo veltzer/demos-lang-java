@@ -10,6 +10,7 @@ import ejbwl.exercises.solutions.source.bookstore.BookstoreAdmin;
 import ejbwl.exercises.solutions.source.bookstore.BookstoreAdminHome;
 import ejbwl.exercises.solutions.source.dtos.BookDTO;
 import ejbwl.exercises.solutions.source.dtos.CustomerDTO;
+import java.rmi.RemoteException;
 
 /**
  * A test client for our bookstore's admin bean. This simple test obtains a
@@ -32,7 +33,7 @@ public abstract class BookstoreClient {
 		try {
 			admin.addNewBook(new BookDTO("Lord of the Rings", "Tolkin", 100));
 			admin.addNewBook(new BookDTO("The Truth", "Pratchett", 10));
-		} catch (Exception e) {
+		} catch (RemoteException e) {
 			System.err.println("Cannot add books. " + e);
 		}
 
@@ -51,7 +52,7 @@ public abstract class BookstoreClient {
 					"john@yahoo.com", "5th avenu, NYC"));
 			admin.addNewCustomer(new CustomerDTO("222", "Paul Smith",
 					"paul@yahoo.com", "5th avenu, NYC"));
-		} catch (Exception e) {
+		} catch (RemoteException e) {
 			System.err.println("Failed to enter customers. " + e);
 		}
 

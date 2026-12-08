@@ -5,6 +5,7 @@ import java.awt.event.ActionListener;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.net.Socket;
+import java.io.IOException;
 
 public class TestClient implements ActionListener {
 	private Socket socket;
@@ -18,7 +19,7 @@ public class TestClient implements ActionListener {
 			socket = new Socket("localhost", 2525);
 			in = new DataInputStream(socket.getInputStream());
 			out = new DataOutputStream(socket.getOutputStream());
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
 		frame = new ChatClientFrame();
@@ -30,7 +31,7 @@ public class TestClient implements ActionListener {
 			while (true) {
 				frame.addMessage(in.readUTF());
 			}
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
 	}
@@ -38,7 +39,7 @@ public class TestClient implements ActionListener {
 	public void actionPerformed(ActionEvent ae) {
 		try {
 			out.writeUTF(frame.getMessage());
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
 	}
@@ -46,7 +47,7 @@ public class TestClient implements ActionListener {
 	public void finalize_it() {
 		try {
 			socket.close();
-		} catch (Exception e) {
+		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
 	}

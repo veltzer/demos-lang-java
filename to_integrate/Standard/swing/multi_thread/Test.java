@@ -16,13 +16,6 @@ public final class Test {
 	private JButton bContinue;
 	private JButton bStop;
 
-	/**
-	 * @param args
-	 */
-	public static void main(String[] args) {
-		new Test();
-	}
-
 	private Test() {
 		JProgressBar pr = new JProgressBar();
 		JFrame frm = new JFrame();
@@ -106,6 +99,13 @@ public final class Test {
 		panel.add(bStop);
 
 		frm.setVisible(true);
+	}
+
+	/**
+	 * @param args
+	 */
+	public static void main(String[] args) {
+		new Test();
 	}
 
 }

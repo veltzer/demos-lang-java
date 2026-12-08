@@ -40,12 +40,8 @@ public abstract class SignalFactory {
 	}
 
 	public static void main(String[] args) {
-		try {
-			Signaller signaller = createSignaller();
-			signaller.signal();
-			System.out.println("Done");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		Signaller signaller = createSignaller();
+		signaller.signal();
+		System.out.println("Done");
 	}
 }

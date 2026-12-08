@@ -8,6 +8,6 @@ import com.example.addressbook.view.views.model.Company;
 public class AddressBookCompanyFilter extends ViewerFilter {
 	@Override
 	public boolean select(Viewer viewer, Object parentElement, Object element) {
-		return (element instanceof Company);
+		return element instanceof Company;
 	}
 }

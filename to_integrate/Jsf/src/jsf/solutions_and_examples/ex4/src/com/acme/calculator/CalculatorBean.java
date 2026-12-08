@@ -51,7 +51,7 @@ public class CalculatorBean {
 	}
 
 	public boolean isScientificRendered() {
-		return (mode == MODE_SCI);
+		return mode == MODE_SCI;
 	}
 
 	private void calc(int newOp) {

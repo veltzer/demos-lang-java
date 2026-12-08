@@ -12,6 +12,8 @@ public class AddressBookTableLabelProvider implements ITableLabelProvider {
 	public static final int NAME_COLUMN = 0;
 	public static final int NUMBER_COLUMN = 1;
 
+	private static final String ERR_STRING1 = "bad column";
+
 	public Image getColumnImage(Object o, int column) {
 		if (column == NAME_COLUMN) {
 			if (o instanceof Person) {
@@ -25,8 +27,6 @@ public class AddressBookTableLabelProvider implements ITableLabelProvider {
 
 		return null;
 	}
-
-	private static final String ERR_STRING1 = "bad column";
 
 	public String getColumnText(Object o, int column) {
 		if (o instanceof Person) {

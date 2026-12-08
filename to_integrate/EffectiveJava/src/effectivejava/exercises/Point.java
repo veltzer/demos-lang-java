@@ -9,10 +9,10 @@ import java.util.Set;
 
 @SuppressWarnings("serial")
 public final class Point implements Serializable, Comparable<Point> {
+	private static final Point ZERO = new Point(0, 0);
+
 	private final int x;
 	private final int y;
-
-	private static final Point ZERO = new Point(0, 0);
 
 	private Point(int ix, int iy) {
 		x = ix;

@@ -22,7 +22,7 @@ public class XMLElement {
 		}
 
 		public boolean hasNext() {
-			return (currentElement != null);
+			return currentElement != null;
 		}
 
 		public XMLElement next() {
@@ -95,29 +95,25 @@ public class XMLElement {
 	 * @param args
 	 */
 	public static void main(String[] args) {
-		try {
-			XMLElement root = new XMLElement("Root");
-			XMLElement courseElement = new XMLElement("Course");
-			courseElement.addElement(
-					new XMLElement("name").setData("Design Patterns"));
-			courseElement
-					.addElement(new XMLElement("duration").setData("4 days"));
-			root.addElement(courseElement);
-			root.addElement(new XMLElement("dummy"));
+		XMLElement root = new XMLElement("Root");
+		XMLElement courseElement = new XMLElement("Course");
+		courseElement.addElement(
+				new XMLElement("name").setData("Design Patterns"));
+		courseElement
+				.addElement(new XMLElement("duration").setData("4 days"));
+		root.addElement(courseElement);
+		root.addElement(new XMLElement("dummy"));
 
-			courseElement = new XMLElement("Course");
-			courseElement.addElement(
-					new XMLElement("name").setData("Java Programming"));
-			courseElement
-					.addElement(new XMLElement("duration").setData("5 days"));
-			root.addElement(courseElement);
+		courseElement = new XMLElement("Course");
+		courseElement.addElement(
+				new XMLElement("name").setData("Java Programming"));
+		courseElement
+				.addElement(new XMLElement("duration").setData("5 days"));
+		root.addElement(courseElement);
 
-			for (Iterator<XMLElement> i = root.getChildren(); i.hasNext();) {
-				System.out.println(i.next());
-			}
-			System.out.println("Done");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
+		for (Iterator<XMLElement> i = root.getChildren(); i.hasNext();) {
+			System.out.println(i.next());
 		}
+		System.out.println("Done");
 	}
 }

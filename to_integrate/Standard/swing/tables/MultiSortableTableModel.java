@@ -33,21 +33,21 @@ public class MultiSortableTableModel extends ProxyTableModel {
 
 	private int translate(int row) {
 		if (sortedOffsets == null) {
-			return (row);
+			return row;
 		}
-		return (sortedOffsets[row]);
+		return sortedOffsets[row];
 	}
 
 	public Object getValueAt(int rowIndex, int columnIndex) {
-		return (getModel().getValueAt(translate(rowIndex), columnIndex));
+		return getModel().getValueAt(translate(rowIndex), columnIndex);
 	}
 
 	private Object getRealValueAt(int rowIndex, int columnIndex) {
-		return (getModel().getValueAt(rowIndex, columnIndex));
+		return getModel().getValueAt(rowIndex, columnIndex);
 	}
 
 	public boolean isCellEditable(int rowIndex, int columnIndex) {
-		return (getModel().isCellEditable(translate(rowIndex), columnIndex));
+		return getModel().isCellEditable(translate(rowIndex), columnIndex);
 	}
 
 	public void setValueAt(Object aValue, int rowIndex, int columnIndex) {
@@ -62,8 +62,8 @@ public class MultiSortableTableModel extends ProxyTableModel {
 					.isAssignableFrom(getColumnClass(icolumns[compIter]))) {
 				comparators.add(new Comparator<Object>() {
 					public int compare(Object o1, Object o2) {
-						return (((Number) o1).intValue()
-								- ((Number) o2).intValue());
+						return ((Number) o1).intValue()
+								- ((Number) o2).intValue();
 					}
 				});
 			} else {
@@ -96,15 +96,15 @@ public class MultiSortableTableModel extends ProxyTableModel {
 
 		private String getData(Object o) {
 			if (o != null) {
-				return (o.toString());
+				return o.toString();
 			} else {
-				return ("");
+				return "";
 			}
 		}
 
 		public int compare(Object o1, Object o2) {
 			int value = c.compare(getData(o1), getData(o2));
-			return (value);
+			return value;
 		}
 	}
 
@@ -122,7 +122,7 @@ public class MultiSortableTableModel extends ProxyTableModel {
 
 		private Object getRowData(Object row, int offset) {
 			row = getRealValueAt(((Number) row).intValue(), columns[offset]);
-			return (row);
+			return row;
 		}
 
 		public int compare(Object o1, Object o2) {
@@ -135,13 +135,13 @@ public class MultiSortableTableModel extends ProxyTableModel {
 						value *= -1;
 						return value;
 					}
-					return (value);
+					return value;
 				}
 			}
 			if (ascending[ascending.length - 1]) {
-				return (value);
+				return value;
 			}
-			return (value * -1);
+			return value * -1;
 		}
 	}
 }

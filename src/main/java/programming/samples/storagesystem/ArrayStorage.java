@@ -49,7 +49,7 @@ public class ArrayStorage implements StorageSystem {
 
 	@Override
 	public boolean itrIsOver() {
-		return (index >= array.length);
+		return index >= array.length;
 	}
 
 	@Override

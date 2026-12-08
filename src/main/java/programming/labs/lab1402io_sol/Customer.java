@@ -6,6 +6,8 @@ import java.util.List;
 
 @SuppressWarnings("serial")
 public class Customer implements Serializable {
+	private static final String ERR_STRING1 = "bad age";
+
 	private String name;
 	private String id;
 	private int age;
@@ -44,8 +46,6 @@ public class Customer implements Serializable {
 	public Account getAccount(int index) {
 		return accounts.get(index);
 	}
-
-	private static final String ERR_STRING1 = "bad age";
 
 	public void setAge(int iage) {
 		if (iage > 0 && iage < 120) {

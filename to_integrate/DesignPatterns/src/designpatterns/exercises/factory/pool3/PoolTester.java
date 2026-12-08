@@ -45,7 +45,7 @@ public class PoolTester implements Runnable {
 					+ DataRecordPool.getInstance().size() + ", numRequests="
 					+ DataRecordPool.getInstance().getNumRequests());
 			System.out.println("Done");
-		} catch (Exception e) {
+		} catch (InterruptedException e) {
 			throw new RuntimeException(e);
 		}
 	}

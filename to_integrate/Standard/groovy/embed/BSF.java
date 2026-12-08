@@ -17,6 +17,6 @@ public abstract class BSF {
 		} catch (BSFException e) {
 			throw new RuntimeException(e);
 		}
-		assert (3 == answer.size());
+		assert 3 == answer.size();
 	}
 }

@@ -25,52 +25,14 @@ import javax.swing.table.TableModel;
 
 @SuppressWarnings("serial")
 public class VTable extends JTable {
+	private static final Color FILL_COLOR = new Color(
+			Color.GRAY.getRGB() | 0x7F000000);
+
 	private boolean[] ascending = null;
 	private int[] columns = null;
 	private TableModel model;
 	private MultiSortableTableModel sortModel;
 	private HiddenColumnsProxy hiddenModel;
-
-	private boolean toggleAscending(int column) {
-		for (int iter = 0; iter < columns.length; iter++) {
-			if (columns[iter] == column) {
-				ascending[iter] = !ascending[iter];
-				return true;
-			}
-		}
-		return false;
-	}
-
-	private TableModel wrapModel(TableModel m) {
-		model = m;
-		sortModel = new MultiSortableTableModel(m);
-		int[] icolumns = new int[m.getColumnCount()];
-		for (int iter = 0; iter < icolumns.length; iter++) {
-			icolumns[iter] = iter;
-		}
-		hiddenModel = new HiddenColumnsProxy(sortModel, icolumns);
-		return (hiddenModel);
-	}
-
-	private void columnsPopup(MouseEvent ev) {
-		JPopupMenu menu = new JPopupMenu();
-		JCheckBoxMenuItem[] columnMenus = new JCheckBoxMenuItem[model
-				.getColumnCount()];
-		for (int iter = 0; iter < columnMenus.length; iter++) {
-			boolean selected = isTheColumnSelected(iter);
-			String columnName = model.getColumnName(iter);
-			if (selected) {
-				columnMenus[iter] = new JCheckBoxMenuItem(
-						new HideAction(columnName, iter));
-			} else {
-				columnMenus[iter] = new JCheckBoxMenuItem(
-						new ShowAction(columnName, iter));
-			}
-			columnMenus[iter].setSelected(selected);
-			menu.add(columnMenus[iter]);
-		}
-		menu.show((Component) ev.getSource(), ev.getX(), ev.getY());
-	}
 
 	public VTable(TableModel imodel) {
 		super(imodel);
@@ -113,6 +75,47 @@ public class VTable extends JTable {
 		getTableHeader().setDefaultRenderer(new HeaderRenderer());
 	}
 
+	private boolean toggleAscending(int column) {
+		for (int iter = 0; iter < columns.length; iter++) {
+			if (columns[iter] == column) {
+				ascending[iter] = !ascending[iter];
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private TableModel wrapModel(TableModel m) {
+		model = m;
+		sortModel = new MultiSortableTableModel(m);
+		int[] icolumns = new int[m.getColumnCount()];
+		for (int iter = 0; iter < icolumns.length; iter++) {
+			icolumns[iter] = iter;
+		}
+		hiddenModel = new HiddenColumnsProxy(sortModel, icolumns);
+		return hiddenModel;
+	}
+
+	private void columnsPopup(MouseEvent ev) {
+		JPopupMenu menu = new JPopupMenu();
+		JCheckBoxMenuItem[] columnMenus = new JCheckBoxMenuItem[model
+				.getColumnCount()];
+		for (int iter = 0; iter < columnMenus.length; iter++) {
+			boolean selected = isTheColumnSelected(iter);
+			String columnName = model.getColumnName(iter);
+			if (selected) {
+				columnMenus[iter] = new JCheckBoxMenuItem(
+						new HideAction(columnName, iter));
+			} else {
+				columnMenus[iter] = new JCheckBoxMenuItem(
+						new ShowAction(columnName, iter));
+			}
+			columnMenus[iter].setSelected(selected);
+			menu.add(columnMenus[iter]);
+		}
+		menu.show((Component) ev.getSource(), ev.getX(), ev.getY());
+	}
+
 	private boolean isTheColumnSelected(int column) {
 		int[] icolumns = hiddenModel.getColumns();
 		for (int iter = 0; iter < icolumns.length; iter++) {
@@ -121,17 +124,6 @@ public class VTable extends JTable {
 			}
 		}
 		return false;
-	}
-
-	private int getPos(int column) {
-		if (columns != null) {
-			for (int iter = 0; iter < columns.length; iter++) {
-				if (column == columns[iter]) {
-					return iter;
-				}
-			}
-		}
-		return -1;
 	}
 
 	class HeaderRenderer extends DefaultTableCellRenderer {
@@ -158,12 +150,20 @@ public class VTable extends JTable {
 				l.setIcon(null);
 			}
 			setBorder(UIManager.getBorder("TableHeader.cellBorder"));
-			return (l);
+			return l;
 		}
 	}
 
-	private static final Color FILL_COLOR = new Color(
-			Color.GRAY.getRGB() | 0x7F000000);
+	private int getPos(int column) {
+		if (columns != null) {
+			for (int iter = 0; iter < columns.length; iter++) {
+				if (column == columns[iter]) {
+					return iter;
+				}
+			}
+		}
+		return -1;
+	}
 
 	class ArrowIcon implements Icon {
 		private int size;

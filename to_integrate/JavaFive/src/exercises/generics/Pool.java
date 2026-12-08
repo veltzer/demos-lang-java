@@ -2,6 +2,7 @@ package exercises.generics;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.lang.reflect.InvocationTargetException;
 
 public class Pool<T> {
 	private List<T> arr;
@@ -20,7 +21,7 @@ public class Pool<T> {
 			for (int i = 0; i < capacity; i++) {
 				arr.add(type.getDeclaredConstructor().newInstance());
 			}
-		} catch (Exception e) {
+		} catch (NoSuchMethodException | InstantiationException | IllegalAccessException | InvocationTargetException e) {
 			throw new RuntimeException(e);
 		}
 	}

@@ -13,6 +13,12 @@ public class ReaderWriterLock {
 		private boolean reader;
 		private ReaderWriterLock lock;
 
+		public ReadWriteThread(boolean ireader, ReaderWriterLock ilock) {
+			super();
+			reader = ireader;
+			lock = ilock;
+		}
+
 		public void run() {
 			if (reader) {
 				lock.read();
@@ -32,13 +38,12 @@ public class ReaderWriterLock {
 				lock.writeLeave();
 			}
 		}
-
-		public ReadWriteThread(boolean ireader, ReaderWriterLock ilock) {
-			super();
-			reader = ireader;
-			lock = ilock;
-		}
 	}
+
+	private int readers = 0;
+	private int writers = 0;
+	private int readersWaiting = 0;
+	private int writersWaiting = 0;
 
 	/**
 	 * @param args
@@ -51,11 +56,6 @@ public class ReaderWriterLock {
 		}
 
 	}
-
-	private int readers = 0;
-	private int writers = 0;
-	private int readersWaiting = 0;
-	private int writersWaiting = 0;
 
 	public synchronized void read() {
 		readersWaiting++;

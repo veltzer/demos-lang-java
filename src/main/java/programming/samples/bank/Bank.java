@@ -2,21 +2,21 @@ package programming.samples.bank;
 
 public final class Bank {
 	private static Bank bank = null;
+	private static final int SIZE = 100;
+
+	private Customer[] customers;
+	private int index;
+
+	private Bank() {
+		customers = new Customer[SIZE];
+		index = 0;
+	}
 
 	public static Bank getBank() {
 		if (bank == null) {
 			bank = new Bank();
 		}
 		return bank;
-	}
-
-	private Customer[] customers;
-	private int index;
-	private static final int SIZE = 100;
-
-	private Bank() {
-		customers = new Customer[SIZE];
-		index = 0;
 	}
 
 	public void addCustomer(Customer c) {

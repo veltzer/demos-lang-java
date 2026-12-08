@@ -33,7 +33,7 @@ public class IconPositionDemo extends JPanel {
 				IconManager.getIcon("/duke.gif"));
 		b.setHorizontalAlignment(hAlign);
 		b.setVerticalAlignment(vAlign);
-		return (b);
+		return b;
 	}
 
 	private AbstractButton createTextButton(int hAlign, int vAlign) {
@@ -41,7 +41,7 @@ public class IconPositionDemo extends JPanel {
 				IconManager.getIcon("/duke.gif"));
 		b.setHorizontalTextPosition(hAlign);
 		b.setVerticalTextPosition(vAlign);
-		return (b);
+		return b;
 	}
 
 	public static void main(String[] args) {

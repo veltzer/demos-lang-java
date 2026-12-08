@@ -15,9 +15,9 @@ public class FinanceColorModel extends DefaultTableColorModel {
 
 	public Color getBackground(int row, int column) {
 		if (row % 2 == 1) {
-			return (LIGHT_YELLOW);
+			return LIGHT_YELLOW;
 		} else {
-			return (super.getBackground(row, column));
+			return super.getBackground(row, column);
 		}
 	}
 
@@ -31,7 +31,7 @@ public class FinanceColorModel extends DefaultTableColorModel {
 				}
 			}
 		}
-		return (super.getForeground(row, column));
+		return super.getForeground(row, column);
 	}
 
 	public Color getSelectedForeground(int row, int column) {
@@ -41,6 +41,6 @@ public class FinanceColorModel extends DefaultTableColorModel {
 				return Color.RED;
 			}
 		}
-		return (super.getSelectedForeground(row, column));
+		return super.getSelectedForeground(row, column);
 	}
 }

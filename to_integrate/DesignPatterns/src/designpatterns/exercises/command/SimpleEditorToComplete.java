@@ -56,12 +56,8 @@ public class SimpleEditorToComplete {
 	}
 
 	public static void main(String[] args) {
-		try {
-			SimpleEditorToComplete editor = new SimpleEditorToComplete();
-			editor.demo();
-			System.out.println("Done");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		SimpleEditorToComplete editor = new SimpleEditorToComplete();
+		editor.demo();
+		System.out.println("Done");
 	}
 }

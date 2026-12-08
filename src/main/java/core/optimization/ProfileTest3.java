@@ -5,11 +5,11 @@ import java.util.Collections;
 import java.util.List;
 
 final class ProfileTest3 {
-	private List<Integer> numbers;
-
 	private static final int TEST_COUNT = 50000;
 
 	private static final int MAX_VALUE = 100;
+
+	private List<Integer> numbers;
 
 	private double[] cachedLogValues;
 
@@ -63,12 +63,8 @@ final class ProfileTest3 {
 	 */
 	public static void main(String[] args) {
 		System.out.println("starting...");
-		try {
-			ProfileTest3 test = new ProfileTest3();
-			test.test();
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		ProfileTest3 test = new ProfileTest3();
+		test.test();
 		System.out.println("done");
 	}
 

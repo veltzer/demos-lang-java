@@ -6,6 +6,7 @@ import java.util.Iterator;
 import java.util.ServiceLoader;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
+import java.lang.reflect.InvocationTargetException;
 
 /**
  * Implementing Service Locator pattern using HTC
@@ -66,7 +67,7 @@ public abstract class AutoRegistry {
 			Class<?> implementingClass = to.value();
 			try {
 				return intf.cast(implementingClass.getDeclaredConstructor().newInstance());
-			} catch (Exception e) {
+			} catch (NoSuchMethodException | InstantiationException | IllegalAccessException | InvocationTargetException e) {
 				throw new RuntimeException(e);
 			}
 		}

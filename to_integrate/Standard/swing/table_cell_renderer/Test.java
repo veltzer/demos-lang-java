@@ -7,13 +7,6 @@ import javax.swing.JTable;
 
 public final class Test {
 
-	/**
-	 * @param args
-	 */
-	public static void main(String[] args) {
-		new Test();
-	}
-
 	private Test() {
 		JTable tab = new JTable(new DisksTableModel());
 		tab.getColumnModel().getColumn(2).setCellRenderer(new MyCellRenderer());
@@ -23,6 +16,13 @@ public final class Test {
 		frm.setSize(400, 400);
 		frm.setVisible(true);
 		frm.pack();
+	}
+
+	/**
+	 * @param args
+	 */
+	public static void main(String[] args) {
+		new Test();
 	}
 
 }

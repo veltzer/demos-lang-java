@@ -14,6 +14,7 @@ import javax.sql.DataSource;
 import ejbwl.exercises.solutions.source.daos.BookstoreDAO;
 import ejbwl.exercises.solutions.source.daos.BookstoreDaoFactory;
 import ejbwl.exercises.solutions.source.dtos.BookDTO;
+import javax.naming.NamingException;
 
 @SuppressWarnings("serial")
 public class BookBean implements EntityBean {
@@ -30,7 +31,7 @@ public class BookBean implements EntityBean {
 			DataSource dataSource = (DataSource) nctx
 					.lookup("java:comp/env/jdbc/MyDS");
 			dao = BookstoreDaoFactory.getDAO(dataSource);
-		} catch (Exception e) {
+		} catch (NamingException e) {
 			throw new RuntimeException(e);
 		}
 	}

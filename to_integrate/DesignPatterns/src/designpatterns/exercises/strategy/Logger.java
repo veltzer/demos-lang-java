@@ -20,15 +20,11 @@ public class Logger {
 	}
 
 	public static void main(String[] args) {
-		try {
-			Logger logger = new Logger(new ConsoleLogger());
-			logger.logMessage("alert", "memory is low");
-			logger.logMessage("info", "logger is active");
-			logger.setLoggerStrategy(new StdErrLogger());
-			logger.logMessage("info", "logger is active");
-			System.out.println("Done");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		Logger logger = new Logger(new ConsoleLogger());
+		logger.logMessage("alert", "memory is low");
+		logger.logMessage("info", "logger is active");
+		logger.setLoggerStrategy(new StdErrLogger());
+		logger.logMessage("info", "logger is active");
+		System.out.println("Done");
 	}
 }

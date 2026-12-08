@@ -14,6 +14,10 @@ import javax.swing.WindowConstants;
 
 @SuppressWarnings("serial")
 public class DateForm extends JFrame {
+	// Variables declaration - do not modify//GEN-BEGIN:variables
+	private JLabel jLabel1;
+	private JTextField jTextField1;
+
 	/** Creates new form dateForm */
 	public DateForm() {
 		initComponents();
@@ -117,10 +121,6 @@ public class DateForm extends JFrame {
 			}
 		});
 	}
-
-	// Variables declaration - do not modify//GEN-BEGIN:variables
-	private JLabel jLabel1;
-	private JTextField jTextField1;
 	// End of variables declaration//GEN-END:variables
 
 }

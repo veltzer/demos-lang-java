@@ -15,7 +15,7 @@ public class LabelComponent extends UIOutput {
 		Object[] values = new Object[2];
 		values[0] = super.saveState(context);
 		values[1] = label;
-		return ((Object) (values));
+		return (Object) values;
 	}
 
 	@Override

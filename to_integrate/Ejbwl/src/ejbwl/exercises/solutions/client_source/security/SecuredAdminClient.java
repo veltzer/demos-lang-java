@@ -14,6 +14,10 @@ import javax.security.auth.login.LoginException;
 import ejbwl.exercises.solutions.source.bookstore.BookstoreAdmin;
 import ejbwl.exercises.solutions.source.bookstore.BookstoreAdminHome;
 import ejbwl.exercises.solutions.source.dtos.CustomerDTO;
+import java.rmi.RemoteException;
+import javax.ejb.CreateException;
+import javax.ejb.RemoveException;
+import javax.naming.NamingException;
 
 public abstract class SecuredAdminClient {
 
@@ -67,13 +71,14 @@ public abstract class SecuredAdminClient {
 		public Object run() {
 			try {
 				callBookstoreAdmin();
-			} catch (Exception e) {
+			} catch (NamingException | RemoteException | CreateException | RemoveException e) {
 				throw new RuntimeException(e);
 			}
 			return null;
 		}
 
-		public void callBookstoreAdmin() throws Exception {
+		public void callBookstoreAdmin()
+				throws NamingException, RemoteException, CreateException, RemoveException {
 			// Lookup:
 			InitialContext ictx = new InitialContext();
 			Object obj = ictx.lookup("ejb/admin/BookstoreAdminHome");

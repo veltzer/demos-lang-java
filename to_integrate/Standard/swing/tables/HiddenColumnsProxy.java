@@ -30,23 +30,23 @@ public class HiddenColumnsProxy extends ProxyTableModel {
 	}
 
 	public Class<?> getColumnClass(int columnIndex) {
-		return (super.getColumnClass(realColumns[columnIndex]));
+		return super.getColumnClass(realColumns[columnIndex]);
 	}
 
 	public int getColumnCount() {
-		return (realColumns.length);
+		return realColumns.length;
 	}
 
 	public String getColumnName(int columnIndex) {
-		return (super.getColumnName(realColumns[columnIndex]));
+		return super.getColumnName(realColumns[columnIndex]);
 	}
 
 	public Object getValueAt(int rowIndex, int columnIndex) {
-		return (super.getValueAt(rowIndex, realColumns[columnIndex]));
+		return super.getValueAt(rowIndex, realColumns[columnIndex]);
 	}
 
 	public boolean isCellEditable(int rowIndex, int columnIndex) {
-		return (super.isCellEditable(rowIndex, realColumns[columnIndex]));
+		return super.isCellEditable(rowIndex, realColumns[columnIndex]);
 	}
 
 	public void setValueAt(Object aValue, int rowIndex, int columnIndex) {

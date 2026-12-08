@@ -11,19 +11,19 @@ public class DisksTableModel extends AbstractTableModel {
 			String.class, Long.class, Long.class
 	};
 
+	private static final String ERR_STRING1 = "bad column name";
+
 	public int getColumnCount() {
-		return (COLUMN_NAMES.length);
+		return COLUMN_NAMES.length;
 	}
 
 	public String getColumnName(int offset) {
-		return (COLUMN_NAMES[offset]);
+		return COLUMN_NAMES[offset];
 	}
 
 	public int getRowCount() {
 		return Disk.getDisks().size();
 	}
-
-	private static final String ERR_STRING1 = "bad column name";
 
 	public Object getValueAt(int row, int column) {
 		// name
@@ -42,7 +42,7 @@ public class DisksTableModel extends AbstractTableModel {
 	}
 
 	public Class<?> getColumnClass(int columnIndex) {
-		return (COLUMN_CLASS[columnIndex]);
+		return COLUMN_CLASS[columnIndex];
 	}
 
 	public boolean isCellEditable(int row, int column) {

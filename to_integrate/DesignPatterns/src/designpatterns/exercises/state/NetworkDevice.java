@@ -42,18 +42,14 @@ public class NetworkDevice implements INetworkDevice {
 	}
 
 	public static void main(String[] args) {
-		try {
-			NetworkDevice device = new NetworkDevice();
-			device.enable();
-			device.transmit();
-			device.suspend();
-			device.receive();
-			device.resume();
-			device.disable();
-			System.out.println("Done");
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		NetworkDevice device = new NetworkDevice();
+		device.enable();
+		device.transmit();
+		device.suspend();
+		device.receive();
+		device.resume();
+		device.disable();
+		System.out.println("Done");
 	}
 
 	public AbstractDeviceState getDisableState() {

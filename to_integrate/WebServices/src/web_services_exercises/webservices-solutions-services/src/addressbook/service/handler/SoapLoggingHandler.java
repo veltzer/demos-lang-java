@@ -1,5 +1,8 @@
 package addressbook.service.handler;
 
+import java.io.IOException;
+import javax.xml.soap.SOAPException;
+
 public class SoapLoggingHandler implements SOAPHandler<SOAPMessageContext> {
 
 	public Set<QName> getHeaders() {
@@ -28,7 +31,7 @@ public class SoapLoggingHandler implements SOAPHandler<SOAPMessageContext> {
 		try {
 			message.writeTo(System.out);
 			System.out.println("");
-		} catch (Exception e) {
+		} catch (SOAPException | IOException e) {
 			System.out.println("Exception in handler: " + e);
 		}
 		return true;

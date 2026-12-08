@@ -12,6 +12,7 @@ import javax.ejb.SessionBean;
 import ejb.exercises.solutions.source.daos.BookstoreDAO;
 import ejb.exercises.solutions.source.daos.BookstoreDaoFactory;
 import ejb.exercises.solutions.source.dtos.BookDTO;
+import javax.naming.NamingException;
 
 /**
  * Bean implementation class for Enterprise Bean: ShoppingCart
@@ -41,7 +42,7 @@ public class ShoppingCartBean implements SessionBean {
 			DataSource dataSrouce = (DataSource) PortableRemoteObject
 					.narrow(obj, DataSource.class);
 			dao = BookstoreDaoFactory.getDAO(dataSrouce);
-		} catch (Exception e) {
+		} catch (NamingException e) {
 			throw new RuntimeException(e);
 		}
 	}
