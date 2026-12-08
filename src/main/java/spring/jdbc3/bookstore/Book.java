@@ -2,12 +2,19 @@ package spring.jdbc3.bookstore;
 
 import java.io.Serializable;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 import org.hibernate.annotations.DynamicUpdate;
 
 @SuppressWarnings("serial")
+@Entity
+@Table(name = "BOOKS")
 @DynamicUpdate
 public class Book implements Serializable {
 
+	@Id
 	private String title;
 	private String author;
 	private double price;

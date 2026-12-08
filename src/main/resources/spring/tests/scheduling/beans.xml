@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- spring.tests.scheduling.Scheduling: jobs Quartz runs on a timer -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+	<!-- a Quartz job class, run every 5 seconds -->
+	<bean id="myJob" class="org.springframework.scheduling.quartz.JobDetailFactoryBean">
+		<property name="jobClass" value="spring.tests.scheduling.MyJob" />
+		<property name="durability" value="true" />
+	</bean>
+	<bean id="myJobTrigger" class="org.springframework.scheduling.quartz.SimpleTriggerFactoryBean">
+		<property name="jobDetail" ref="myJob" />
+		<property name="repeatInterval" value="5000" />
+	</bean>
+
+	<!-- any method of any bean as a Quartz job, every 7 seconds -->
+	<bean id="justSomeClass" class="spring.tests.scheduling.JustSomeClass">
+		<property name="name" value="JustSomeClass" />
+	</bean>
+	<bean id="methodJob" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		<property name="targetObject" ref="justSomeClass" />
+		<property name="targetMethod" value="doIt" />
+	</bean>
+	<bean id="methodJobTrigger" class="org.springframework.scheduling.quartz.SimpleTriggerFactoryBean">
+		<property name="jobDetail" ref="methodJob" />
+		<property name="repeatInterval" value="7000" />
+	</bean>
+
+	<bean class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+		<property name="triggers">
+			<list>
+				<ref bean="myJobTrigger" />
+				<ref bean="methodJobTrigger" />
+			</list>
+		</property>
+	</bean>
+</beans>

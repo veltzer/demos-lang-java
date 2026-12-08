@@ -8,7 +8,7 @@ public abstract class MultiXmlMain {
 
 	public static void main(String[] args) {
 		BeanFactory bf = new ClassPathXmlApplicationContext(new String[] {
-				"beans3.xml", "beans2.xml"
+				"spring/tests/beans3.xml", "spring/tests/beans2.xml"
 		});
 		System.out.println(bf.getBean("x2"));
 		((AbstractApplicationContext) bf).close();

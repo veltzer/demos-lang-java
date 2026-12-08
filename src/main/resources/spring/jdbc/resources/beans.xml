@@ -1,14 +1,15 @@
 <beans xmlns="http://www.springframework.org/schema/beans"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"
 	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:util="http://www.springframework.org/schema/util"
-	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.0.xsd
-				http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.0.xsd
-				http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.0.xsd
-				http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.0.xsd">
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+				http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
+				http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+				http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
 	<bean id="mainDataSource"
 		class="org.springframework.jdbc.datasource.DriverManagerDataSource">
-		<property name="driverClassName" value="com.mysql.jdbc.Driver" />
-		<property name="url" value="jdbc:mysql://localhost/test" />
+		<property name="driverClassName" value="org.h2.Driver" />
+		<!-- an in-memory H2 database, its tables made by schema.sql: no server needed -->
+		<property name="url" value="jdbc:h2:mem:jdbc;DB_CLOSE_DELAY=-1;INIT=RUNSCRIPT FROM 'classpath:spring/jdbc/resources/schema.sql'" />
 		<!-- property name="username" value="david" /> <property name="password"
 			value="100shekel" / -->
 	</bean>
@@ -16,12 +17,12 @@
 		<ref bean="mainDataSource" /> </constructor-arg> </bean -->
 	<bean id="BookstoreAdminTest" class="spring.jdbc.bookstore.BookstoreAdminJDBCImpl">
 		<property name="dataSource">
-			<ref local="mainDataSource" />
+			<ref bean="mainDataSource" />
 		</property>
 	</bean>
 	<bean id="BookstoreAdminTest2" class="spring.jdbc.bookstore.BookStoreDAOHibernateImpl">
 		<property name="sessionFactory">
-			<ref local="mySessionFactory" />
+			<ref bean="mySessionFactory" />
 		</property>
 	</bean>
 	<bean id="mySessionFactory"
@@ -29,15 +30,16 @@
 		<property name="dataSource" ref="mainDataSource" />
 		<property name="mappingResources">
 			<list>
-				<value>mapping.xml</value>
+				<value>spring/jdbc/resources/mapping.xml</value>
 			</list>
 		</property>
-		<property name="hibernateProperties">
-			<props>
-				<prop key="hibernate.dialect">
-					org.hibernate.dialect.MySQLDialect
-				</prop>
-			</props>
-		</property>
+		<!-- Hibernate finds the dialect from the connection -->
 	</bean>
+	<!-- the Hibernate DAO's @Transactional methods each run in a transaction,
+	     whose session getCurrentSession() returns -->
+	<bean id="transactionManager"
+		class="org.springframework.orm.jpa.hibernate.HibernateTransactionManager">
+		<property name="sessionFactory" ref="mySessionFactory" />
+	</bean>
+	<tx:annotation-driven />
 </beans>

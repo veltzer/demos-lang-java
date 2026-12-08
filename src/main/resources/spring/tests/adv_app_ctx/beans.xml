@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- what an application context adds to a bean factory (spring.tests.adv_app_ctx.AdvancedAppContext) -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+	<!-- events: the context passes what the generator publishes to every listener -->
+	<bean id="eventGenerator" class="spring.tests.adv_app_ctx.EventGenerator" />
+	<bean class="spring.tests.adv_app_ctx.EventListener" />
+
+	<!-- i18n: MessageSourceAware beans get the bean named messageSource -->
+	<bean id="messageSource" class="org.springframework.context.support.ResourceBundleMessageSource">
+		<property name="basename" value="spring/tests/adv_app_ctx/messages" />
+	</bean>
+	<bean id="i18nUsingService" class="spring.tests.adv_app_ctx.I18nUsingServiceImpl" />
+
+	<!-- resources: ResourceLoaderAware beans get the context as their loader -->
+	<bean id="resourceUsingService" class="spring.tests.adv_app_ctx.ResourceUsingService" />
+</beans>

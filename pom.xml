@@ -150,6 +150,12 @@ from 2007, microemu's MIDP 2.0 API and BSF 2.4.
 			<artifactId>hibernate-core</artifactId>
 			<version>7.4.18.Final</version>
 		</dependency>
+		<!-- the database of the spring jdbc demos: in memory, made by each run -->
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<version>2.5.252</version>
+		</dependency>
 		<dependency>
 			<groupId>org.quartz-scheduler</groupId>
 			<artifactId>quartz</artifactId>
@@ -237,6 +243,13 @@ from 2007, microemu's MIDP 2.0 API and BSF 2.4.
 		<dependency>
 			<groupId>org.apache.logging.log4j</groupId>
 			<artifactId>log4j-1.2-api</artifactId>
+			<version>2.26.1</version>
+		</dependency>
+		<!-- log4j's backend: without it commons-logging (Spring's logging) finds
+		     the log4j API above and fails at the first log call -->
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-core</artifactId>
 			<version>2.26.1</version>
 		</dependency>
 		<dependency>

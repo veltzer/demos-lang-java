@@ -1,0 +1,13 @@
+-- The tables the jdbc3 demo works on. The in-memory database runs this when
+-- the first connection opens it (INIT=RUNSCRIPT in beans.xml).
+CREATE TABLE IF NOT EXISTS BOOKS (
+	TITLE VARCHAR(255) PRIMARY KEY,
+	AUTHOR VARCHAR(255),
+	PRICE DOUBLE PRECISION
+);
+CREATE TABLE IF NOT EXISTS CUSTOMERS (
+	ID VARCHAR(255) PRIMARY KEY,
+	NAME VARCHAR(255),
+	EMAIL VARCHAR(255),
+	ADDRESS VARCHAR(255)
+);

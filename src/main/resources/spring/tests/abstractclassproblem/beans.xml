@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- spring.tests.abstractclassproblem.Main: what Spring can and cannot implement in an abstract class -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+	<bean id="theAnswer" class="java.lang.String">
+		<constructor-arg value="looked up by a lookup method" />
+	</bean>
+
+	<!-- Spring subclasses the abstract class to implement lookupMethod();
+	     neverImplemented() it cannot implement, so calling it fails -->
+	<bean id="absTest" class="spring.tests.abstractclassproblem.MyAbstractClass">
+		<lookup-method name="lookupMethod" bean="theAnswer" />
+	</bean>
+</beans>

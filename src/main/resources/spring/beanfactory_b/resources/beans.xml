@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN"
-		"http://www.springframework.org/dtd/spring-beans.dtd">
-<beans>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
 	<bean id="sorter" class="spring.beanfactory_b.sorter.impl.SorterImpl"
 		init-method="init">
 		<property name="list">
@@ -17,12 +17,12 @@
 	</bean>
 
 
-	<bean id="byNameComparator" class="meta.sorter.comparators.ItemComparatorByName" />
-	<bean id="byPriceComparator" class="meta.sorter.comparators.ItemComparatorByPrice" />
+	<bean id="byNameComparator" class="spring.beanfactory_b.sorter.comparators.ItemComparatorByName" />
+	<bean id="byPriceComparator" class="spring.beanfactory_b.sorter.comparators.ItemComparatorByPrice" />
 
 
 	<!-- bean id="addItem" abstract="true" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
-		<property name="targetObject"> <ref local="sorter" /> </property> <property
+		<property name="targetObject"> <ref bean="sorter" /> </property> <property
 		name="targetMethod"> <value>addItem</value> </property> </bean> <bean id="addItem1"
 		parent="addItem"> <property name="arguments"> <bean class="spring.beanfactory_b.sorter.Item">
 		<constructor-arg> <value>Spring Course</value> </constructor-arg> <constructor-arg>
@@ -31,9 +31,9 @@
 		<constructor-arg> <value>Extreme Java Course</value> </constructor-arg> <constructor-arg>
 		<value>3000</value> </constructor-arg> </bean> </property> </bean -->
 
-	<bean id="itemFactory" class="meta.sorter.impl.ItemFactoryImpl" />
-	<bean id="benchmark" class="benchmark.BenchmarkInterceptor" />
-	<bean id="oneWay" class="benchmark.OneWayInterceptor" />
+	<bean id="itemFactory" class="spring.beanfactory_b.sorter.impl.ItemFactoryImpl" />
+	<bean id="benchmark" class="spring.beanfactory.benchmark.BenchmarkInterceptor" />
+	<bean id="oneWay" class="spring.beanfactory.benchmark.OneWayInterceptor" />
 	<bean id="authoproxier"
 		class="org.springframework.aop.framework.autoproxy.BeanNameAutoProxyCreator">
 		<property name="beanNames">
@@ -54,11 +54,11 @@
 	<bean name="oneWaySort"
 		class="org.springframework.aop.support.DefaultPointcutAdvisor">
 		<property name="pointcut">
-			<ref local="sortPointcut" />
+			<ref bean="sortPointcut" />
 		</property>
 
 		<property name="advice">
-			<ref local="oneWay" />
+			<ref bean="oneWay" />
 		</property>
 	</bean>
 	<bean id="sorted" class="spring.beanfactory_b.aop.SortedMixin" />

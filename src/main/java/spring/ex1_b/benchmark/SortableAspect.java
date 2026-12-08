@@ -12,7 +12,7 @@ public class SortableAspect {
 	@DeclareParents(value = "spring.ex1_b.sorter.impl.SorterImpl+", defaultImpl = SortedImpl.class)
 	private static Sorted mixin;
 
-	@AfterReturning("execution(* meta.*.*.sort(..)) &&" + "this(sorted)")
+	@AfterReturning("execution(* spring.ex1_b.*.*.sort(..)) &&" + "this(sorted)")
 	public void setSorted(Sorted sorted) {
 		sorted.setSorted();
 	}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- spring.tests.configurable.Main: @Configurable objects configured although created with new -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
+	<!-- objects made with new, not by Spring, are configured from a bean
+	     definition named after their class. The AspectJ weaver, run as a java
+	     agent, weaves spring-aspects' configurer into them as they load:
+	     java -javaagent:aspectjweaver.jar
+	     -Dorg.aspectj.weaver.loadtime.configuration=spring/tests/configurable/aop.xml ... -->
+	<context:spring-configured />
+
+	<bean class="spring.tests.configurable.MyDomainObject" scope="prototype">
+		<property name="msg" value="configured by spring" />
+		<property name="code" value="42" />
+	</bean>
+</beans>

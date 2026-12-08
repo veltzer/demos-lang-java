@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+The load time weaving of spring.tests.configurable: spring-aspects' aspect
+that configures @Configurable objects, woven into this package only. Given
+to the weaver with
+-Dorg.aspectj.weaver.loadtime.configuration=spring/tests/configurable/aop.xml
+-->
+<aspectj>
+	<aspects>
+		<aspect name="org.springframework.beans.factory.aspectj.AnnotationBeanConfigurerAspect" />
+	</aspects>
+	<!-- the include below limits weaving to this package; the option only
+	     silences the notice that javax.* is skipped, which it would be anyway -->
+	<weaver options="-Xset:weaveJavaxPackages=true">
+		<include within="spring.tests.configurable..*" />
+	</weaver>
+</aspectj>

@@ -5,11 +5,14 @@ import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 
+import org.springframework.transaction.annotation.Transactional;
+
 /**
  * The bookstore kept in Hibernate. Spring injects the session factory (the
  * sessionFactory property of the bean) and every call works in the session
  * of the current transaction.
  */
+@Transactional
 public class BookStoreDAOHibernateImpl implements BookStoreAdminDAO {
 
 	private SessionFactory sessionFactory;

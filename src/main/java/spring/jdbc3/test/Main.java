@@ -1,6 +1,6 @@
 package spring.jdbc3.test;
 
-import java.io.PrintStream;
+import org.springframework.context.ConfigurableApplicationContext;
 
 import spring.jdbc3.bookstore.Book;
 import spring.jdbc3.bookstore.BookStoreAdminDAO;
@@ -31,7 +31,7 @@ public abstract class Main {
 		for (Book b : bsa.showBooksBellow(50)) {
 			System.out.println(b);
 		}
-		((PrintStream) c).close();
+		((ConfigurableApplicationContext) c).close();
 	}
 
 }

@@ -7,7 +7,7 @@ import org.springframework.context.support.ClassPathXmlApplicationContext;
 public abstract class Main {
 
 	public static void main(String[] args) {
-		BeanFactory bf = new ClassPathXmlApplicationContext("beans.xml");
+		BeanFactory bf = new ClassPathXmlApplicationContext("spring/tests/beans.xml");
 		MyBean b = (MyBean) bf.getBean("myBean");
 		System.out.println(b.getD());
 		System.out.println(b.getX());

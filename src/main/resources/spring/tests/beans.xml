@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MyBean and the factory beans and post processor around it (spring.tests.Main, aop/beans.xml) -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+	<!-- a FactoryBean: the bean "now" is the Date it makes, not the factory -->
+	<bean id="now" class="spring.tests.TestFactoryBean" />
+
+	<bean id="myBean" class="spring.tests.MyBean">
+		<property name="name" value="my bean" />
+		<property name="x" value="5" />
+		<property name="d" ref="now" />
+		<!-- a String converted to the Class it names -->
+		<property name="c" value="java.util.ArrayList" />
+		<property name="stuff">
+			<list>
+				<value>a string</value>
+				<bean class="spring.tests.RandomNumberFactoryBean" />
+				<ref bean="now" />
+			</list>
+		</property>
+	</bean>
+
+	<!-- every LogAware bean gets a logger, made by a FactoryBean -->
+	<bean class="spring.tests.LogInjectingBeanPostProcessor">
+		<property name="log">
+			<bean class="spring.tests.Log4jFactoryBean">
+				<property name="logName" value="spring.tests" />
+			</bean>
+		</property>
+	</bean>
+</beans>

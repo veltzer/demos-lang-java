@@ -11,7 +11,7 @@ import spring.tests.MyBean;
 public abstract class AspectMain {
 
 	public static void main(String[] args) {
-		BeanFactory bf = new ClassPathXmlApplicationContext("beans.xml");
+		BeanFactory bf = new ClassPathXmlApplicationContext("spring/tests/aop/beans.xml");
 		Object bean = bf.getBean("myBean");
 		MyBean b = (MyBean) bean;
 		b.getD();

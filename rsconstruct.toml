@@ -56,6 +56,17 @@ output_files = ["out/jsf_runtime/report.txt"]
 # maven downloads Tomcat, Mojarra and Weld into ~/.m2
 sandbox_network = true
 
+# Run the Spring demos: scripts/spring_runtime_test.py runs every standalone
+# Spring demo (a main under src/main/java/spring) against the libraries of
+# pom.xml and checks what it prints and how it ends.
+[processor.explicit.generic.spring_runtime]
+command = "scripts/spring_runtime_test.py"
+inputs = ["pom.xml", "scripts/spring_runtime_test.py"]
+input_globs = ["src/main/java/spring/**", "src/main/resources/spring/**"]
+output_files = ["out/spring_runtime/report.txt"]
+# maven downloads the libraries into ~/.m2
+sandbox_network = true
+
 # maven resolves the libraries pom.xml declares
 [dependencies]
 system = ["maven"]

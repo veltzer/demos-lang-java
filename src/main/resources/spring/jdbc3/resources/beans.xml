@@ -1,28 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN"
-		"http://www.springframework.org/dtd/spring-beans.dtd">
-<beans>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+				http://www.springframework.org/schema/tx https://www.springframework.org/schema/tx/spring-tx.xsd">
 	<bean id="BookstoreAdmin" class="spring.jdbc3.bookstore.BookStoreDAO">
 		<property name="sessionFactory">
-			<ref local="mySessionFactory" />
+			<ref bean="mySessionFactory" />
 		</property>
 	</bean>
 	<bean id="mySessionFactory"
 		class="org.springframework.orm.jpa.hibernate.LocalSessionFactoryBean">
 		<property name="dataSource" ref="mainDataSource" />
-
-		<property name="hibernateProperties">
-			<props>
-				<prop key="hibernate.dialect">
-					net.sf.hibernate.dialect.MySQLDialect
-				</prop>
-			</props>
+		<property name="annotatedClasses">
+			<list>
+				<value>spring.jdbc3.bookstore.Book</value>
+			</list>
 		</property>
+		<!-- Hibernate finds the dialect from the connection -->
 	</bean>
 	<bean id="mainDataSource"
 		class="org.springframework.jdbc.datasource.DriverManagerDataSource">
-		<property name="driverClassName" value="com.mysql.jdbc.Driver" />
-		<property name="url" value="jdbc:mysql://localhost/test" />
+		<property name="driverClassName" value="org.h2.Driver" />
+		<!-- an in-memory H2 database, its tables made by schema.sql: no server needed -->
+		<property name="url" value="jdbc:h2:mem:jdbc3;DB_CLOSE_DELAY=-1;INIT=RUNSCRIPT FROM 'classpath:spring/jdbc3/resources/schema.sql'" />
 		<!-- property name="username" value="david" /> <property name="password"
 			value="100shekel" / -->
 	</bean>
@@ -32,4 +33,11 @@
 		</constructor-arg>
 	</bean>
 
+	<!-- the Hibernate DAO's @Transactional methods each run in a transaction,
+	     whose session getCurrentSession() returns -->
+	<bean id="transactionManager"
+		class="org.springframework.orm.jpa.hibernate.HibernateTransactionManager">
+		<property name="sessionFactory" ref="mySessionFactory" />
+	</bean>
+	<tx:annotation-driven />
 </beans>
