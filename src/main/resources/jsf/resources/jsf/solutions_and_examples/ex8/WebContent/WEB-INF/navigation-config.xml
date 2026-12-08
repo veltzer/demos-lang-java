@@ -1,28 +1,29 @@
-<!DOCTYPE faces-config PUBLIC
-  "-//Sun Microsystems, Inc.//DTD JavaServer Faces Config 1.1//EN"
-  "http://java.sun.com/dtd/web-facesconfig_1_1.dtd">
-<faces-config>
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ex8's navigation, kept apart from faces-config.xml: web.xml names this file in jakarta.faces.CONFIG_FILES -->
+<faces-config xmlns="https://jakarta.ee/xml/ns/jakartaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_4_1.xsd"
+	version="4.1">
 	<navigation-rule>
 		<navigation-case>
 			<from-outcome>help</from-outcome>
-			<to-view-id>/help.jsp</to-view-id>
+			<to-view-id>/help.xhtml</to-view-id>
 		</navigation-case>
 		<navigation-case>
 			<from-outcome>login</from-outcome>
-			<to-view-id>/login.jsp</to-view-id>
+			<to-view-id>/login.xhtml</to-view-id>
 		</navigation-case>
 		<navigation-case>
 			<from-outcome>index</from-outcome>
-			<to-view-id>/index.jsp</to-view-id>
+			<to-view-id>/index.xhtml</to-view-id>
 		</navigation-case>
 		<navigation-case>
 			<from-outcome>loggedIn</from-outcome>
-			<to-view-id>/index.jsp</to-view-id>
+			<to-view-id>/index.xhtml</to-view-id>
 		</navigation-case>
 		<navigation-case>
 			<from-outcome>notLoggedIn</from-outcome>
-			<to-view-id>/login.jsp</to-view-id>
+			<to-view-id>/login.xhtml</to-view-id>
 		</navigation-case>
 	</navigation-rule>
-	
 </faces-config>

@@ -95,7 +95,7 @@ def stage(work: Work, jars: list[str]) -> None:
     webapp_jars = [jar for jar in jars if os.path.basename(jar).startswith(WEBAPP_JARS)]
     for name, (content, packages, resources) in WEBAPPS.items():
         app = os.path.join(work.apps, name)
-        shutil.copytree(content, app, ignore=shutil.ignore_patterns("*.jsp"))
+        shutil.copytree(content, app)
         lib = os.path.join(app, "WEB-INF", "lib")
         classes = os.path.join(app, "WEB-INF", "classes")
         os.makedirs(lib, exist_ok=True)

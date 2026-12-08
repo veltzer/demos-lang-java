@@ -4,18 +4,6 @@
 	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_4_1.xsd"
 	version="4.1">
 	<!-- the beans are CDI beans now: @Named and a scope on the class -->
-	<!-- checkLogin's outcomes; login and help are found by name -->
-	<navigation-rule>
-		<from-view-id>*</from-view-id>
-		<navigation-case>
-			<from-outcome>loggedIn</from-outcome>
-			<to-view-id>/index.xhtml</to-view-id>
-		</navigation-case>
-		<navigation-case>
-			<from-outcome>notLoggedIn</from-outcome>
-			<to-view-id>/login.xhtml</to-view-id>
-		</navigation-case>
-	</navigation-rule>
 	<lifecycle>
 		<phase-listener>jsf.solutions_and_examples.ex8.src.com.acme.birthday.BirthdayPhaseListener</phase-listener>
 	</lifecycle>
