@@ -44,6 +44,18 @@ output_dirs = ["out/classes"]
 # maven downloads its plugin and the libraries into ~/.m2
 sandbox_network = true
 
+# Run the JSF demos: scripts/jsf_runtime_test.py serves the Faces webapps in
+# embedded Tomcat with Mojarra and Weld (jsf_runtime/pom.xml, a pom of its
+# own so none of it reaches the compile classpath above) and drives each one
+# over HTTP, checking what a user would see.
+[processor.explicit.generic.jsf_runtime]
+command = "scripts/jsf_runtime_test.py"
+inputs = ["jsf_runtime/JsfServer.java", "jsf_runtime/pom.xml", "scripts/jsf_runtime_test.py"]
+input_globs = ["src/main/java/com/arcmind/**", "src/main/java/jsf/**", "src/main/resources/jsf/**"]
+output_files = ["out/jsf_runtime/report.txt"]
+# maven downloads Tomcat, Mojarra and Weld into ~/.m2
+sandbox_network = true
+
 # maven resolves the libraries pom.xml declares
 [dependencies]
 system = ["maven"]
@@ -86,12 +98,12 @@ src_files = ["README.md"]
 # warnings fail too, not only fatal errors
 strict = true
 src_dirs = ["ivy", "resources/Standard/src/johnbryce/lab5", "src/main/resources", "support"]
-src_files = ["build_bootstrap.xml", "checkstyle.xml", "ivysettings.xml", "pom.xml"]
+src_files = ["build_bootstrap.xml", "checkstyle.xml", "ivysettings.xml", "jsf_runtime/pom.xml", "pom.xml"]
 
 # ─── java ────────────────────────────────────────────────────────────────────
 
 [processor.checker.icheckstyle]
-src_dirs = ["jit", "src/main/java"]
+src_dirs = ["jit", "jsf_runtime", "src/main/java"]
 
 # ─── css ─────────────────────────────────────────────────────────────────────
 

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+The server scripts/jsf_runtime_test.py runs the JSF demos in: embedded
+Tomcat, Mojarra (Faces) and Weld (CDI). It is a pom of its own so that none
+of it reaches the main build's classpath (../pom.xml).
+
+As there, maven has no lockfile and these versions are the lock: the newest
+release of each, raised deliberately. Weld stays on 6.x, the CDI 4.1 line
+of Jakarta EE 11 that Tomcat 11 and Mojarra 4.1 belong to; Weld 7 is CDI 5
+(Jakarta EE 12). Move all three together when Jakarta EE 12 servers ship.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>demos-lang-java</groupId>
+	<artifactId>jsf-runtime</artifactId>
+	<version>1</version>
+	<packaging>pom</packaging>
+	<dependencies>
+		<dependency>
+			<groupId>org.glassfish</groupId>
+			<artifactId>jakarta.faces</artifactId>
+			<version>4.1.22</version>
+		</dependency>
+		<dependency>
+			<groupId>org.jboss.weld.servlet</groupId>
+			<artifactId>weld-servlet-shaded</artifactId>
+			<version>6.0.4.Final</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.tomcat.embed</groupId>
+			<artifactId>tomcat-embed-core</artifactId>
+			<version>11.0.30</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.tomcat.embed</groupId>
+			<artifactId>tomcat-embed-el</artifactId>
+			<version>11.0.30</version>
+		</dependency>
+		<!-- every Tomcat webapp gets the JSP servlet, which needs its engine -->
+		<dependency>
+			<groupId>org.apache.tomcat.embed</groupId>
+			<artifactId>tomcat-embed-jasper</artifactId>
+			<version>11.0.30</version>
+		</dependency>
+		<!-- Mojarra's push support refers to the WebSocket API -->
+		<dependency>
+			<groupId>org.apache.tomcat.embed</groupId>
+			<artifactId>tomcat-embed-websocket</artifactId>
+			<version>11.0.30</version>
+		</dependency>
+	</dependencies>
+</project>
