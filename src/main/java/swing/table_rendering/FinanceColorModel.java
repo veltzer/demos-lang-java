@@ -24,11 +24,9 @@ public class FinanceColorModel extends DefaultTableColorModel {
 	public Color getForeground(int row, int column) {
 		if (column == 2) {
 			Object value = model.getValueAt(row, column);
-			if (value instanceof Currency) {
-				Currency c = (Currency) value;
-				if (c.getValue().doubleValue() < 500000) {
-					return Color.RED;
-				}
+			if (value instanceof Currency
+					&& ((Currency) value).getValue().doubleValue() < 500000) {
+				return Color.RED;
 			}
 		}
 		return super.getForeground(row, column);

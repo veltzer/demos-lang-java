@@ -102,12 +102,8 @@ public final class AddressBookWizardPage extends WizardPage {
 			}
 			Object obj = ssel.getFirstElement();
 			if (obj instanceof IResource) {
-				IContainer container;
-				if (obj instanceof IContainer) {
-					container = (IContainer) obj;
-				} else {
-					container = ((IResource) obj).getParent();
-				}
+				IContainer container = (obj instanceof IContainer)
+						? (IContainer) obj : ((IResource) obj).getParent();
 				containerText.setText(container.getFullPath().toString());
 			}
 		}

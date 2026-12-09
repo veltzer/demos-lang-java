@@ -66,6 +66,9 @@ public final class TableLayout implements LayoutManager2, Serializable {
 	 * whose value is either C or R.
 	 */
 
+	/** Size returned for a component that does not affect a cr's size. */
+	private static final int NO_REQUIREMENT = Integer.MIN_VALUE;
+
 	/** Default row/column size */
 	private static final double[][] DEFAULT_SIZE = {
 			{}, {}
@@ -989,77 +992,11 @@ public final class TableLayout implements LayoutManager2, Serializable {
 				// or partially contained within this cr
 				ListIterator<Entry> iterator = list.listIterator(0);
 
-				nextComponent: while (iterator.hasNext()) {
-					Entry entry = iterator.next();
-
-					// Skip invalid entries
-					if ((entry.cr1[z] < 0) || (entry.cr2[z] >= numCr)) {
-						continue nextComponent;
-					}
-
-					// Find the maximum desired size of this cr based on all crs
-					// the current component occupies
-					if ((entry.cr1[z] <= counter)
-							&& (entry.cr2[z] >= counter)) {
-						// Setup size and number of adjustable crs
-						Dimension p = (typeOfSize == TableLayoutConstants.PREFERRED)
-								? entry.component.getPreferredSize()
-								: entry.component.getMinimumSize();
-
-						int size = (p == null) ? 0
-								: ((z == C) ? p.width : p.height);
-						int numAdjustable = 0;
-
-						// Calculate for preferred size
-						if (typeOfSize == TableLayoutConstants.PREFERRED) {
-							// Consider all crs this component occupies
-							for (int entryCr = entry.cr1[z]; entryCr <= entry.cr2[z]; entryCr++) {
-								// Subtract absolute, relative, and minumum cr
-								// sizes, which have already been calculated
-								if ((crSpec[z][entryCr] >= 0.0)
-										|| (crSpec[z][entryCr] == TableLayoutConstants.MINIMUM)) {
-									size -= crSize[z][entryCr];
-								} else if (crSpec[z][entryCr] == TableLayoutConstants.PREFERRED) {
-									// Count preferred/min width columns
-									numAdjustable++;
-								} else if (crSpec[z][entryCr] == TableLayoutConstants.FILL) {
-									// Skip any component that occupies a fill
-									// cr
-									// because the fill should fulfill the size
-									// requirements
-									continue nextComponent;
-								}
-							}
-						} else {
-							// Calculate for minimum size
-							// Consider all crs this component occupies
-							for (int entryCr = entry.cr1[z]; entryCr <= entry.cr2[z]; entryCr++) {
-								// Subtract absolute and relative cr sizes,
-								// which
-								// have already been calculated
-								if (crSpec[z][entryCr] >= 0.0) {
-									size -= crSize[z][entryCr];
-								} else if ((crSpec[z][entryCr] == TableLayoutConstants.PREFERRED)
-										|| (crSpec[z][entryCr] == TableLayoutConstants.MINIMUM)) {
-									// Count preferred/min width columns
-									numAdjustable++;
-								} else if (crSpec[z][entryCr] == TableLayoutConstants.FILL) {
-									// Skip any component that occupies a fill
-									// cr
-									// because the fill should fulfill the size
-									// requirements
-									continue nextComponent;
-								}
-							}
-						}
-
-						// Divide the size evenly among the adjustable crs
-						size = (int) Math.ceil(size / (double) numAdjustable);
-
-						// Take the maximumn size
-						if (maxSize < size) {
-							maxSize = size;
-						}
+				while (iterator.hasNext()) {
+					int size = requiredSize(iterator.next(), z, counter,
+							numCr, typeOfSize);
+					if (maxSize < size) {
+						maxSize = size;
 					}
 				}
 
@@ -1072,6 +1009,60 @@ public final class TableLayout implements LayoutManager2, Serializable {
 		}
 
 		return availableSize;
+	}
+
+	/**
+	 * Calculates the size a component requires of a preferred/minimum cr.
+	 * @param entry the component entry
+	 * @param z indicates row or column
+	 * @param counter the cr being sized
+	 * @param numCr the number of crs
+	 * @param typeOfSize indicates preferred or minimum
+	 * @return the required size, or NO_REQUIREMENT if the component is
+	 * skipped (invalid entry, not in this cr, or occupying a fill cr)
+	 */
+	private int requiredSize(Entry entry, int z, int counter, int numCr,
+			double typeOfSize) {
+		// Skip invalid entries
+		if ((entry.cr1[z] < 0) || (entry.cr2[z] >= numCr)) {
+			return NO_REQUIREMENT;
+		}
+
+		// Find the maximum desired size of this cr based on all crs
+		// the current component occupies
+		if ((entry.cr1[z] > counter) || (entry.cr2[z] < counter)) {
+			return NO_REQUIREMENT;
+		}
+
+		// Setup size and number of adjustable crs
+		boolean preferred = typeOfSize == TableLayoutConstants.PREFERRED;
+		Dimension p = preferred ? entry.component.getPreferredSize()
+				: entry.component.getMinimumSize();
+
+		int size = (p == null) ? 0 : ((z == C) ? p.width : p.height);
+		int numAdjustable = 0;
+
+		// Consider all crs this component occupies
+		for (int entryCr = entry.cr1[z]; entryCr <= entry.cr2[z]; entryCr++) {
+			double spec = crSpec[z][entryCr];
+			if (spec >= 0.0
+					|| (preferred && spec == TableLayoutConstants.MINIMUM)) {
+				// Subtract absolute and relative (and, for preferred size,
+				// minimum) cr sizes, which have already been calculated
+				size -= crSize[z][entryCr];
+			} else if (spec == TableLayoutConstants.PREFERRED
+					|| (!preferred && spec == TableLayoutConstants.MINIMUM)) {
+				// Count preferred/min width columns
+				numAdjustable++;
+			} else if (spec == TableLayoutConstants.FILL) {
+				// Skip any component that occupies a fill cr because the
+				// fill should fulfill the size requirements
+				return NO_REQUIREMENT;
+			}
+		}
+
+		// Divide the size evenly among the adjustable crs
+		return (int) Math.ceil(size / (double) numAdjustable);
 	}
 
 	/**

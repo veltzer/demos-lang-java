@@ -231,36 +231,31 @@ public abstract class FormSpec implements Serializable {
 
 		// Check valid combinations and set min or max.
 		if (size1 instanceof ConstantSize) {
-			if (size2 instanceof Sizes.ComponentSize) {
-				Size p1;
-				Size p2;
-				if (setMax) {
-					p1 = null;
-					p2 = size1;
-				} else {
-					p1 = size1;
-					p2 = null;
-				}
-				return new BoundedSize(size2, p1, p2);
+			if (!(size2 instanceof Sizes.ComponentSize)) {
+				throw new IllegalArgumentException(
+						"Bounded sizes must not be both constants.");
 			}
-			throw new IllegalArgumentException(
-					"Bounded sizes must not be both constants.");
-		} else {
-			if (size2 instanceof ConstantSize) {
-				Size p1;
-				Size p2;
-				if (setMax) {
-					p1 = null;
-					p2 = size2;
-				} else {
-					p1 = size2;
-					p2 = null;
-				}
-				return new BoundedSize(size1, p1, p2);
-			}
+			return newBoundedSize(size2, size1, setMax);
+		}
+		if (!(size2 instanceof ConstantSize)) {
 			throw new IllegalArgumentException(
 					"Bounded sizes must not be both logical.");
 		}
+		return newBoundedSize(size1, size2, setMax);
+	}
+
+	/**
+	 * Creates a bounded size from a logical size and a constant bound.
+	 * @param logical the logical size to bound
+	 * @param constant the constant size used as the bound
+	 * @param setMax if true the constant is a maximum, otherwise a minimum
+	 * @return the bounded size
+	 */
+	private Size newBoundedSize(Size logical, Size constant, boolean setMax) {
+		if (setMax) {
+			return new BoundedSize(logical, null, constant);
+		}
+		return new BoundedSize(logical, constant, null);
 	}
 
 	/**

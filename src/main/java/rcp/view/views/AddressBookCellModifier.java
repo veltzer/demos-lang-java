@@ -46,14 +46,7 @@ public class AddressBookCellModifier implements ICellModifier {
 		if (data instanceof Person) {
 			Person p = (Person) data;
 			if (name) {
-				int comma = val.indexOf(", ");
-				if (comma >= 0) {
-					p.setFirstName(val.substring(comma + 2));
-					p.setLastName(val.substring(0, comma));
-				} else {
-					p.setFirstName(val);
-					p.setLastName("");
-				}
+				setPersonName(p, val);
 			} else {
 				p.setNumber(val);
 			}
@@ -66,6 +59,17 @@ public class AddressBookCellModifier implements ICellModifier {
 			}
 		}
 		viewer.refresh();
+	}
+
+	private void setPersonName(Person p, String val) {
+		int comma = val.indexOf(", ");
+		if (comma >= 0) {
+			p.setFirstName(val.substring(comma + 2));
+			p.setLastName(val.substring(0, comma));
+		} else {
+			p.setFirstName(val);
+			p.setLastName("");
+		}
 	}
 
 }

@@ -126,16 +126,22 @@ public final class ToDo extends MIDlet implements CommandListener {
 			destroyApp(false);
 			notifyDestroyed();
 		} else if (c == okCmd) {
-			if (textBox.getString().length() > 0) {
-				if (editEntryIndex < 0) {
-					addEntry(textBox.getString());
-				} else {
-					editEntry(textBox.getString());
-				}
-			}
+			saveTextBox();
 			Display.getDisplay(this).setCurrent(list);
 		} else if (c == cancelCmd) {
 			Display.getDisplay(this).setCurrent(list);
+		}
+	}
+
+	/** Add or edit the entry from the text box, if it is not empty. */
+	private void saveTextBox() {
+		if (textBox.getString().length() == 0) {
+			return;
+		}
+		if (editEntryIndex < 0) {
+			addEntry(textBox.getString());
+		} else {
+			editEntry(textBox.getString());
 		}
 	}
 

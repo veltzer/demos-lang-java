@@ -96,33 +96,28 @@ public class VCellRenderer extends JLabel implements Border, TableCellRenderer {
 		TableAlignmentModel alignmentModel = ((CTable) table)
 				.getAlignmentModel();
 		if (alignmentModel != null) {
-			if (alignmentModel.isAligned(column)) {
-				if (alignmentModel.isRightAligned(column)) {
-					((JLabel) cmp).setHorizontalAlignment(SwingConstants.RIGHT);
-				} else {
-					if (alignmentModel.isLeftAligned(column)) {
-						((JLabel) cmp)
-								.setHorizontalAlignment(SwingConstants.LEFT);
-					} else {
-						((JLabel) cmp)
-								.setHorizontalAlignment(SwingConstants.CENTER);
-					}
-				}
-			} else {
-				if (cmp instanceof JLabel) {
-					if (cmp.getComponentOrientation() == ComponentOrientation.LEFT_TO_RIGHT) {
-						((JLabel) cmp)
-								.setHorizontalAlignment(SwingConstants.LEFT);
-					} else {
-						((JLabel) cmp)
-								.setHorizontalAlignment(SwingConstants.RIGHT);
-					}
-				}
-			}
+			applyAlignment(cmp, alignmentModel, column);
 		}
 
 		cmp = span(row, column, cmp, ctable.getSpan(), table);
 		return cmp;
+	}
+
+	private void applyAlignment(JComponent cmp,
+			TableAlignmentModel alignmentModel, int column) {
+		if (alignmentModel.isAligned(column)) {
+			int alignment = SwingConstants.CENTER;
+			if (alignmentModel.isRightAligned(column)) {
+				alignment = SwingConstants.RIGHT;
+			} else if (alignmentModel.isLeftAligned(column)) {
+				alignment = SwingConstants.LEFT;
+			}
+			((JLabel) cmp).setHorizontalAlignment(alignment);
+		} else if (cmp instanceof JLabel) {
+			((JLabel) cmp).setHorizontalAlignment(
+					cmp.getComponentOrientation() == ComponentOrientation.LEFT_TO_RIGHT
+							? SwingConstants.LEFT : SwingConstants.RIGHT);
+		}
 	}
 
 	public Insets getBorderInsets(Component component) {

@@ -38,19 +38,19 @@ public final class DateForm extends JFrame {
 			@Override
 			public void insertString(int offs, String str, AttributeSet a)
 					throws BadLocationException {
-				if (getLength() != 0) {
-					String proposed = getText(0, offs) + str
-							+ getText(offs + str.length(),
-									getLength() - offs - str.length());
-					if (check(proposed)) {
-						super.remove(offs, str.length());
-						super.insertString(offs, str, a);
-						if (offs == 3 || offs == 6) {
-							jTextField1.setCaretPosition(offs + 2);
-						}
-					}
-				} else {
+				if (getLength() == 0) {
 					super.insertString(offs, str, a);
+					return;
+				}
+				String proposed = getText(0, offs) + str
+						+ getText(offs + str.length(),
+								getLength() - offs - str.length());
+				if (check(proposed)) {
+					super.remove(offs, str.length());
+					super.insertString(offs, str, a);
+					if (offs == 3 || offs == 6) {
+						jTextField1.setCaretPosition(offs + 2);
+					}
 				}
 
 			}

@@ -125,77 +125,78 @@ public final class GuiBuilder extends JPanel implements ExceptionListener {
 		cmp.addMouseMotionListener(positioner);
 		cmp.addMouseListener(positioner);
 		propertyModel.setComponent(cmp);
-		if (propertySheet == null) {
-			propertySheet = new JTable(propertyModel);
-
-			propertySheet.setDefaultEditor(Object.class,
-					new DefaultCellEditor(new JTextField()) {
-						private PropertyEditor editor;
-						private boolean asText = false;
-						private DefaultCellEditor alternative;
-
-						public Component getTableCellEditorComponent(
-								JTable table, Object value, boolean isSelected,
-								int row, int column) {
-							asText = false;
-							alternative = null;
-							editor = PropertyEditorManager
-									.findEditor(value.getClass());
-							if (editor != null) {
-								if (editor.supportsCustomEditor()) {
-									return editor.getCustomEditor();
-								}
-								asText = true;
-								editor.setValue(value);
-								value = editor.getAsText();
-							} else {
-								if (value instanceof Boolean) {
-									alternative = new DefaultCellEditor(
-											new JCheckBox());
-									return alternative
-											.getTableCellEditorComponent(table,
-													value, isSelected, row,
-													column);
-								}
-								if (value instanceof Number) {
-									alternative = new DefaultCellEditor(
-											new JFormattedTextField(value));
-									return alternative
-											.getTableCellEditorComponent(table,
-													value, isSelected, row,
-													column);
-								}
-							}
-							return super.getTableCellEditorComponent(table,
-									value, isSelected, row, column);
-						}
-
-						public Object getCellEditorValue() {
-							if (alternative != null) {
-								return alternative.getCellEditorValue();
-							}
-
-							if (editor == null) {
-								return super.getCellEditorValue();
-							}
-
-							if (asText) {
-								editor.setAsText(
-										(String) super.getCellEditorValue());
-							}
-
-							Object value = editor.getValue();
-							return value;
-						}
-					});
-
-			JFrame frm = (JFrame) SwingUtilities.windowForComponent(this);
-			JDialog dlg = new JDialog();
-			dlg.getContentPane().add("Center", new JScrollPane(propertySheet));
-			dlg.pack();
-			dlg.setLocation(frm.getX() + frm.getWidth(), frm.getY());
-			dlg.setVisible(true);
+		if (propertySheet != null) {
+			return;
 		}
+		propertySheet = new JTable(propertyModel);
+
+		propertySheet.setDefaultEditor(Object.class,
+				new DefaultCellEditor(new JTextField()) {
+					private PropertyEditor editor;
+					private boolean asText = false;
+					private DefaultCellEditor alternative;
+
+					public Component getTableCellEditorComponent(
+							JTable table, Object value, boolean isSelected,
+							int row, int column) {
+						asText = false;
+						alternative = null;
+						editor = PropertyEditorManager
+								.findEditor(value.getClass());
+						if (editor != null) {
+							if (editor.supportsCustomEditor()) {
+								return editor.getCustomEditor();
+							}
+							asText = true;
+							editor.setValue(value);
+							value = editor.getAsText();
+						} else {
+							if (value instanceof Boolean) {
+								alternative = new DefaultCellEditor(
+										new JCheckBox());
+								return alternative
+										.getTableCellEditorComponent(table,
+												value, isSelected, row,
+												column);
+							}
+							if (value instanceof Number) {
+								alternative = new DefaultCellEditor(
+										new JFormattedTextField(value));
+								return alternative
+										.getTableCellEditorComponent(table,
+												value, isSelected, row,
+												column);
+							}
+						}
+						return super.getTableCellEditorComponent(table,
+								value, isSelected, row, column);
+					}
+
+					public Object getCellEditorValue() {
+						if (alternative != null) {
+							return alternative.getCellEditorValue();
+						}
+
+						if (editor == null) {
+							return super.getCellEditorValue();
+						}
+
+						if (asText) {
+							editor.setAsText(
+									(String) super.getCellEditorValue());
+						}
+
+						Object value = editor.getValue();
+						return value;
+					}
+				});
+
+		JFrame frm = (JFrame) SwingUtilities.windowForComponent(this);
+		JDialog dlg = new JDialog();
+		dlg.getContentPane().add("Center", new JScrollPane(propertySheet));
+		dlg.pack();
+		dlg.setLocation(frm.getX() + frm.getWidth(), frm.getY());
+		dlg.setVisible(true);
 	}
 
 	private JToolBar createWidgetBar() {
